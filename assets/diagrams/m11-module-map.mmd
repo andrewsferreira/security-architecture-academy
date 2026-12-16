@@ -1,0 +1,20 @@
+flowchart LR
+  accTitle: Mapa do Módulo 11
+  accDescr: O módulo parte de duas bases independentes: a conectividade híbrida, que sustenta o DNS híbrido, e a identidade e a federação entre o Active Directory e os provedores de nuvem. Sobre a identidade vêm quatro capacidades transversais — logs e SOC multiambiente, segredos, certificados e chaves distribuídos, postura consistente com CSPM, CNAPP, CWPP, CIEM e DSPM, e inventário corporativo — além de backup e recuperação de desastres e da comunicação segura entre workloads. A décima aula trata de responsabilidade, soberania, latência e lock-in. A última integra tudo em três modelos de referência híbridos com As-Is e To-Be.
+
+  L01["Aula 01 · Conectividade<br/>híbrida"] --> L02["Aula 02 · DNS<br/>híbrido"]
+  L03["Aula 03 · Identidade<br/>e federação"]
+  L02 --> L09["Aula 09 · Comunicação<br/>entre workloads"]
+  L03 --> L04["Aula 04 · Logs, SIEM<br/>e SOC"]
+  L03 --> L05["Aula 05 · Segredos,<br/>certificados e chaves"]
+  L04 --> L06["Aula 06 · Postura:<br/>CSPM · CNAPP · CIEM · DSPM"]
+  L06 --> L07["Aula 07 · Inventário<br/>corporativo"]
+  L05 --> L08["Aula 08 · Backup e DR"]
+  L04 --> L10["Aula 10 · Responsabilidade,<br/>soberania e lock-in"]
+  L07 --> L10
+  L08 --> L10
+  L09 --> L10
+  L10 --> L11["Aula 11 · Três modelos de<br/>referência As-Is/To-Be"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class L11 control

@@ -1,0 +1,22 @@
+flowchart TB
+  accTitle: Avaliação simplificada de políticas na AWS
+  accDescr: Fluxo simplificado de decisão para uma requisição. Primeiro, se qualquer política aplicável tiver negação explícita, a requisição é negada. Em seguida, as SCPs e as RCPs aplicáveis precisam permitir a ação, pois definem o máximo disponível. Depois, a política de identidade ou a política de recurso precisa conceder a ação; na mesma conta vale a união das duas. Se houver permissions boundary ou session policy, elas também precisam permitir. Só então a requisição é permitida. Em acesso entre contas, as avaliações das duas contas precisam permitir. Tudo o que não é permitido é negado por padrão.
+
+  REQ(["Requisição"]) --> D1{"Negação explícita<br/>em alguma política?"}
+  D1 -- "sim" --> DENY["Negada"]
+  D1 -- "não" --> D2{"SCPs e RCPs<br/>permitem?"}
+  D2 -- "não" --> DENY
+  D2 -- "sim" --> D3{"Política de identidade<br/>ou de recurso concede?"}
+  D3 -- "não" --> DENY
+  D3 -- "sim" --> D4{"Boundary e session<br/>policy, se houver,<br/>permitem?"}
+  D4 -- "não" --> DENY
+  D4 -- "sim" --> ALLOW["Permitida"]
+  NOTE["Entre contas:<br/>as duas contas<br/>precisam permitir"]
+  NOTE -.-> D3
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class D1,D2,D4 control
+  class D3 identity
+  class DENY untrusted

@@ -78,3 +78,24 @@ def test_release_scopes_follow_the_level_model():
     assert {"M12", "M13", "M14", "M15"} <= r5 and not r5 & {"M16", "M17"}
     for path in (Path("docs/modules/05-network-security/index.md"),):
         assert str(path) in exported("R3")
+
+
+@pytest.mark.parametrize("release_id", ["R3", "R4", "R5"])
+def test_generated_collection_indexes_link_only_to_release_scope(release_id):
+    """Os índices de estudos de caso e de modelos, gerados do manifesto público, só ligam ao escopo da release."""
+    import copy
+
+    import render_curriculum as rc
+
+    scope = ex.cumulative_scope(MANIFEST, release_id)
+    release = next(r for r in MANIFEST["releases"] if str(r["id"]) == release_id)
+    public = ex.transform_manifest(copy.deepcopy(MANIFEST), scope, "candidate", release)
+    tree = exported(release_id)
+    broken = []
+    for base, block in (("docs/case-studies", rc.render_case_studies(public)),
+                        ("docs/artifacts", rc.render_artifact_models(public))):
+        for target in LINK_RE.findall(block):
+            resolved = posixpath.normpath(posixpath.join(base, target))
+            if resolved not in tree:
+                broken.append(f"{base}/index.md → {target}")
+    assert not broken, f"{release_id}: índices gerados com links fora da release:\n" + "\n".join(broken)

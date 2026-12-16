@@ -114,7 +114,7 @@ O currículo exige que algumas diferenças sejam ensinadas explicitamente. Cada 
 | Módulo 10 | Azure Well-Architected, CAF e Landing Zones | Módulo 10 — Aula 01 |
 | Módulo 10 | Microsoft Entra ID e integração híbrida | Módulo 10 — Aula 02 |
 | Módulo 10 | Defender for Cloud, Azure Policy e Azure Arc | Módulo 10 — Aula 03 |
-| Módulo 10 | Google Cloud Architecture Framework | Módulo 10 — Aula 04 |
+| Módulo 10 | Google Cloud Well-Architected Framework | Módulo 10 — Aula 04 |
 | Módulo 10 | Google Cloud IAM, Organization Policy e Security Command Center | Módulo 10 — Aula 05 |
 | Módulo 10 | Equivalências entre provedores | Módulo 10 — Aula 06 |
 | Módulo 10 | Microsoft SC-100 | Módulo 10 — Aula 07 |
@@ -206,10 +206,11 @@ Cada módulo tem ao menos um **exercício de tomada de decisão** com matriz de 
 | Exigência do currículo | Entrega | Status |
 |:---|:---|:---|
 | Caso A — Datacenter tradicional | CS-A | <span class="saa-status saa-status--published">Published</span> |
-| Caso B — Migração para AWS | CS-B | <span class="saa-status saa-status--planned">Planned</span> |
-| Caso C — Arquitetura híbrida | CS-C | <span class="saa-status saa-status--planned">Planned</span> |
+| Caso B — Migração para AWS | CS-B | <span class="saa-status saa-status--published">Published</span> |
+| Caso C — Arquitetura híbrida | CS-C | <span class="saa-status saa-status--published">Published</span> |
 | Caso D — Grupo empresarial | CS-D | <span class="saa-status saa-status--planned">Planned</span> |
 | Caso E — Programa de Vulnerability Management | CS-E | <span class="saa-status saa-status--planned">Planned</span> |
 | Laboratório de desenho arquitetural | LAB-02 | <span class="saa-status saa-status--published">Published</span> |
-| 13 modelos de artefatos | 3 produzidos, 10 planejados | ver [Modelos](../artifacts/index.md) |
+| 13 modelos de artefatos | 8 produzidos, 5 planejados | ver [Modelos](../artifacts/index.md) |
 | Avaliações diagnóstica, intermediária, final e avançada em inglês | 2 produzidas, 3 planejadas | ver [Avaliações](../assessments/index.md) |
+| Avaliação integradora do Nível 3 | AS-N3 | <span class="saa-status saa-status--published">Published</span> |

@@ -6,6 +6,38 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-16
+
+Release 4 — Nível 3: Arquitetura Cloud e Híbrida. Acrescenta os Módulos 9 a 11 aos níveis anteriores: o portal reúne os Níveis 0 a 3 (92 aulas).
+
+### Added
+
+- **Módulo 9 — AWS Security Architecture** (7 aulas), **Módulo 10 — Azure e Google Cloud** (7 aulas) e **Módulo 11 — Hybrid & Multicloud Security Architecture** (11 aulas, entre elas responsabilidade compartilhada, soberania, latência e vendor lock-in, e três modelos de referência híbridos com As-Is e To-Be): 25 aulas com a seção "Controles e padrões relevantes", critérios de aceite em "Como validar" e exercício de decisão com matriz ponderada, pesos justificados, risco residual e condições que mudariam a escolha.
+- **Caso B — Migração para AWS** (Ipê Educação) e **Caso C — Arquitetura híbrida com Azure e AWS** (Vértice Seguros), com enunciado, rubrica, solução de referência e três ADRs cada.
+- **Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud** (`AS-N3`), integradora do Nível 3, com cenário fictício, oito tarefas, 100 pontos, rubrica com erros críticos, resultados de aprendizagem do Nível 3 e gabarito comentado separado.
+- Modelo **Hybrid Security Architecture Blueprint** (`ART-HSAB`), com orientação por seção, critérios de qualidade e exemplo preenchido.
+
+### Changed
+
+- Registro editorial: as páginas novas desta versão mostram "Aprovação da release" e "Processo de revisão", em vez de "Revisado por"; a página [Processo editorial](docs/about/editorial-process.md) explica a diferença. As versões anteriores não mudam.
+- As tabelas dos índices de estudos de caso e de modelos passam a ser geradas do manifesto, para que cada release mostre só os itens do seu escopo.
+- Research Library: registros novos e reconferidos nas fontes oficiais durante a revisão do Nível 3 (entre eles documentação da AWS, da Microsoft e do Google Cloud sobre landing zones, IAM, políticas, conectividade híbrida, chaves externas e responsabilidade compartilhada, e a Resolução CD/ANPD nº 19/2024).
+- Revisão de fontes da finalização: Direct Connect com MACsec, atualizações de versão do RDS, relação administrador–membro do GuardDuty, eventos de dados do S3 no CloudTrail e Resolução CD/ANPD nº 19/2024 conferidos nas publicações oficiais; grafia "container" uniformizada nas páginas do Nível 3, com "container de blobs" para o recurso do Azure Storage.
+- Auditoria final dos Módulos 9 a 11: Módulo 10 — Aula 04 com o nome atual do framework do Google (Well-Architected Framework); divergência entre as páginas do AWS Control Tower sobre os controles mandatory na landing zone 4.0 registrada no Módulo 9 — Aula 02; referência de OIDC do GitHub Actions citada no Módulo 9 — Aula 03; T1098.001 acrescentada à correlação de persistência do Módulo 11 — Aula 04; afirmações de frequência sem fonte reescritas; listas de controles conferidos alinhadas às tabelas; registro da Resolução CD/ANPD nº 19/2024 apontando para a página oficial da ANPD.
+- Exercícios de decisão dos Módulos 9 a 11: cada um passa a indicar os objetivos avaliados, a entrega esperada e os critérios de avaliação antes da resolução, e a resolução de referência termina com os erros comuns, como nos Módulos 5 a 8.
+- Exercícios dos Módulos 9 e 10: análise de sensibilidade com critérios adicionais em nove aulas e, no Módulo 9 — Aula 06, conferência da seleção com uma matriz por ação.
+- Módulo 10 — Aula 07: mapeamento para o SC-100 ampliado e conferido com o guia de estudo vigente (habilidades a partir de 21/10/2026).
+- Diagramas: arquitetura-alvo do Módulo 9 — Aula 07 e hierarquias do Módulo 10 — Aula 06 na vertical; achados do Security Hub CSPM como fonte do Security Lake no Módulo 9 — Aula 06; número de clínicas da Lumen corrigido no Modelo B do Módulo 11 — Aula 11.
+- Revisão de fontes de 2026-12-16: descontinuação do DSPM do Security Command Center registrada no Módulo 11 — Aula 06; etapas da redução de validade de certificados TLS conferidas nos Baseline Requirements do CA/Browser Forum.
+- Revisão independente de 2026-12-16 dos Módulos 9 a 11: troca de PTA para PHS descrita como manual (Módulo 10 — Aula 02); logs *Data Access* do BigQuery, ativos por padrão, distinguidos dos demais serviços (Módulo 10 — Aulas 04 e 05); efeito dos guardrails de permissão separado do dos guardrails de configuração (Módulo 10 — Aula 06); conexão gerenciada da AWS com outras nuvens e o alcance do seu MACsec (Módulo 11 — Aula 01); identidade de emergência da AWS separada do usuário root (Módulo 11 — Aula 03); Resolução CD/ANPD nº 32/2026, que reconhece a adequação da União Europeia (Módulo 11 — Aula 10); análise de sensibilidade em quatro exercícios do Módulo 11 com margem pequena.
+- Fontes: o NIST SP 1800-11 passa a verificado para as afirmações citadas; o escopo do PCI DSS no Módulo 11 — Aula 11 passa a se apoiar no suplemento de escopo e segmentação do PCI SSC, e o PCI DSS v4.0.1 vai para a leitura complementar.
+- "Como usar a Academy": o texto das avaliações passa a citar só os módulos que têm avaliação própria (Módulo Inicial, Módulo 1 e Módulo 2), no lugar de "uma por módulo".
+- Módulo 11 — Aula 11: análise de escopo PCI DSS do piloto da Aurora no Google Cloud, por conexões, identidade e componentes em comum, em vez de só pela ausência de dados de cartão; a Aula 03 remete a ela.
+- Módulo 11 — Aula 11: distinção entre teste de conectividade, validação funcional e teste de intrusão da segmentação; requisitos 11.4.5 e 11.4.6 do PCI DSS v4.0.1 (periodicidade, novo teste após mudanças, efetividade do isolamento, qualificação e independência de quem testa), com critério de aceite próprio.
+- Módulo 10 — Aula 04: questão sobre os princípios e as áreas de foco do pilar de segurança do Google Cloud, e nota sobre a mudança do plano da Lumen no Módulo 11 — Aula 10.
+- Módulo 10 — Aula 07: apresentada como conteúdo complementar e opcional, de orientação profissional e certificação; identificador e endereço mantidos.
+- Casos B e C e modelo de blueprint híbrido: ambientes, prazos de transição e riscos residuais alinhados entre as seções.
+
 ## [0.3.0] — 2026-11-05
 
 Release 3 — Nível 2: Arquiteturas de Infraestrutura. Acrescenta os Módulos 5 a 8 aos Níveis 0 e 1: o portal reúne os Níveis 0 a 2 (67 aulas).

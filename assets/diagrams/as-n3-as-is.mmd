@@ -1,0 +1,42 @@
+flowchart TB
+  accTitle: Cabo Branco Logística — arquitetura atual (cenário da avaliação integradora do Nível 3)
+  accDescr: O datacenter, com o Active Directory, o DNS corporativo, o WMS e o TMS, liga-se ao Azure por ExpressRoute com IPsec e à AWS por uma VPN que anuncia a rede corporativa inteira. No Azure, com landing zone, ficam o Entra ID, o Microsoft 365, o portal do cliente e o SIEM. Na AWS, duas contas avulsas herdadas da Rastro hospedam a plataforma de rastreamento em sub-redes públicas, com usuários IAM e telemetria no S3. No Google Cloud, um projeto criado com conta pessoal guarda uma cópia da telemetria e é acessado por chave de conta de serviço em notebooks. O portal chama a API de rastreamento pela internet, com chave fixa. O SIEM não recebe eventos da AWS nem do Google Cloud.
+
+  CLI(["Clientes<br/><small>320 empresas</small>"])
+  VEI(["Veículos<br/><small>6.500 rastreadores</small>"])
+
+  subgraph DC["Datacenter"]
+    AD["AD · DNS corporativo"]
+    WMS["WMS · TMS<br/><small>60 servidores</small>"]
+  end
+  subgraph AZ["Azure — landing zone"]
+    ENTRA["Entra ID"]
+    PORT["Portal do cliente"]
+    SIEM["SIEM<br/><small>sem AWS e sem GCP</small>"]
+  end
+  subgraph AWS["AWS — 2 contas avulsas"]
+    RAST["Rastreamento<br/><small>sub-redes públicas</small>"]
+    S3[("Telemetria<br/><small>40 TB</small>")]
+    IAM["17 usuários IAM"]
+  end
+  subgraph GCP["Google Cloud — projeto de conta pessoal"]
+    BQ[("Cópia da telemetria")]
+  end
+  NB["Notebooks da consultoria<br/><small>chave de conta de serviço</small>"]
+
+  CLI --> PORT
+  VEI --> RAST --> S3
+  PORT -- "internet · chave fixa" --> RAST
+  DC -- "ExpressRoute + IPsec" --- AZ
+  DC -- "VPN · rede inteira" --- AWS
+  AD -- "sincronização" --> ENTRA
+  S3 -. "cópia manual" .-> BQ
+  NB --> BQ
+  IAM -.-> RAST
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class DC,AZ,AWS,GCP zone
+  class RAST,IAM,BQ,NB untrusted
+  class AD,ENTRA identity

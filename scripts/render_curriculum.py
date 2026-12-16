@@ -11,6 +11,9 @@ Saídas (blocos entre marcadores <!-- nome:start --> / <!-- nome:end -->):
     docs/resources/reference-matrix.md      → bloco "reference-matrix"
     docs/resources/coverage.md              → bloco "coverage"
     docs/index.md                           → bloco "release-status" (disponibilidade por nível)
+    docs/case-studies/index.md              → bloco "case-studies" (tabela de estudos de caso)
+    docs/assessments/index.md               → bloco "assessments" (tabela de avaliações disponíveis)
+    docs/artifacts/index.md                 → bloco "artifact-models" (tabela de modelos de artefatos)
     CURRICULUM.md                           → arquivo inteiro (visão para o GitHub)
 
 Nomenclatura pública (regras em scripts/naming.py), aplicada a partir do manifesto:
@@ -27,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import sys
 import unicodedata
@@ -165,6 +169,53 @@ def render_activities(m: dict[str, Any]) -> str:
             mods = ", ".join(module_name(x) for x in item.get("modules") or []) or "—"
             out.append(f"| `{item['id']}` | {title} | {mods} | {item['phase']} | {badge(item['status'])} |")
         out.append("")
+    return "\n".join(out)
+
+
+# ------------------------------------------- Índices de estudos de caso e modelos
+# Gerados do manifesto para que cada release exporte só links para o que está no seu escopo: na árvore
+# exportada, itens de releases futuras chegam como `planned`, sem `path`, e aparecem sem link.
+def _available(item: dict[str, Any]) -> bool:
+    return bool(item.get("path")) and item.get("status") != "planned" and (DOCS / item["path"]).is_file()
+
+
+def _relative(target: str, base: str) -> str:
+    path, _, anchor = target.partition("#")
+    rel = posixpath.relpath(path, base)
+    return f"{rel}#{anchor}" if anchor else rel
+
+
+def render_case_studies(m: dict[str, Any]) -> str:
+    out = ["| Caso | Cenário | Módulos | Status |", "|:---|:---|:---|:---|"]
+    for item in m.get("case_studies") or []:
+        title = f"**{item['title']}**"
+        if _available(item):
+            title = f"[{title}]({_relative(item['path'], 'case-studies')})"
+        mods = modules_phrase(item["modules"]) if item.get("modules") else "—"
+        out.append(f"| {title} | {item.get('summary', '—')} | {mods} | {badge(item['status'])} |")
+    return "\n".join(out)
+
+
+def render_assessments(m: dict[str, Any]) -> str:
+    out = ["| Avaliação | Quando | Objetivo | Status |", "|:---|:---|:---|:---|"]
+    for item in m.get("assessments") or []:
+        if _available(item):
+            title = f"[{item['title']}]({_relative(item['path'], 'assessments')})"
+            out.append(f"| {title} | {item.get('when', '—')} | {item.get('summary', '—')} | {badge(item['status'])} |")
+    return "\n".join(out)
+
+
+def render_artifact_models(m: dict[str, Any]) -> str:
+    out = ["| Modelo | Quando usar | Exemplo preenchido | Status |", "|:---|:---|:---|:---|"]
+    for item in m.get("artifacts") or []:
+        title = item["title"]
+        example = "—"
+        if _available(item):
+            title = f"[{title}]({_relative(item['path'], 'artifacts')})"
+            ex = item.get("example") or {}
+            if ex.get("path") and (DOCS / ex["path"].partition("#")[0]).is_file():
+                example = f"[{ex['label']}]({_relative(ex['path'], 'artifacts')})"
+        out.append(f"| {title} | {item.get('summary', '—')} | {example} | {badge(item['status'])} |")
     return "\n".join(out)
 
 
@@ -463,10 +514,25 @@ MODULE_CARDS = {
     "M08": ("server-cog", "On-Premises e Sistemas Legados",
             "Sete aulas: datacenter, hardening e baselines, Windows, Linux e AD, backup e resiliência contra "
             "ransomware, sistemas sem suporte, protocolos inseguros e modernização gradual."),
+    "M09": ("cloud", "AWS Security Architecture",
+            "Sete aulas: responsabilidade compartilhada, Organizations e landing zones, IAM e Identity Center, VPC, "
+            "KMS e Secrets Manager, detecção e governança, AWS SRA e integração com on-premises."),
+    "M10": ("cloud", "Azure e Google Cloud",
+            "Sete aulas: Azure Landing Zones, Entra ID, Defender for Cloud, Azure Policy e Arc, hierarquia e IAM do "
+            "Google Cloud, equivalências entre as três nuvens e, como complemento, o mapeamento para o SC-100."),
+    "M11": ("git-fork", "Hybrid & Multicloud Security Architecture",
+            "Onze aulas: conectividade, DNS, identidade, logs e SOC, chaves e certificados, postura, inventário, "
+            "recuperação, comunicação entre workloads, soberania e três modelos de referência."),
 }
 CASE_CARDS = {
     "CS-A": ("Caso A — Meridiana",
              "Uma distribuidora com rede plana, VPN só com senha e pressão da seguradora. As-Is, To-Be e ADRs."),
+    "CS-B": ("Caso B — Ipê Educação",
+             "Uma instituição de ensino que sai do colocation em doze meses e leva a plataforma de ensino para a AWS. "
+             "As-Is, To-Be e ADRs."),
+    "CS-C": ("Caso C — Vértice Seguros",
+             "Uma seguradora com legado no datacenter, dados no Azure e uma empresa adquirida na AWS. "
+             "As-Is, To-Be e ADRs."),
 }
 
 
@@ -511,7 +577,9 @@ def render_available(m: dict[str, Any]) -> str:
     if not mods:
         return ("Nenhum nível está publicado ainda. O [currículo](../curriculum/index.md) mostra o estado real "
                 "de cada módulo.")
-    out = [f"O portal traz {availability_summary(m)}, com laboratórios, estudo de caso, avaliações e modelos.",
+    published_cases = [x for x in m.get("case_studies") or [] if x["status"] == "published"]
+    cases_word = "estudos de caso" if len(published_cases) > 1 else "estudo de caso"
+    out = [f"O portal traz {availability_summary(m)}, com laboratórios, {cases_word}, avaliações e modelos.",
            "", '<div class="grid cards" markdown>', ""]
     for u in mods:
         icon, short, text = MODULE_CARDS.get(u["id"], ("book-open", u["title"], u.get("summary", "")))
@@ -541,13 +609,19 @@ def render_available(m: dict[str, Any]) -> str:
             parts = ["a avaliação integradora do Módulo Inicial ao Módulo 2"]
         if any(x.get("kind") == "intermediate" for x in assess):
             parts.append("a avaliação intermediária dos Níveis 1 e 2")
+        if "AS-N3" in ids:
+            parts.append("a avaliação integradora do Nível 3")
         if not parts:
             listed = ""
         elif len(parts) == 1:
             listed = f" e {parts[0]}"
         else:
             listed = ", " + ", ".join(parts[:-1]) + f" e {parts[-1]}"
-        text = f"Diagnóstica, uma por módulo{listed}, com gabaritos comentados."
+        # Só os módulos que têm avaliação própria publicada — o restante é coberto pelas integradoras.
+        names = [f"do {module_name(mid)}" for x in assess if x.get("kind") == "module" for mid in x["modules"]]
+        joined = ", ".join(names[:-1]) + f" e {names[-1]}" if len(names) > 1 else "".join(names)
+        by_module = f", avaliações próprias {joined}" if names else ""
+        text = f"Diagnóstica{by_module}{listed}, com gabaritos comentados."
         out += ["-   :lucide-clipboard-check:{ .lg .saa-card-icon } **[Avaliações](../assessments/index.md)**",
                 "", "    ---", "", f"    {text}", ""]
     out += ["</div>", "",
@@ -849,6 +923,12 @@ def targets() -> list[tuple[Path, str]]:
 
     page = DOCS / "index.md"
     results.append((page, splice(page.read_text(encoding="utf-8"), "release-status", render_release_status(m))))
+    page = DOCS / "case-studies" / "index.md"
+    results.append((page, splice(page.read_text(encoding="utf-8"), "case-studies", render_case_studies(m))))
+    page = DOCS / "assessments" / "index.md"
+    results.append((page, splice(page.read_text(encoding="utf-8"), "assessments", render_assessments(m))))
+    page = DOCS / "artifacts" / "index.md"
+    results.append((page, splice(page.read_text(encoding="utf-8"), "artifact-models", render_artifact_models(m))))
 
     results.append((ROOT / "CURRICULUM.md", render_root(m)))
     page = ROOT / "ROADMAP.md"

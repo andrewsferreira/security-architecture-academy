@@ -129,8 +129,10 @@ def test_availability_follows_published_scope(manifest):
     for exam in data["assessments"]:
         if exam["id"] == "AS-N1":
             exam["status"] = "published"
-    assert ("Diagnóstica, uma por módulo, a avaliação integradora do Módulo Inicial ao Módulo 2 e a avaliação "
-            "integradora do Nível 1") in rc.render_available(data)
+    available = rc.render_available(data)
+    assert ("Diagnóstica, avaliações próprias do Módulo Inicial, do Módulo 1 e do Módulo 2, a avaliação integradora "
+            "do Módulo Inicial ao Módulo 2 e a avaliação integradora do Nível 1") in available
+    assert "uma por módulo" not in available  # os Módulos 3 em diante não têm avaliação própria
     study = rc.render_study_availability(data)
     assert "Nível 0 e Nível 1 completos" in study and "37 aulas" in study and "22 aulas" not in study
     table = rc.render_release_table(data)

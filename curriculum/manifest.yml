@@ -1,4 +1,4 @@
-# Manifesto público gerado por scripts/export_release.py — escopo cumulativo até R3 (final). Não editar: a fonte é o repositório de desenvolvimento.
+# Manifesto público gerado por scripts/export_release.py — escopo cumulativo até R4 (final). Não editar: a fonte é o repositório de desenvolvimento.
 schema_version: 2
 updated: 2026-10-23
 statuses:
@@ -515,6 +515,9 @@ modules:
   - M02
   - M04
   status: published
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: modules/05-network-security/index.md
   lessons:
   - id: M05-L01
@@ -522,60 +525,64 @@ modules:
     tier: fundamental
     minutes: 75
     status: published
-    file: 01-zones-segmentation.md
-    published_on: &id001 2026-11-05
-    reviewed_by: &id002
+    published_on: 2026-11-05
+    reviewed_by:
     - Andrews Ferreira
+    file: 01-zones-segmentation.md
   - id: M05-L02
     title: 'Perímetro e inspeção: DMZ, WAF, NGFW, IDS/IPS e proxies'
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 02-perimeter-inspection.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M05-L03
     title: Tráfego North-South e East-West
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 03-north-south-east-west.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M05-L04
     title: 'Acesso remoto: VPN, ZTNA e bastion hosts'
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 04-remote-access.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M05-L05
     title: SD-WAN, SASE e SSE
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 05-sdwan-sase-sse.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M05-L06
     title: Network Access Control
     tier: professional
     minutes: 45
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 06-network-access-control.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M05-L07
     title: Desenho de uma rede corporativa segura
     tier: architect
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 07-secure-enterprise-network.md
-    published_on: *id001
-    reviewed_by: *id002
-  published_on: *id001
-  reviewed_by: *id002
 - id: M06
   slug: iam
   title: Identity & Access Management
@@ -587,6 +594,9 @@ modules:
   - M01
   - M02
   status: published
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: modules/06-iam/index.md
   lessons:
   - id: M06-L01
@@ -594,75 +604,82 @@ modules:
     tier: fundamental
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 01-identity-disciplines.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L02
     title: 'Modelos de autorização: RBAC, ABAC e acesso contextual'
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 02-authorization-models.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L03
     title: 'Diretórios e autenticação corporativa: Active Directory, LDAP e Kerberos'
     tier: professional
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 03-directories-kerberos.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L04
     title: 'Federação: SAML 2.0, OAuth 2.0 e OpenID Connect'
     tier: professional
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 04-federation-saml-oauth-oidc.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L05
     title: 'Identidade híbrida: Active Directory, Microsoft Entra ID e provedores cloud'
     tier: architect
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 05-hybrid-identity.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L06
     title: Contas privilegiadas e identidades de máquina
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 06-privileged-machine-identities.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L07
     title: Workload Identity Federation
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 07-workload-identity-federation.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L08
     title: Ciclo de vida de identidades e segregação de funções
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 08-lifecycle-sod.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M06-L09
     title: Recuperação de identidade em incidentes
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 09-identity-recovery.md
-    published_on: *id001
-    reviewed_by: *id002
-  published_on: *id001
-  reviewed_by: *id002
 - id: M07
   slug: zero-trust
   title: Zero Trust Architecture
@@ -676,6 +693,9 @@ modules:
   - M05
   - M06
   status: published
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: modules/07-zero-trust/index.md
   lessons:
   - id: M07-L01
@@ -683,59 +703,64 @@ modules:
     tier: fundamental
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 01-zero-trust-fundamentals.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L02
     title: 'Componentes lógicos: Policy Engine, Policy Administrator e PEP'
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 02-logical-components.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L03
     title: Abordagens identity-centric, resource-centric e de rede
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 03-approaches-deployment.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L04
     title: Verificação contínua, postura de dispositivo e acesso adaptativo
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 04-continuous-verification.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L05
     title: Segmentação e proteção de workloads
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 05-workload-protection.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L06
     title: CISA Zero Trust Maturity Model
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 06-cisa-ztmm.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M07-L07
     title: Implantação progressiva com sistemas legados e restrições
     tier: architect
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 07-progressive-deployment.md
-    published_on: *id001
-    reviewed_by: *id002
-  published_on: *id001
-  reviewed_by: *id002
 - id: M08
   slug: onprem-legacy
   title: On-Premises e Sistemas Legados
@@ -749,6 +774,9 @@ modules:
   - M06
   - M07
   status: published
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: modules/08-onprem-legacy/index.md
   lessons:
   - id: M08-L01
@@ -756,59 +784,64 @@ modules:
     tier: fundamental
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 01-datacenter-security.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L02
     title: Hardening e baselines de configuração
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 02-hardening-baselines.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L03
     title: Arquitetura para Windows Server, Linux e Active Directory
     tier: professional
     minutes: 90
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 03-windows-linux-ad.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L04
     title: Backup, recuperação e resiliência contra ransomware
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 04-backup-ransomware-resilience.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L05
     title: Sistemas sem suporte e controles compensatórios
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 05-unsupported-systems.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L06
     title: Protocolos inseguros e dependências legadas
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 06-insecure-protocols.md
-    published_on: *id001
-    reviewed_by: *id002
   - id: M08-L07
     title: Integração com ambientes modernos e modernização gradual
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-11-05
+    reviewed_by:
+    - Andrews Ferreira
     file: 07-modernization.md
-    published_on: *id001
-    reviewed_by: *id002
-  published_on: *id001
-  reviewed_by: *id002
 - id: M09
   slug: aws
   title: AWS Security Architecture
@@ -819,43 +852,68 @@ modules:
   prerequisites:
   - M05
   - M06
-  status: planned
+  status: published
+  path: modules/09-aws/index.md
   lessons:
   - id: M09-L01
     title: Security Pillar do Well-Architected e responsabilidade compartilhada
     tier: fundamental
     minutes: 60
-    status: planned
+    status: published
+    file: 01-security-pillar-shared-responsibility.md
+    published_on: &id001 2026-12-16
+    approved_by: &id002
+    - Andrews Ferreira
   - id: M09-L02
     title: AWS Organizations, multi-account, landing zones e Control Tower
     tier: professional
     minutes: 90
-    status: planned
+    status: published
+    file: 02-organizations-landing-zones.md
+    published_on: *id001
+    approved_by: *id002
   - id: M09-L03
     title: IAM e IAM Identity Center
     tier: professional
     minutes: 90
-    status: planned
+    status: published
+    file: 03-iam-identity-center.md
+    published_on: *id001
+    approved_by: *id002
   - id: M09-L04
     title: 'Rede: VPC, Security Groups, NACLs, roteamento e endpoints'
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 04-vpc-network-security.md
+    published_on: *id001
+    approved_by: *id002
   - id: M09-L05
     title: 'Dados e segredos: AWS KMS e Secrets Manager'
     tier: professional
     minutes: 60
-    status: planned
+    status: published
+    file: 05-kms-secrets-manager.md
+    published_on: *id001
+    approved_by: *id002
   - id: M09-L06
     title: 'Detecção e governança: CloudTrail, Config, GuardDuty, Security Hub, Inspector e Macie'
     tier: professional
     minutes: 90
-    status: planned
+    status: published
+    file: 06-detection-governance.md
+    published_on: *id001
+    approved_by: *id002
   - id: M09-L07
     title: AWS Security Reference Architecture e integração com on-premises
     tier: architect
     minutes: 90
-    status: planned
+    status: published
+    file: 07-sra-onprem-integration.md
+    published_on: *id001
+    approved_by: *id002
+  published_on: *id001
+  approved_by: *id002
 - id: M10
   slug: azure-gcp
   title: Azure e Google Cloud
@@ -868,43 +926,67 @@ modules:
   - M05
   - M06
   - M09
-  status: planned
+  status: published
+  path: modules/10-azure-gcp/index.md
   lessons:
   - id: M10-L01
     title: Azure Well-Architected, Cloud Adoption Framework e Azure Landing Zones
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 01-azure-waf-caf-landing-zones.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L02
     title: Microsoft Entra ID e identidade híbrida
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 02-entra-id-hybrid-identity.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L03
     title: Defender for Cloud, Azure Policy e Azure Arc
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 03-defender-policy-arc.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L04
-    title: 'Google Cloud: Architecture Framework e hierarquia de recursos'
+    title: 'Google Cloud: Well-Architected Framework e hierarquia de recursos'
     tier: professional
     minutes: 60
-    status: planned
+    status: published
+    file: 04-gcp-framework-hierarchy.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L05
     title: Google Cloud IAM, Organization Policy e Security Command Center
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 05-gcp-iam-orgpolicy-scc.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L06
     title: Equivalências e particularidades entre AWS, Azure e Google Cloud
     tier: architect
     minutes: 60
-    status: planned
+    status: published
+    file: 06-cloud-equivalences.md
+    published_on: *id001
+    approved_by: *id002
   - id: M10-L07
     title: Mapeamento para o Microsoft SC-100
     tier: architect
     minutes: 45
-    status: planned
+    status: published
+    file: 07-sc100-mapping.md
+    published_on: *id001
+    approved_by: *id002
+  published_on: *id001
+  approved_by: *id002
 - id: M11
   slug: hybrid-multicloud
   title: Hybrid & Multicloud Security Architecture
@@ -920,63 +1002,99 @@ modules:
   - M07
   - M08
   - M10
-  status: planned
+  status: published
+  path: modules/11-hybrid-multicloud/index.md
   lessons:
   - id: M11-L01
     title: 'Conectividade híbrida: VPN site-to-site, AWS Direct Connect e Azure ExpressRoute'
     tier: professional
     minutes: 90
-    status: planned
+    status: published
+    file: 01-hybrid-connectivity.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L02
     title: Arquitetura de DNS híbrido
     tier: professional
     minutes: 60
-    status: planned
+    status: published
+    file: 02-hybrid-dns.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L03
     title: Identidade e federação entre Active Directory e provedores cloud
     tier: architect
     minutes: 90
-    status: planned
+    status: published
+    file: 03-identity-federation.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L04
     title: Logs, observabilidade, SIEM e SOC multiambiente
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 04-logs-siem-soc.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L05
     title: Segredos, certificados, criptografia e chaves distribuídos
     tier: professional
     minutes: 75
-    status: planned
+    status: published
+    file: 05-secrets-certs-keys.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L06
     title: 'Políticas consistentes e postura: CSPM, CNAPP, CWPP, CIEM e DSPM'
     tier: architect
     minutes: 90
-    status: planned
+    status: published
+    file: 06-posture-cnapp.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L07
     title: Asset discovery e inventário corporativo
     tier: professional
     minutes: 60
-    status: planned
+    status: published
+    file: 07-asset-inventory.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L08
     title: Backup, disaster recovery e continuidade em ambientes híbridos
     tier: architect
     minutes: 75
-    status: planned
+    status: published
+    file: 08-backup-dr.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L09
     title: Comunicação segura entre workloads
     tier: professional
     minutes: 60
-    status: planned
+    status: published
+    file: 09-workload-communication.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L10
     title: Responsabilidade compartilhada, soberania, latência e vendor lock-in
     tier: architect
     minutes: 75
-    status: planned
+    status: published
+    file: 10-responsibility-sovereignty-lockin.md
+    published_on: *id001
+    approved_by: *id002
   - id: M11-L11
     title: 'Três modelos de referência híbridos: As-Is e To-Be'
     tier: architect
     minutes: 120
-    status: planned
+    status: published
+    file: 11-hybrid-reference-models.md
+    published_on: *id001
+    approved_by: *id002
+  published_on: *id001
+  approved_by: *id002
 - id: M12
   slug: application-security
   title: Application Security Architecture
@@ -1376,7 +1494,7 @@ releases:
 - id: R3
   version: 0.3.0
   title: 'Release 3 — Nível 2: Arquiteturas de Infraestrutura'
-  status: approved
+  status: published
   candidate: v0.3.0-rc2
   modules:
   - M05
@@ -1396,13 +1514,15 @@ releases:
   - Andrews Ferreira
   approved_on: 2026-11-05
   approved_source_commit: 53187e5aa5fe9d8a675da6d5379d29ad612a1145
-  public_commit: null
-  published_on: null
-  url: null
+  public_commit: 014dd322a38d0a648f77d4083032f9e5c52ada8f
+  published_on: 2026-11-05
+  url: https://andrewsferreira.github.io/security-architecture-academy/
 - id: R4
   version: 0.4.0
   title: 'Release 4 — Nível 3: Arquitetura Cloud e Híbrida'
-  status: in-development
+  status: approved
+  candidate: v0.4.0-rc5
+  human_review: essential-path
   modules:
   - M09
   - M10
@@ -1411,12 +1531,14 @@ releases:
   - CS-B
   - CS-C
   labs: []
-  assessments: []
+  assessments:
+  - AS-N3
   artifacts:
   - ART-HSAB
-  approved_by: []
-  approved_on: null
-  approved_source_commit: null
+  approved_by:
+  - Andrews Ferreira
+  approved_on: 2026-12-16
+  approved_source_commit: fde8d28aa27d9832373138c5642f4b7804ce4118
   public_commit: null
   published_on: null
   url: null
@@ -1470,6 +1592,7 @@ releases:
 case_studies:
 - id: CS-A
   title: Caso A — Datacenter tradicional (Meridiana Distribuidora)
+  summary: 'Meridiana Distribuidora: Active Directory, rede plana, VPN sem MFA, risco de ransomware e renovação do seguro'
   modules:
   - M02
   - M05
@@ -1482,27 +1605,39 @@ case_studies:
   - Andrews Ferreira
   path: case-studies/case-a-meridiana/index.md
 - id: CS-B
-  title: Caso B — Migração para AWS
+  title: Caso B — Migração para AWS (Ipê Educação)
+  summary: 'Ipê Educação: saída de um colocation em doze meses, piloto em contas avulsas que expôs documentos de alunos, landing zone, identidade do pipeline, integração com o ERP e semana de provas'
   modules:
   - M09
   - M11
   phase: 3
-  status: planned
+  status: published
+  reviewed_by: []
+  path: case-studies/case-b-ipe/index.md
+  published_on: *id001
+  approved_by: *id002
 - id: CS-C
-  title: Caso C — Arquitetura híbrida com Azure e AWS
+  title: Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)
+  summary: 'Vértice Seguros: AD e sistema de apólices legado no datacenter, Azure, insurtech adquirida na AWS com outro IdP, integração por SFTP com credencial fixa e uma política para todos os ambientes'
   modules:
   - M10
   - M11
   phase: 2
-  status: planned
+  status: published
+  reviewed_by: []
+  path: case-studies/case-c-vertice/index.md
+  published_on: *id001
+  approved_by: *id002
 - id: CS-D
   title: Caso D — Grupo empresarial com subsidiárias
+  summary: Holding com subsidiárias independentes, tecnologias heterogêneas e governança transversal
   modules:
   - M16
   phase: 2
   status: planned
 - id: CS-E
   title: Caso E — Programa corporativo de Vulnerability Management
+  summary: Múltiplos ambientes, baixa cobertura de ativos, responsáveis difusos e priorização insuficiente
   modules:
   - M14
   phase: 3
@@ -1553,6 +1688,8 @@ assessments:
   published_on: 2026-10-27
   reviewed_by:
   - Andrews Ferreira
+  when: Antes do Módulo 2
+  summary: Identificar lacunas do Módulo Inicial e do Módulo 1
   path: assessments/diagnostic-fundamentals.md
   answers: assessments/answers/diagnostic-fundamentals.md
 - id: AS-M00
@@ -1565,6 +1702,8 @@ assessments:
   published_on: 2026-10-27
   reviewed_by:
   - Andrews Ferreira
+  when: Fim do Módulo Inicial
+  summary: Infraestrutura, redes, segmentação e leitura de diagramas
   path: assessments/m00-foundations.md
   answers: assessments/answers/m00-foundations.md
 - id: AS-M01
@@ -1577,6 +1716,8 @@ assessments:
   published_on: 2026-10-27
   reviewed_by:
   - Andrews Ferreira
+  when: Fim do Módulo 1
+  summary: Propriedades, princípios, criptografia, risco e modelos
   path: assessments/m01-security-fundamentals.md
   answers: assessments/answers/m01-security-fundamentals.md
 - id: AS-FUND
@@ -1591,6 +1732,8 @@ assessments:
   published_on: 2026-10-27
   reviewed_by:
   - Andrews Ferreira
+  when: Ao fim do Módulo 2
+  summary: Integrar Módulo Inicial, Módulo 1 e Módulo 2 em um cenário empresarial
   path: assessments/fundamentals-final.md
   answers: assessments/answers/fundamentals-final.md
 - id: AS-M02
@@ -1603,6 +1746,8 @@ assessments:
   published_on: 2026-10-27
   reviewed_by:
   - Andrews Ferreira
+  when: Fim do Módulo 2
+  summary: Verificar o raciocínio arquitetural básico
   path: assessments/m02-security-architecture.md
   answers: assessments/answers/m02-security-architecture.md
 - id: AS-N1
@@ -1617,6 +1762,8 @@ assessments:
   published_on: 2026-10-28
   reviewed_by:
   - Andrews Ferreira
+  when: Fim do Módulo 4
+  summary: Integrar governança, riscos, controles e threat modeling (Módulos 2, 3 e 4) em um cenário empresarial
   path: assessments/level-1-integrative.md
   answers: assessments/answers/level-1-integrative.md
 - id: AS-MID
@@ -1631,10 +1778,29 @@ assessments:
   - M08
   phase: 2
   status: published
-  reviewed_by: *id002
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
+  when: Fim do Módulo 8
+  summary: Integrar rede, identidade, Zero Trust, legados e recuperação (Módulos 5 a 8), com risco e threat modeling dos Módulos 3 e 4, em um cenário empresarial
   path: assessments/level-2-intermediate.md
   answers: assessments/answers/level-2-intermediate.md
+- id: AS-N3
+  title: Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud
+  kind: final
+  modules:
+  - M09
+  - M10
+  - M11
+  phase: 2
+  status: published
+  reviewed_by: []
+  when: Fim do Módulo 11
+  summary: 'Avaliação integradora do Nível 3: AWS, Azure, Google Cloud e arquitetura híbrida (Módulos 9 a 11) em um cenário empresarial, inclusive a decisão de adotar ou não mais uma nuvem'
+  path: assessments/level-3-integrative.md
+  answers: assessments/answers/level-3-integrative.md
   published_on: *id001
+  approved_by: *id002
 - id: AS-FINAL
   title: Avaliação final
   kind: final
@@ -1664,6 +1830,10 @@ assessments:
 artifacts:
 - id: ART-ADR
   title: Architecture Decision Record
+  summary: Registrar uma decisão arquitetural significativa
+  example:
+    label: ADRs do Caso A
+    path: case-studies/case-a-meridiana/adr-001-remote-access.md
   phase: 1
   status: published
   published_on: 2026-10-27
@@ -1672,6 +1842,10 @@ artifacts:
   path: artifacts/architecture-decision-record.md
 - id: ART-SRS
   title: Security Requirements Specification
+  summary: Especificar requisitos de segurança de uma solução
+  example:
+    label: Solução do Caso A
+    path: case-studies/case-a-meridiana/solution.md#requisitos-de-seguranca
   phase: 1
   status: published
   published_on: 2026-10-27
@@ -1680,6 +1854,10 @@ artifacts:
   path: artifacts/security-requirements-specification.md
 - id: ART-ARC
   title: Architecture Review Checklist
+  summary: Revisar uma arquitetura antes da aprovação
+  example:
+    label: Avaliação do As-Is do Caso A
+    path: case-studies/case-a-meridiana/solution.md#analise-do-as-is
   phase: 1
   status: published
   published_on: 2026-10-27
@@ -1688,53 +1866,86 @@ artifacts:
   path: artifacts/architecture-review-checklist.md
 - id: ART-SAA
   title: Security Architecture Assessment
+  summary: Avaliar a arquitetura de segurança de uma organização ou ambiente
+  example:
+    label: Meridiana — avaliação parcial
+    path: artifacts/security-architecture-assessment.md#exemplo-preenchido
   phase: 2
   status: published
-  reviewed_by: *id002
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: artifacts/security-architecture-assessment.md
-  published_on: *id001
 - id: ART-TM
   title: Threat Model
+  summary: Documentar ameaças, mitigações e riscos de um sistema
+  example:
+    label: Integração de laudos da Lumen
+    path: artifacts/threat-model.md#exemplo-preenchido
   phase: 3
   status: published
-  reviewed_by: *id002
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: artifacts/threat-model.md
-  published_on: *id001
 - id: ART-SCM
   title: Security Control Matrix
+  summary: Mapear controles a requisitos, riscos e frameworks
+  example:
+    label: Meridiana — RSK-007
+    path: artifacts/security-control-matrix.md#exemplo-preenchido
   phase: 2
   status: published
-  reviewed_by: *id002
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: artifacts/security-control-matrix.md
-  published_on: *id001
 - id: ART-RR
   title: Risk Register
+  summary: Registrar riscos, tratamento e donos
+  example:
+    label: Meridiana — RSK-007
+    path: artifacts/risk-register.md#exemplo-preenchido
   phase: 2
   status: published
-  reviewed_by: *id002
+  published_on: 2026-11-05
+  reviewed_by:
+  - Andrews Ferreira
   path: artifacts/risk-register.md
-  published_on: *id001
 - id: ART-HSAB
   title: Hybrid Security Architecture Blueprint
+  summary: Descrever o contrato de segurança entre ambientes
+  example:
+    label: Lumen Saúde — Modelo B
+    path: artifacts/hybrid-security-architecture-blueprint.md#exemplo-preenchido
   phase: 2
-  status: planned
+  status: published
+  reviewed_by: []
+  path: artifacts/hybrid-security-architecture-blueprint.md
+  published_on: *id001
+  approved_by: *id002
 - id: ART-SMA
   title: Security Maturity Assessment
+  summary: Avaliar maturidade de capacidades de segurança
   phase: 2
   status: planned
 - id: ART-VMP
   title: Vulnerability Management Program
+  summary: Estruturar um programa corporativo de VM
   phase: 3
   status: planned
 - id: ART-ROAD
   title: Security Architecture Roadmap
+  summary: Planejar a evolução em 90 dias, 6 e 12 meses
   phase: 2
   status: planned
 - id: ART-EXEC
   title: Executive Architecture Summary
+  summary: Apresentar uma proposta para CISO e executivos
   phase: 2
   status: planned
 - id: ART-RACI
   title: Matriz RACI
+  summary: Definir responsabilidades por atividade
   phase: 2
   status: planned

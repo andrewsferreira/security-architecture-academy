@@ -428,6 +428,7 @@ references:
   modules:
   - M00
   - M05
+  - M11
   reading_role: reference
   priority: 3
   subject: Faixas de endereços IPv4 privados
@@ -532,6 +533,7 @@ references:
   - M01
   - M05
   - M08
+  - M11
   reading_role: reference
   priority: 2
   subject: Especificação vigente do TLS 1.3
@@ -644,13 +646,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 3
   subject: 'Fases de adoção: Strategy, Plan, Ready, Adopt, Govern, Secure, Manage'
   billing_risk: Nenhum
   prerequisites: —
-  notes: Página lida em 2026-10-23.
+  notes: 'Página lida em 2026-10-23. Reconferido em 2026-10-29 (rodapé: atualizado em 04/09/2026): sete fases numeradas com a decisão central de cada uma (Strategy, Plan, Ready, Adopt, Govern, Secure, Manage); a página não afirma que as fases são sequenciais nem que as operacionais correm em paralelo.'
 - id: FOWLER-STRANGLER-FIG
   title: Strangler Fig
   authors:
@@ -669,6 +672,7 @@ references:
   verified_on: '2026-11-04'
   modules:
   - M08
+  - M11
   reading_role: reference
   priority: 2
   subject: Modernização gradual de sistemas legados
@@ -1018,6 +1022,7 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M07
+  - M11
   reading_role: reference
   priority: 2
   subject: Implementações de exemplo de arquiteturas Zero Trust de ponta a ponta
@@ -1053,6 +1058,8 @@ references:
   - M06
   - M07
   - M08
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: Componentes lógicos de ZTA, modelos de implantação e casos de uso
@@ -1119,6 +1126,7 @@ references:
     consulted: false
     modules:
     - M07
+    - M11
     pages: '23'
     page_basis: printed
   - locator: §5
@@ -1134,6 +1142,7 @@ references:
     consulted: true
     modules:
     - M07
+    - M11
     pages: 36–41
     page_basis: printed
   - locator: Apêndice B
@@ -1160,6 +1169,8 @@ references:
   modules:
   - M07
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Políticas de nível de identidade e de rede para aplicações cloud-native distribuídas; service mesh
@@ -1180,13 +1191,37 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Firewall gerenciado stateful e IPS para VPCs
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: regras stateless e stateful; regras compatíveis com Suricata; filtragem por domínio; sub-rede dedicada ao firewall; tráfego direcionado por tabelas de rota da VPC. Modelos de implantação distribuído e centralizado não são descritos nessa página.'
+  notes: 'Página lida em 2026-10-23: regras stateless e stateful; regras compatíveis com Suricata; filtragem por domínio; sub-rede dedicada ao firewall; tráfego direcionado por tabelas de rota da VPC. Modelos de implantação distribuído e centralizado não são descritos nessa página. Reconferido em 2026-10-29 na página VPC subnet configuration: uma sub-rede por AZ em que haverá endpoint; sub-redes reservadas ao Network Firewall, porque o endpoint não filtra o tráfego que entra ou sai da sub-rede em que está; configuração comum com um endpoint por zona, mas um endpoint pode filtrar várias zonas. A página não trata de custos entre zonas (ver AWS-NFW-BEST-PRACTICES).'
+- id: AWS-INTERCONNECT
+  title: 'What is AWS Interconnect?'
+  publisher: AWS
+  year: Pending
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html
+  type: Documentation
+  language: en
+  level: professional
+  category: hybrid-multicloud
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-12-16'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Conexão privada gerenciada entre a AWS e outras nuvens; MACsec por padrão
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página conferida em 2026-12-16: conexão entre VPCs da AWS e VPCs de outras nuvens por virtual private gateway, Transit Gateway ou Cloud WAN; conexões entre os equipamentos da AWS e os do parceiro cifradas por padrão com MACsec (IEEE 802.1AE), com tráfego transmitido só com a sessão cifrada ativa; provisionamento em ao menos duas instalações físicas distintas. A página não informa a disponibilidade por provedor; fontes secundárias registram Google Cloud e OCI em disponibilidade geral e Azure em prévia pública, e por isso a aula manda conferir na página do serviço.'
 - id: AWS-TRANSIT-GATEWAY
   title: What is AWS Transit Gateway?
   publisher: AWS
@@ -1201,7 +1236,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Hub de trânsito entre VPCs e redes on-premises; anexos, tabelas de rota, associação e propagação
@@ -1222,7 +1259,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Private endpoints para serviços PaaS e proteção contra vazamento
@@ -1243,13 +1281,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Acesso privado a serviços gerenciados e APIs do Google por endpoints internos
   billing_risk: Nenhum
   prerequisites: —
-  notes: Página lida em 2026-10-23.
+  notes: 'Página lida em 2026-10-23. Reconferido em 2026-11-04 (atualizada em 26/10/2026): endpoints são endereços IP internos na VPC do consumidor; o tráfego permanece inteiramente no Google Cloud; para APIs do Google, é possível direcionar o tráfego on-premises a endereços e regiões específicos.'
 - id: NIST-SP800-215
   title: SP 800-215 — Guide to a Secure Enterprise Network Landscape
   publisher: NIST
@@ -1268,6 +1307,7 @@ references:
   - M00
   - M05
   - M07
+  - M10
   reading_role: essential
   priority: 1
   subject: 'Panorama de segurança de redes corporativas: limites do perímetro e da VPN, appliances de segurança, ZTNA, microsegmentação, SD-WAN e SASE'
@@ -1343,6 +1383,8 @@ references:
   - M00
   - M05
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Tecnologias de firewall, arquiteturas com DMZ e política de firewall
@@ -1546,13 +1588,16 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: 'Trilha de organização: registro centralizado de todas as contas'
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: criada pela conta de gerenciamento ou administrador delegado; contas-membro veem mas não alteram nem excluem; logs em bucket central organizado por conta.'
+  notes: 'Página lida em 2026-10-23: criada pela conta de gerenciamento ou administrador delegado; contas-membro veem mas não alteram nem excluem; logs em bucket central organizado por conta. Reconferido em 2026-10-29: usuários das contas-membro não conseguem excluir a trilha da organização, ligar ou desligar o registro nem mudar os eventos registrados; só a conta de gerenciamento ou o administrador delegado alteram a trilha; por padrão só a conta de gerenciamento acessa o bucket.'
 - id: AWS-CONFIG
   title: What is AWS Config?
   publisher: AWS
@@ -1567,7 +1612,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Registro de configuração, regras, conformance packs e agregadores
@@ -1588,13 +1635,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
   reading_role: reference
   priority: 3
   subject: Landing zone multi-conta, controles e Account Factory
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: orquestra Organizations, Service Catalog e IAM Identity Center; landing zone como ambiente multi-conta baseado em boas práticas; controles preventivos, detectivos e proativos; categorias mandatory, strongly recommended e elective; Account Factory.'
+  notes: 'Página lida em 2026-10-23: orquestra Organizations, Service Catalog e IAM Identity Center; landing zone como ambiente multi-conta baseado em boas práticas; controles preventivos, detectivos e proativos; categorias mandatory, strongly recommended e elective; Account Factory. Reconferido em 2026-10-29 na página Control behavior and guidance (controlreference/control-behavior.html): preventivos por SCPs, RCPs e políticas declarativas; detectivos por regras do AWS Config; proativos por hooks do CloudFormation; categorias mandatory, strongly recommended e elective; a partir da landing zone 4.0, controles mandatory deixaram de ser aplicados por padrão. Página mandatory-controls lida em 2026-11-04: controles obrigatórios aplicados por padrão e não desativáveis; na landing zone 4.0, deixam de ser implantados os controles que protegiam as trilhas por conta (2.9 e anteriores), parte dos controles da Log Archive é substituída por um controle unificado e novos controles protegem os recursos de registro centralizado. Em 2026-11-13, relidas Control behavior and guidance ("Starting with AWS Control Tower Landing Zone version 4.0, mandatory controls are no longer applied by default") e Mandatory controls (controlreference/mandatory-controls.html), que ainda descreve os controles mandatory como aplicados por padrão e lista os que a versão 4.0 deixa de implantar (controles das trilhas por conta), remove, substitui por um controle preventivo unificado (Log Archive) ou acrescenta — as duas páginas não dizem o mesmo, e a M09-L02 registra a divergência.'
 - id: AWS-DATA-PERIMETER
   title: Building a Data Perimeter on AWS
   publisher: AWS
@@ -1609,7 +1657,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
   reading_role: deep-dive
   priority: 3
   subject: 'Perímetro de dados: identidades confiáveis, recursos confiáveis e redes esperadas'
@@ -1635,6 +1685,8 @@ references:
   - M04
   - M06
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Estratégias de recuperação de desastres (backup e restauração, pilot light, warm standby, multi-site ativo-ativo) e proteção contra corrupção de dados
@@ -1655,7 +1707,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Detecção de ameaças: fontes fundamentais e planos de proteção'
@@ -1676,7 +1730,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Gestão de vulnerabilidades de EC2, imagens ECR e Lambda
@@ -1699,6 +1755,8 @@ references:
   verified_on: '2026-10-29'
   modules:
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Estratégias de migração: retire, retain, rehost, relocate, repurchase, replatform, refactor'
@@ -1719,13 +1777,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
   reading_role: reference
   priority: 3
   subject: Guardrails sobre recursos, inclusive contra principais externos à organização
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: RCPs nunca concedem permissões; afetam principais de dentro e de fora da organização, inclusive root; não afetam a conta de gerenciamento, service-linked roles nem chaves KMS gerenciadas pela AWS; lista limitada de serviços (S3, STS, KMS, SQS, Secrets Manager, entre outros); AWS recomenda testar antes de anexar à raiz.'
+  notes: 'Página lida em 2026-10-23: RCPs nunca concedem permissões; afetam principais de dentro e de fora da organização, inclusive root; não afetam a conta de gerenciamento, service-linked roles nem chaves KMS gerenciadas pela AWS; lista limitada de serviços (S3, STS, KMS, SQS, Secrets Manager, entre outros); AWS recomenda testar antes de anexar à raiz. Reconferido em 2026-10-29: a lista de serviços cresceu (mais de 60 prefixos, inclusive DynamoDB, ECR, CloudWatch Logs e Cognito); RCPs não afetam recursos da conta de gerenciamento, service-linked roles, chaves gerenciadas pela AWS nem kms:RetireGrant; frase ''AWS strongly recommends that you don''t attach RCPs to the root of your organization without thoroughly testing'' conferida.'
 - id: AWS-ORG-SCP
   title: Service control policies (SCPs) — AWS Organizations User Guide
   publisher: AWS
@@ -1740,7 +1799,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
   reading_role: reference
   priority: 2
   subject: Guardrails de permissões em organizações AWS
@@ -1761,7 +1822,10 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Postura de segurança contra padrões (FSBP, CIS, PCI DSS, NIST) e agregação de achados
@@ -1784,7 +1848,10 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Novo Security Hub: correlação de sinais, exposições, caminhos de ataque e OCSF'
@@ -1805,13 +1872,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Data lake de segurança em OCSF e Parquet, fontes nativas e assinantes
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: dados ficam em buckets S3 da conta do cliente; fontes nativas (CloudTrail, EKS audit, Route 53 Resolver query logs, Security Hub CSPM, VPC Flow Logs, WAF); fontes personalizadas; regiões de consolidação (rollup) para requisitos de residência.'
+  notes: 'Página lida em 2026-10-23: dados ficam em buckets S3 da conta do cliente; fontes nativas (CloudTrail, EKS audit, Route 53 Resolver query logs, Security Hub CSPM, VPC Flow Logs, WAF); fontes personalizadas; regiões de consolidação (rollup) para requisitos de residência. Reconferido em 2026-12-16 na página das fontes nativas (internal-sources): a fonte é "AWS Security Hub CSPM findings", não o Security Hub.'
 - id: AWS-SECURITY-PILLAR
   title: Security Pillar — AWS Well-Architected Framework
   publisher: AWS
@@ -1829,6 +1898,8 @@ references:
   modules:
   - M00
   - M01
+  - M09
+  - M11
   reading_role: essential
   priority: 1
   subject: Boas práticas de segurança em workloads AWS
@@ -1839,31 +1910,38 @@ references:
   - locator: Área
     title: Security foundations
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Identity and access management
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Detection
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Infrastructure protection
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Data protection
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Incident response
     consulted: true
-    modules: []
+    modules:
+    - M09
   - locator: Área
     title: Application security
     consulted: true
-    modules: []
+    modules:
+    - M09
   billing_risk: Nenhum
   prerequisites: —
   notes: Whitepaper datado de 06/11/2024; as sete áreas de boas práticas conferidas na página 'Definition' (sec-def) do framework.
@@ -1881,7 +1959,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: essential
   priority: 1
   subject: Segurança da nuvem versus segurança na nuvem; controles herdados, compartilhados e específicos do cliente
@@ -1906,6 +1986,9 @@ references:
   - M02
   - M06
   - M08
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Arquitetura de referência multi-account para serviços de segurança
@@ -1916,11 +1999,14 @@ references:
   - locator: Architecture
     title: 'AWS SRA — contas e OUs (Org Management; Security OU: Security Tooling e Log Archive; Infrastructure OU: Network e Shared Services; Workloads OU: Application)'
     consulted: true
-    modules: []
+    modules:
+    - M09
+    - M11
   - locator: Security Tooling account
     title: Serviços administrados por delegação a partir da conta Security Tooling
     consulted: true
-    modules: []
+    modules:
+    - M09
 - id: AWS-TRAINING-SECURITY
   title: 'Free digital training: Security (AWS Skill Builder)'
   publisher: AWS
@@ -1934,7 +2020,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
   reading_role: reference
   priority: 3
   subject: Cursos digitais gratuitos de segurança
@@ -1955,7 +2042,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Políticas de endpoint de VPC
@@ -1976,7 +2065,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
   reading_role: reference
   priority: 2
   subject: Security groups, network ACLs e PrivateLink
@@ -1998,6 +2088,8 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M02
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Sete princípios de design do pilar de segurança
@@ -2016,7 +2108,9 @@ references:
   redistribution: Not Verified
   verification: Unavailable
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Guias de arquitetura de segurança no Azure
@@ -2037,7 +2131,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: Platform landing zone, workload landing zones, hierarquia de management groups e subscription vending
@@ -2058,7 +2154,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 3
   subject: 'Áreas de design: billing e tenant, identidade, organização de recursos, rede, segurança, gestão, governança, automação'
@@ -2079,13 +2176,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 2
   subject: Hierarquia recomendada de management groups e atribuição de Azure Policy
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: intermediate root; Platform (Identity, Management, Connectivity, Security); Landing zones (Corp, Online, Local); Sandboxes; Decommissioned; hierarquia rasa (três a quatro níveis); não criar management groups por ambiente nem por região; não dar RBAC a times de workload em escopo de management group; management group padrão para novas assinaturas; limitar políticas na raiz.'
+  notes: 'Página lida em 2026-10-23: intermediate root; Platform (Identity, Management, Connectivity, Security); Landing zones (Corp, Online, Local); Sandboxes; Decommissioned; hierarquia rasa (três a quatro níveis); não criar management groups por ambiente nem por região; não dar RBAC a times de workload em escopo de management group; management group padrão para novas assinaturas; limitar políticas na raiz. Reconferido em 2026-10-29 (atualizado em 19/12/2025): limite de seis níveis sem contar a raiz e as assinaturas; management group de sandbox como bom candidato a padrão para novas assinaturas; estrutura por localização quando houver exigência regulatória de residência ou soberania; Local descrito como management group de landing zones locais (híbridas).'
 - id: AZURE-POLICY-EFFECTS
   title: Azure Policy definitions effect basics
   publisher: Microsoft
@@ -2100,13 +2198,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Efeitos de Azure Policy e ordem de avaliação
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: efeitos addToNetworkGroup, append, audit, auditIfNotExists, deny, denyAction, deployIfNotExists, disabled, manual, modify, mutate; ordem: disabled, append e modify, deny, audit, manual, auditIfNotExists, denyAction; auditIfNotExists e deployIfNotExists avaliados após a requisição.'
+  notes: 'Página lida em 2026-10-23: efeitos addToNetworkGroup, append, audit, auditIfNotExists, deny, denyAction, deployIfNotExists, disabled, manual, modify, mutate; ordem: disabled, append e modify, deny, audit, manual, auditIfNotExists, denyAction; auditIfNotExists e deployIfNotExists avaliados após a requisição. Reconferido em 2026-10-29: lista de 11 efeitos, ordem de avaliação e avaliação posterior de auditIfNotExists e deployIfNotExists; um único efeito por definição.'
 - id: AZURE-RESOURCE-GRAPH
   title: What is Azure Resource Graph?
   publisher: Microsoft
@@ -2121,13 +2221,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Consulta de recursos em escala com KQL e histórico de mudanças de 14 dias
   billing_risk: Nenhum
   prerequisites: —
-  notes: Página lida em 2026-10-23.
+  notes: 'Página lida em 2026-10-23. Reconferido em 2026-11-04 (atualizada em 19/08/2026): linguagem baseada em KQL; últimos 14 dias de mudanças de configuração; dados não fortemente consistentes, indexados com pequena latência.'
 - id: AZURE-SECURITY-ARCH-PTBR
   title: Arquitetura de segurança no Azure — introdução (pt-BR)
   publisher: Microsoft
@@ -2142,6 +2243,7 @@ references:
   verified_on: '2026-11-04'
   modules:
   - M06
+  - M10
   reading_role: reference
   priority: 3
   subject: Visão geral de arquitetura de segurança no Azure
@@ -2162,7 +2264,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 3
   subject: Cinco pilares, incluindo Security
@@ -2185,6 +2288,8 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M00
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: Pilar de segurança do Azure Well-Architected
@@ -2209,6 +2314,8 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M02
+  - M10
+  - M11
   reading_role: exercises
   priority: 2
   subject: Checklist de revisão de segurança
@@ -2268,6 +2375,9 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M00
+  - M09
+  - M10
+  - M11
   reading_role: deep-dive
   priority: 2
   subject: Segurança em cloud em 12 domínios
@@ -2324,7 +2434,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Centro de arquitetura do Google Cloud
@@ -2343,7 +2455,8 @@ references:
   redistribution: Not Verified
   verification: Pending
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 3
   subject: Fundamentos de arquitetura no Google Cloud
@@ -2364,7 +2477,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Admin Activity, Data Access, System Event e Policy Denied
@@ -2385,13 +2500,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Inventário de metadados de recursos e políticas, histórico de 35 dias, exportação e feeds
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: não projetado para consulta em tempo real; eventualmente consistente.'
+  notes: 'Página lida em 2026-10-23: não projetado para consulta em tempo real; eventualmente consistente. Reconferido em 2026-11-04 (atualizada em 26/10/2026): histórico de criação, alteração e exclusão mantido por até 35 dias; não projetado para consulta em tempo real; sincronização periódica.'
 - id: GCP-ENTERPRISE-FOUNDATIONS
   title: Enterprise foundations blueprint (formerly security foundations blueprint)
   publisher: Google Cloud
@@ -2409,6 +2525,8 @@ references:
   - M00
   - M02
   - M06
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: Blueprint de fundação corporativa no Google Cloud
@@ -2439,7 +2557,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 2
   subject: Restrições de configuração (o quê) complementares ao IAM (quem)
@@ -2460,7 +2579,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: essential
   priority: 2
   subject: Organização, pastas, projetos e recursos; herança de políticas
@@ -2480,14 +2600,16 @@ references:
   availability: Free Online Reading
   redistribution: Not Verified
   verification: Verified
-  verified_on: '2026-10-23'
-  modules: []
+  verified_on: '2026-12-16'
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Detecção de vulnerabilidades e ameaças, posturas e conformidade; níveis de serviço
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: níveis Standard, Premium e Enterprise; Enterprise descontinuado, com encerramento previsto para 21/05/2027 e migração para Premium; ativação por projeto ou organização; conectores para AWS e Azure listados no nível Enterprise; exportação para BigQuery e Pub/Sub.'
+  notes: 'Página lida em 2026-10-23: níveis Standard, Premium e Enterprise; Enterprise descontinuado, com encerramento previsto para 21/05/2027 e migração para Premium; ativação por projeto ou organização; conectores para AWS e Azure listados no nível Enterprise; exportação para BigQuery e Pub/Sub. Em 2026-12-16, página de descontinuações do produto reconferida (<https://docs.cloud.google.com/security-command-center/docs/deprecations>): Enterprise inalterado; DSPM descontinuado em 14/09/2026, com encerramento a partir de 01/02/2027.'
 - id: GCP-WAF-SECURITY
   title: 'Well-Architected Framework: Security, privacy, and compliance pillar'
   publisher: Google Cloud
@@ -2504,6 +2626,7 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M02
+  - M10
   reading_role: reference
   priority: 3
   subject: Princípios de segurança, privacidade e compliance
@@ -2548,13 +2671,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: 'CNAPP: CSPM (foundational e Defender CSPM), DevSecOps e planos CWPP; multicloud'
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: Foundational CSPM gratuito com secure score e conexão multicloud; Defender CSPM pago com attack path analysis, cloud security explorer e data security posture; planos para servidores, storage, bancos, contêineres, App Service, Key Vault, Resource Manager, APIs; conectores agentless para AWS e GCP; Microsoft cloud security benchmark aplicado a Azure, AWS e GCP.'
+  notes: 'Página lida em 2026-10-23: Foundational CSPM gratuito com secure score e conexão multicloud; Defender CSPM pago com attack path analysis, cloud security explorer e data security posture; planos para servidores, storage, bancos, containers, App Service, Key Vault, Resource Manager, APIs; conectores agentless para AWS e GCP; Microsoft cloud security benchmark aplicado a Azure, AWS e GCP. Reconferido em 2026-10-29: planos de CWPP incluem Defender for DNS, mas, para novas assinaturas, os alertas de DNS fazem parte do Defender for Servers P2 (o plano separado continua para quem já o tinha); planos de APIs e AI Services; code pipeline insights com Azure DevOps, GitHub e GitLab em Foundational e Defender CSPM; DSPM em Defender CSPM ou Defender for Storage. Página quickstart-onboard-aws lida em 2026-11-04: o conector de organização usa só a conta de gerenciamento da AWS (administrador delegado não suportado) e cria conectores para as contas-membro; habilitar o CIEM como parte do Defender CSPM exige papel Security Admin e permissão Application.ReadWrite.All no tenant.'
 - id: MS-MCRA
   title: Microsoft Cybersecurity Reference Architectures (MCRA)
   publisher: Microsoft
@@ -2572,6 +2697,8 @@ references:
   modules:
   - M02
   - M07
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Arquiteturas de referência de segurança, Zero Trust e antipadrões
@@ -2582,8 +2709,8 @@ references:
   title: 'Study guide for Exam SC-100: Microsoft Cybersecurity Architect'
   publisher: Microsoft
   year: 2026
-  edition: Habilidades atualizadas em 21/09/2026
-  url: https://learn.microsoft.com/en-us/certifications/resources/study-guides/SC-100
+  edition: Guia atualizado em 21/09/2026; habilidades vigentes a partir de 21/10/2026
+  url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100
   type: Guide
   language: en
   level: architect
@@ -2591,14 +2718,16 @@ references:
   availability: Free Online Reading
   redistribution: Not Verified
   verification: Verified
-  verified_on: '2026-10-23'
-  modules: []
+  verified_on: '2026-12-16'
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Habilidades medidas do SC-100
   billing_risk: Guia gratuito; exame pago
   prerequisites: —
-  notes: 'Página lida em 2026-10-23 (atualizada em 21/09/2026; habilidades vigentes a partir de 21/10/2026): quatro grupos — práticas e prioridades (20–25%); operações de segurança, identidade e conformidade (25–30%); infraestrutura (25–30%); aplicações e dados (20–25%). A versão em português costuma ser atualizada cerca de oito semanas depois.'
+  notes: 'Página lida em 2026-10-23 (atualizada em 21/09/2026; habilidades vigentes a partir de 21/10/2026): quatro grupos — práticas e prioridades (20–25%); operações de segurança, identidade e conformidade (25–30%); infraestrutura (25–30%); aplicações e dados (20–25%). A versão em português costuma ser atualizada cerca de oito semanas depois. Reconferido em 2026-11-04: ''Skills measured as of October 21, 2026''; página atualizada em 21/09/2026; quatro grupos e pesos inalterados; versões localizadas atualizadas cerca de oito semanas depois da versão em inglês. Conferido item a item em 2026-11-14, com a URL canônica. Reconferido em 2026-12-16: data, grupos e pesos inalterados.'
 - id: MS-SC100-PATH
   title: 'SC-100: Design solutions that align with security best practices and priorities (learning path)'
   publisher: Microsoft
@@ -2613,6 +2742,7 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M02
+  - M10
   reading_role: reference
   priority: 3
   subject: Trilha gratuita do SC-100
@@ -2633,7 +2763,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: CNAPP e componentes CSPM, CWPP, CIEM e varredura de IaC
@@ -2662,6 +2793,9 @@ references:
   modules:
   - M00
   - M01
+  - M09
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: 'Definição de cloud computing: características essenciais, modelos de serviço e de implantação'
@@ -2681,7 +2815,7 @@ references:
   prerequisites: —
   notes: 'Página oficial e PDF conferidos: as cinco características (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service), os três modelos de serviço e os quatro de implantação estão na seção 2, pp. 2–3. Documento curto e ainda sem revisão.'
 - id: AWS-DX-ENCRYPTION
-  title: Encryption in transit in AWS Direct Connect
+  title: Encryption in AWS Direct Connect
   publisher: AWS
   year: Pending
   edition: Documentação online; data não exibida
@@ -2694,13 +2828,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Direct Connect não cifra por padrão; opções MACsec e VPN sobre Direct Connect
   billing_risk: Nenhum
   prerequisites: —
-  notes: Página lida em 2026-10-23.
+  notes: 'Página lida em 2026-10-23. Reconferido em 2026-10-29: ''AWS Direct Connect does not encrypt your traffic that is in transit by default''; opções: Site-to-Site VPN sobre Direct Connect (conexão privada cifrada com IPsec) e MACsec, que cifra ''from your corporate data center to the Direct Connect location''; a página não detalha quais conexões suportam MACsec (remete à página MAC Security in Direct Connect, não lida).'
 - id: AWS-ROUTE53-RESOLVER
   title: What is Route 53 VPC Resolver?
   publisher: AWS
@@ -2715,13 +2851,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: 'DNS híbrido: endpoints de entrada e saída e regras de encaminhamento'
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: o serviço passou a se chamar Route 53 VPC Resolver; endpoints de entrada recebem consultas da rede on-premises; endpoints de saída encaminham consultas para resolvedores on-premises; regras por domínio, compartilháveis entre contas.'
+  notes: 'Página lida em 2026-10-23: o serviço passou a se chamar Route 53 VPC Resolver; endpoints de entrada recebem consultas da rede on-premises; endpoints de saída encaminham consultas para resolvedores on-premises; regras por domínio, compartilháveis entre contas. Reconferido em 2026-11-04: renomeado de Route 53 Resolver para Route 53 VPC Resolver quando o Route 53 Global Resolver foi lançado; a VPC se conecta ao resolvedor pelo endereço VPC+2; endpoints de entrada e saída; regras aplicadas à VPC e compartilháveis entre contas.'
 - id: AWS-SITE-TO-SITE-VPN
   title: What is AWS Site-to-Site VPN?
   publisher: AWS
@@ -2736,7 +2874,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: VPN IPsec entre redes on-premises e VPCs
@@ -2757,7 +2897,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Projeção de servidores, Kubernetes e SQL Server externos no Azure Resource Manager
@@ -2778,7 +2920,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Endpoints de entrada e saída, rulesets de encaminhamento e links de VNet
@@ -2799,7 +2942,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 2
   subject: ExpressRoute não cifra por padrão; MACsec no ExpressRoute Direct e IPsec sobre private peering
@@ -2820,7 +2964,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Conexão privada com o Azure por provedor; redundância e resiliência
@@ -2841,7 +2986,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: 'DNS híbrido: política de servidor de entrada, zonas de encaminhamento, peering de DNS, hub-and-spoke'
@@ -2862,13 +3008,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: HA VPN, Dedicated, Partner e Cross-Cloud Interconnect; cifragem
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: HA VPN com SLA de 99,99% ou 99,9% conforme topologia; Dedicated Interconnect de 10, 100 ou 400 Gbps; Partner Interconnect; Cross-Cloud Interconnect para AWS, Azure, OCI e Alibaba com duas conexões para o SLA; HA VPN sobre Cloud Interconnect para cifrar; com Partner Interconnect é preciso acrescentar IPsec.'
+  notes: 'Página lida em 2026-10-23: HA VPN com SLA de 99,99% ou 99,9% conforme topologia; Dedicated Interconnect de 10, 100 ou 400 Gbps; Partner Interconnect; Cross-Cloud Interconnect para AWS, Azure, OCI e Alibaba com duas conexões para o SLA; HA VPN sobre Cloud Interconnect para cifrar; com Partner Interconnect é preciso acrescentar IPsec. Reconferido em 2026-11-04 (atualizada em 26/10/2026): SLA do HA VPN de 99,99% ou 99,9% conforme topologia e configuração; uma única interface ativa com um IP externo não tem SLA de disponibilidade; HA VPN sobre Cloud Interconnect para cifrar com IPsec; com Partner Interconnect é preciso acrescentar IPsec; Cross-Cloud Interconnect exige duas conexões para o SLA, com um par por provedor adicional. A página não menciona MACsec.'
 - id: CIS-CONTROLS-V8-1
   title: CIS Critical Security Controls v8.1
   publisher: Center for Internet Security
@@ -2889,12 +3036,15 @@ references:
   - M06
   - M07
   - M08
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Controles priorizados e grupos de implementação IG1–IG3
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página oficial conferida: v8.1 descrita como atualização iterativa da v8, com mapeamentos realinhados ao CSF 2.0, inclusão da função Govern, glossário ampliado e classes de ativos revisadas. Página de Implementation Groups: 153 safeguards nas versões 8 e 8.1; IG1 é ''essential cyber hygiene'' e todo ambiente deveria começar por ele; IG3 inclui todos os safeguards. Contagem por IG não conferida (está em imagem). Licença não exibida — redistribuição não verificada. Reconferido em 2026-10-28: página de Implementation Groups — IG1 como essential cyber hygiene, recomendação de que toda organização comece pelo IG1, IG3 composto por todos os Controls e Safeguards, total de 153 Safeguards na v8 e na v8.1. Em 2026-10-29: lista dos 18 controles da v8.1, com números e nomes, conferida na página oficial cis-controls-list (cisecurity.org). Nomes conferidos na página cis-controls-list em 2026-10-29: 1 Inventory and Control of Enterprise Assets; 2 Inventory and Control of Software Assets; 3 Data Protection; 4 Secure Configuration of Enterprise Assets and Software; 5 Account Management; 6 Access Control Management; 7 Continuous Vulnerability Management; 8 Audit Log Management; 9 Email and Web Browser Protections; 10 Malware Defenses; 11 Data Recovery; 12 Network Infrastructure Management; 13 Network Monitoring and Defense; 14 Security Awareness and Skills Training; 15 Service Provider Management; 16 Application Software Security; 17 Incident Response Management; 18 Penetration Testing.'
+  notes: 'Página oficial conferida: v8.1 descrita como atualização iterativa da v8, com mapeamentos realinhados ao CSF 2.0, inclusão da função Govern, glossário ampliado e classes de ativos revisadas. Página de Implementation Groups: 153 safeguards nas versões 8 e 8.1; IG1 é ''essential cyber hygiene'' e todo ambiente deveria começar por ele; IG3 inclui todos os safeguards. Contagem por IG não conferida (está em imagem). Licença não exibida — redistribuição não verificada. Reconferido em 2026-10-28: página de Implementation Groups — IG1 como essential cyber hygiene, recomendação de que toda organização comece pelo IG1, IG3 composto por todos os Controls e Safeguards, total de 153 Safeguards na v8 e na v8.1. Em 2026-10-29: lista dos 18 controles da v8.1, com números e nomes, conferida na página oficial cis-controls-list (cisecurity.org). Nomes conferidos na página cis-controls-list em 2026-10-29: 1 Inventory and Control of Enterprise Assets; 2 Inventory and Control of Software Assets; 3 Data Protection; 4 Secure Configuration of Enterprise Assets and Software; 5 Account Management; 6 Access Control Management; 7 Continuous Vulnerability Management; 8 Audit Log Management; 9 Email and Web Browser Protections; 10 Malware Defenses; 11 Data Recovery; 12 Network Infrastructure Management; 13 Network Monitoring and Defense; 14 Security Awareness and Skills Training; 15 Service Provider Management; 16 Application Software Security; 17 Incident Response Management; 18 Penetration Testing. Em 2026-11-04: títulos das safeguards dos Controles 1 (1.1 a 1.5) e 2 (2.1 a 2.7) conferidos na CIS Controls Assessment Specification for Controls v8.1, hospedada em domínio da CIS (cas.docs.cisecurity.org).'
 - id: CISA-BOD-23-01
   title: 'BOD 23-01: Improving Asset Visibility and Vulnerability Detection on Federal Networks'
   publisher: CISA
@@ -2909,13 +3059,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Descoberta automatizada de ativos a cada 7 dias e enumeração de vulnerabilidades a cada 14 dias
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: obrigatória apenas para agências civis federais dos EUA; usada no curso como referência de prática, não como obrigação.'
+  notes: 'Página lida em 2026-10-23: obrigatória apenas para agências civis federais dos EUA; usada no curso como referência de prática, não como obrigação. Reconferido em 2026-11-04: emitida em 03/10/2022; ''Perform automated asset discovery every 7 days''; enumeração de vulnerabilidades em todos os ativos descobertos a cada 14 dias; ''Continuous and comprehensive asset visibility is a basic pre-condition''; aplica-se a sistemas do Federal Civilian Executive Branch.'
 - id: ISACA-ISO27001-TRANSITION-2024
   title: 'Navigating the ISO/IEC 27001:2022 Transition: A 90-Day Challenge'
   publisher: ISACA Journal
@@ -3011,6 +3162,7 @@ references:
   - M03
   - M04
   - M07
+  - M11
   reading_role: essential
   priority: 1
   subject: Resultados de cibersegurança; seis Functions; Profiles e Tiers
@@ -3281,6 +3433,9 @@ references:
   - M06
   - M07
   - M08
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Catálogo de controles; Release 5.2.0 com foco em atualização e integridade de software
@@ -3454,12 +3609,79 @@ references:
   modules:
   - M03
   - M05
+  - M11
   reading_role: reference
   priority: 2
   subject: Requisitos de segurança para ambientes de dados de cartão
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Anúncio oficial do PCI SSC conferido em 2026-10-28 (blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1): publicação em 11/06/2024, sem requisitos adicionados ou removidos, v4.0 retirada em 31/12/2024 e data de vigência dos requisitos futuros (31/03/2025) mantida. Página oficial do padrão conferida (pcisecuritystandards.org/standards/pci-dss/): aplica-se a entidades que armazenam, processam ou transmitem dados de portadores de cartão ou dados sensíveis de autenticação e às que podem afetar a segurança do CDE; a exigência de conformidade fica a critério de organizações que mantêm programas de conformidade, como bandeiras e adquirentes. Estrutura de 12 requisitos em 6 objetivos conferida apenas em fonte secundária (opensecurityarchitecture.org); o documento oficial exige aceite de licença e não foi lido.'
+  notes: 'Anúncio oficial do PCI SSC conferido em 2026-10-28 (blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1): publicação em 11/06/2024, sem requisitos adicionados ou removidos, v4.0 retirada em 31/12/2024 e data de vigência dos requisitos futuros (31/03/2025) mantida. Página oficial do padrão conferida (pcisecuritystandards.org/standards/pci-dss/): aplica-se a entidades que armazenam, processam ou transmitem dados de portadores de cartão ou dados sensíveis de autenticação e às que podem afetar a segurança do CDE; a exigência de conformidade fica a critério de organizações que mantêm programas de conformidade, como bandeiras e adquirentes. Estrutura de 12 requisitos em 6 objetivos conferida apenas em fonte secundária (opensecurityarchitecture.org); o documento oficial exige aceite de licença e não foi lido. Os requisitos 11.4.5, 11.4.6, 12.5.2 e 12.5.2.1 foram conferidos no SAQ D da mesma versão (PCI-SAQ-D-SP-401).'
+- id: PCI-SSC-SCOPING-2017
+  title: 'Information Supplement — Guidance for PCI DSS Scoping and Network Segmentation'
+  publisher: PCI Security Standards Council
+  year: 2017
+  edition: v1.1 (maio de 2017)
+  url: https://listings.pcisecuritystandards.org/documents/Guidance-PCI-DSS-Scoping-and-Segmentation_v1_1.pdf
+  type: Guide
+  language: en
+  level: professional
+  category: governance-risk
+  availability: Free Download
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-12-16'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Escopo do PCI DSS, categorias de sistemas e segmentação
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Trechos do PDF oficial conferidos em 2026-12-16: Sec. 1.1, p. 4 (suplementa, não substitui o padrão); Sec. 2, p. 6 (segmentação não é requisito, é fortemente recomendada; sem segmentação adequada, a rede inteira está no escopo); Sec. 3, p. 12 (categorias de escopo; sistemas que prestam autenticação ao CDE estão no escopo e não podem dar caminho a sistemas fora dele; critérios para ficar fora); Sec. 4.1, p. 15 (serviços de diretório e autenticação como serviços compartilhados no escopo). Documento anterior ao PCI DSS v4.0; usar como orientação.'
+- id: PCI-SSC-SCOPING-MODERN-2024
+  title: 'Information Supplement — PCI DSS Scoping and Segmentation Guidance for Modern Network Architectures'
+  publisher: PCI Security Standards Council
+  year: 2024
+  edition: setembro de 2024
+  url: https://docs-prv.pcisecuritystandards.org/Guidance%20Document/PCI%20DSS%20General/PCI-DSS-Scoping-and-Segmentation-Guidance-for-Modern-Network-Architectures.pdf
+  type: Guide
+  language: en
+  level: professional
+  category: governance-risk
+  availability: Free Download
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-12-16'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Escopo e segmentação do PCI DSS em multicloud, ambientes híbridos e zero trust
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Trechos do PDF oficial conferidos em 2026-12-16: Sec. 2, p. 4 (declaração de escopo, com remissão à seção 4 do PCI DSS v4.0.1; para ficar fora, o sistema não pode afetar os dados nem se for comprometido, e a segmentação é verificada por teste de intrusão); Sec. 3.1, p. 7 (VPN ou link privado não bastam como segmentação); Sec. 3.2, p. 9 (pipelines e console no teste); Sec. 5.1, p. 17 (ataque ao AD ou ao IAM); Sec. 7.1, p. 24 (pipelines que publicam no CDE no escopo); Sec. 8, p. 27 e 28 (11.4.5, 12.5.2 e 12.5.2.1). Suplementa, não substitui o padrão.'
+- id: PCI-SAQ-D-SP-401
+  title: 'PCI DSS v4.0.1 — Self-Assessment Questionnaire D for Service Providers'
+  publisher: PCI Security Standards Council
+  year: 2025
+  edition: r2 (janeiro de 2025)
+  url: 'https://docs-prv.pcisecuritystandards.org/SAQ%20(Assessment)/SAQ/PCI-DSS-v4-0-1-SAQ-D-Service-Provider-r2.pdf'
+  type: Standard
+  language: en
+  level: professional
+  category: governance-risk
+  availability: Free Download
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-12-16'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Texto dos requisitos do PCI DSS v4.0.1 para autoavaliação
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Requisitos conferidos no PDF oficial em 2026-12-16: 11.4.5 (p. 104), 11.4.6 (p. 105), 12.5.2 (p. 117 e 118) e 12.5.2.1 (p. 119). Reproduz os requisitos, sem as orientações do padrão integral.'
 - id: SABSA-CATALOG
   title: SABSA — White Paper Requests (catálogo de white papers)
   publisher: The SABSA Institute
@@ -3516,13 +3738,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
   reading_role: essential
   priority: 1
   subject: Boas práticas de IAM na AWS
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: 14 práticas — federação com credenciais temporárias para humanos, papéis para workloads, MFA (resistente a phishing quando possível), proteção do root, privilégio mínimo, Access Analyzer, revisão de não usados, condições, verificação de acesso público e entre contas, guardrails com SCPs e RCPs, permissions boundaries.'
+  notes: 'Página lida em 2026-10-23: 14 práticas — federação com credenciais temporárias para humanos, papéis para workloads, MFA (resistente a phishing quando possível), proteção do root, privilégio mínimo, Access Analyzer, revisão de não usados, condições, verificação de acesso público e entre contas, guardrails com SCPs e RCPs, permissions boundaries. Reconferido em 2026-10-29: 14 títulos, inclusive ''Apply least-privilege permissions''; MFA: ''We recommend that you use phishing-resistant MFA such as passkeys and security keys wherever possible.'''
 - id: AWS-IAM-IDENTITY-CENTER
   title: What is IAM Identity Center?
   publisher: AWS
@@ -3537,13 +3760,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Acesso da força de trabalho a contas e aplicações AWS
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: conectar o IdP existente ou criar usuários; permission sets para funções comuns em várias contas; instância de organização como boa prática e única que gerencia acesso a contas.'
+  notes: 'Página lida em 2026-10-23: conectar o IdP existente ou criar usuários; permission sets para funções comuns em várias contas; instância de organização como boa prática e única que gerencia acesso a contas. Reconferido em 2026-10-29 (identity-center-instances.html): instância de organização recomendada para minimizar pontos de gestão; instâncias de conta sem permissões multi-conta nem portal de acesso às contas AWS. Anúncio What''s New de 05/08/2026: em novas instâncias de organização, a gestão de acesso a contas AWS passou a ser opcional na configuração inicial; sem ela, o serviço não provisiona seu service-linked role nas contas-membro; pode ser habilitada depois. Página manage-your-identity-source-considerations.html lida em 2026-11-04: na troca entre dois IdPs externos, o IAM Identity Center preserva usuários, grupos, associações e atribuições, desde que as asserções do novo IdP tragam os nomes de usuário existentes; com SCIM, conferir o casamento de usuários e grupos; sessões ativas persistem até o fim da duração máxima configurada e podem ser encerradas pela console.'
 - id: AWS-IAM-OIDC-ROLE
   title: Create a role for OpenID Connect federation (console) — AWS IAM User Guide
   publisher: AWS
@@ -3560,6 +3785,8 @@ references:
   verified_on: '2026-10-29'
   modules:
   - M06
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Papéis do IAM para federação OIDC (sts:AssumeRoleWithWebIdentity) e condições de confiança
@@ -3580,7 +3807,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M10
   reading_role: reference
   priority: 2
   subject: Avaliação de políticas de identidade, de recurso, permissions boundaries, SCPs e RCPs; acesso entre contas
@@ -3601,13 +3830,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Credenciais temporárias para workloads fora da AWS com certificados X.509
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: trust anchors (AWS Private CA ou CA externa), perfis com session policy, papéis que confiam no serviço; fronteira de confiança é a conta, salvo condições na política de confiança.'
+  notes: 'Página lida em 2026-10-23: trust anchors (AWS Private CA ou CA externa), perfis com session policy, papéis que confiam no serviço; fronteira de confiança é a conta, salvo condições na política de confiança. Página trust-model.html lida em 2026-10-29: o serviço valida que o certificado foi emitido por CA configurada como trust anchor na conta; recomenda condições adicionais sobre atributos do certificado (Subject, Issuer e SAN viram PrincipalTag) e recomenda fortemente aws:SourceArn ou aws:SourceAccount ou sts:SourceIdentity na política de confiança; exemplo com aws:SourceArn do trust anchor e aws:PrincipalTag/x509Subject/CN.'
 - id: AWS-IDC-ENTRA
   title: Configure SAML and SCIM with Microsoft Entra ID and IAM Identity Center
   publisher: AWS
@@ -3622,7 +3853,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Entra ID como fonte de identidade do IAM Identity Center
@@ -3643,13 +3875,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: reference
   priority: 2
   subject: 'Atribuições de função: principal, definição e escopo; modelo aditivo; deny assignments'
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: quatro níveis de escopo (management group, assinatura, grupo de recursos, recurso); modelo aditivo; deny assignment aplicável bloqueia o acesso antes do cálculo das permissões; condições em atribuições.'
+  notes: 'Página lida em 2026-10-23: quatro níveis de escopo (management group, assinatura, grupo de recursos, recurso); modelo aditivo; deny assignment aplicável bloqueia o acesso antes do cálculo das permissões; condições em atribuições. Em 2026-10-29, a página de deny assignments (AZURE-DENY-ASSIGNMENTS) foi lida: o cliente não cria deny assignments diretamente, salvo pelas configurações de negação de deployment stacks.'
 - id: CISA-MFA-GUIDANCE-2022
   title: Guidance on Phishing-Resistant and Numbers Matching Multifactor Authentication
   publisher: CISA (via alerta TLP:WHITE do Health-ISAC)
@@ -3686,7 +3919,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Provisionamento unidirecional para Cloud Identity e SSO por SAML com o Entra ID
@@ -3707,13 +3941,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
   reading_role: essential
   priority: 2
   subject: Principais, papéis (básicos, predefinidos, personalizados), políticas de permissão e negação, principal access boundary, condições
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: não se concedem permissões diretamente; papéis básicos não devem ser usados em produção; política de permissão efetiva é a união com as dos ancestrais; deny policies bloqueiam permissões mesmo concedidas; PAB define recursos elegíveis; Privileged Access Manager para acesso temporário; API eventualmente consistente.'
+  notes: 'Página lida em 2026-10-23: não se concedem permissões diretamente; papéis básicos não devem ser usados em produção; política de permissão efetiva é a união com as dos ancestrais; deny policies bloqueiam permissões mesmo concedidas; PAB define recursos elegíveis; Privileged Access Manager para acesso temporário; API eventualmente consistente. Em 2026-11-04 (revisão final do Professional), a página Roles overview (docs.cloud.google.com/iam/docs/roles-overview, atualizada em 2026-11-04) informa que os papéis básicos são Admin (roles/admin), Writer (roles/writer) e Reader (roles/reader), que Owner, Editor e Viewer são os papéis básicos legados e que ''In production environments, do not grant basic roles unless there is no alternative''.'
 - id: GCP-SA-BEST-PRACTICES
   title: Best practices for using service accounts securely
   publisher: Google Cloud
@@ -3728,13 +3963,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Evitar chaves de contas de serviço, contas de serviço dedicadas, impersonação limitada
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: evitar chaves sempre que possível; contas de serviço anexadas e workload identity federation; contas padrão podem receber Editor automaticamente — desabilitar com restrição organizacional; restrições de criação de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024.'
+  notes: 'Página lida em 2026-10-23: evitar chaves sempre que possível; contas de serviço anexadas e workload identity federation; contas padrão podem receber Editor automaticamente — desabilitar com restrição organizacional; restrições de criação de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024. Reconferido em 2026-10-29 (atualizada em 26/10/2026): com chave, ''there is no reliable way to tell who used the key''; impersonação registra o principal que agiu como a conta de serviço, e o guia recomenda evitar que usuários impersonem contas mais privilegiadas; a restrição que desabilita concessões automáticas não remove o Editor das contas padrão já existentes; restrições de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024.'
 - id: GCP-WORKFORCE-IDF
   title: Workforce Identity Federation — Google Cloud IAM
   publisher: Google Cloud
@@ -3749,7 +3986,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Federação sem sincronização para a força de trabalho
@@ -3773,6 +4011,9 @@ references:
   modules:
   - M06
   - M07
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Federação de identidades de workload externas sem chaves de conta de serviço
@@ -3796,7 +4037,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: 'CIEM: visão única de permissões entre nuvens e privilégio mínimo'
@@ -3820,6 +4062,8 @@ references:
   modules:
   - M06
   - M08
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Recuperação de floresta do Active Directory após falha ou comprometimento de todos os DCs
@@ -3844,6 +4088,8 @@ references:
   - M06
   - M07
   - M08
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Planos de controle, gestão e dados; caminhos de acesso; princípios para papéis privilegiados
@@ -3864,7 +4110,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Sincronização AD → Entra ID com agentes leves e orquestração na nuvem
@@ -3886,6 +4134,7 @@ references:
   verification: Verified
   verified_on: '2026-10-23'
   modules:
+  - M10
   - M07
   reading_role: reference
   priority: 2
@@ -3911,12 +4160,456 @@ references:
   - M06
   - M07
   - M08
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: 'PHS, PTA e federação: dependências e resiliência'
   billing_risk: Nenhum
   prerequisites: —
   notes: 'Página lida em 2026-10-23 (versão localizada, conteúdo em inglês): recomendação de habilitar PHS em qualquer cenário, como contingência e para detecção de credenciais vazadas; PTA e federação dependem do ambiente local; failover manual. Reconferido em 2026-10-29: PHS em qualquer método (contingência; troca manual pelo Entra Connect; relatório de credenciais vazadas do ID Protection exige PHS; failover só se configurado antes da falha); com PHS, organizações voltaram a operar em horas após ransomware, sem PHS levaram semanas; PTA com um ou mais agentes, três recomendados; federação com dois ou mais AD FS e dois ou mais WAP na DMZ, balanceamento e certificado TLS. A página não trata do certificado de assinatura de tokens. Correção em 2026-10-29 (revisão independente): a tabela comparativa lista, para PHS, só ''Disabled accounts (up to 30-minute delay)''; o texto diz que os estados de senha expirada e conta bloqueada não são sincronizados. PTA e federação aplicam conta desabilitada, bloqueada, expirada, senha expirada e horário de logon.'
+- id: AWS-IAM-THIRD-PARTY
+  title: Access to AWS accounts owned by third parties — IAM User Guide
+  publisher: Amazon Web Services
+  year: 2026
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Acesso de terceiros por papel entre contas e uso do external ID
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: o external ID trata o problema do confused deputy; em ambiente com vários clientes, um external ID por conta, gerado pelo terceiro; a AWS não o trata como segredo; aparece na política de confiança como condição sts:ExternalId.'
+- id: AWS-IAM-PERMISSIONS-BOUNDARIES
+  title: Permissions boundaries for IAM entities — IAM User Guide
+  publisher: Amazon Web Services
+  year: 2026
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Permissions boundaries, sua avaliação e o padrão de delegação sem escalada
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: boundary é uma política gerenciada (da AWS ou do cliente) que define o máximo para usuário ou papel; interseção com a política de identidade; política de recurso que nomeia o ARN do papel é limitada pela boundary, mas a que nomeia o ARN da sessão do papel não é; exemplo de delegação com a condição iam:PermissionsBoundary e negações explícitas para alterar ou excluir as políticas de boundary e para remover a boundary.'
+- id: AWS-SG-RULES
+  title: Security group rules — Amazon VPC User Guide
+  publisher: Amazon Web Services
+  year: 2026
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Regras de security groups, padrões de entrada e saída e referência a outros security groups
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29 (versão espelhada no EC2 User Guide): security group novo não tem regras de entrada e tem uma regra de saída que permite todo o tráfego; só regras de permissão; regras de vários security groups associados são agregadas; security group pode ser origem ou destino de uma regra. A página Default security groups recomenda não usar o security group padrão.'
+- id: AWS-NFW-BEST-PRACTICES
+  title: AWS Security Services Best Practices — AWS Network Firewall (Deployment architecture; Cost considerations)
+  publisher: Amazon Web Services
+  year: 2026
+  edition: Guia online mantido pela AWS; data não exibida
+  url: https://aws.github.io/aws-security-services-best-practices/guides/network-firewall/deployment-architecture/docs/
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Modelos de implantação do AWS Network Firewall e custos de roteamento entre zonas
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Páginas lidas em 2026-10-29: modelo centralizado descrito como o mais comum e recomendado para ambientes multi-conta, com menor custo de endpoints e gestão simplificada; VPC de inspeção própria exige appliance mode no anexo do Transit Gateway, cuja ausência causa roteamento assimétrico; modelo distribuído mantém o tráfego local e dá domínios de falha independentes, com mais endpoints e mais gestão (exemplo: 10 VPCs em 3 AZs exigem 30 endpoints); modelo combinado não recomendado como ponto de partida. Custos: roteamento entre AZs dobra os custos de transferência e acrescenta latência; cada AZ deve ter seu endpoint, com rotas para o endpoint local.'
+- id: AWS-IAM-DISABLE-TEMP-PERMS
+  title: Disabling permissions for temporary security credentials — IAM User Guide
+  publisher: Amazon Web Services
+  year: 2026
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Efeito de mudanças de permissão sobre credenciais temporárias já emitidas e revogação de sessões
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: permissões de credenciais temporárias são avaliadas a cada requisição; mudar a política do papel afeta inclusive credenciais emitidas antes; atualizações podem levar alguns minutos; credenciais temporárias valem até expirar (900 s a 129.600 s; padrão de 43.200 s) e a revogação exige também mudar permissões; exemplo de negação por aws:PrincipalArn ou aws:SourceIdentity.'
+- id: MS-ENTRA-EMERGENCY-ACCESS
+  title: Manage emergency access admin accounts — Microsoft Entra ID
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 05/06/2026
+  url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
+  type: Documentation
+  language: en
+  level: professional
+  category: identity
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M10
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: 'Contas de emergência no Entra ID — quantidade, autenticação, exclusões de acesso condicional, alertas e testes'
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: duas ou mais contas de emergência; métodos sem senha que atendem à MFA obrigatória — passkey (FIDO2), recomendado, ou autenticação baseada em certificado — diferentes dos usados pelos administradores comuns; excluir as contas apenas das políticas de acesso condicional que bloqueiam ou restringem a entrada (políticas em modo de relatório não precisam de exclusão), de preferência por um grupo dedicado; alerta de severidade crítica a cada uso; validação pelo menos a cada 90 dias e após mudanças de equipe ou de assinaturas. Página reconferida em 2026-11-04: validação pelo menos a cada 90 dias, após mudanças de equipe e de assinaturas; teste regular (por exemplo, trimestral) de entrada com a configuração atual de acesso condicional.'
+- id: MS-AZURE-MANDATORY-MFA
+  title: Planning for mandatory multifactor authentication for Azure and other admin portals — Microsoft Entra ID
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 03/04/2026
+  url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication
+  type: Documentation
+  language: en
+  level: professional
+  category: identity
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M10
+  reading_role: reference
+  priority: 3
+  subject: MFA obrigatória da Microsoft para portais de administração, CLI, PowerShell, IaC e REST API
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: fase 1 desde outubro de 2024 — MFA para operações no portal do Azure, Entra admin center e Intune admin center (Microsoft 365 admin center desde fevereiro de 2025); fase 2 desde 01/10/2025 — MFA para operações de criação, alteração e exclusão via Azure CLI, Azure PowerShell, app móvel, ferramentas de IaC e REST API (leitura não exige); adiamentos possíveis até 30/09/2025 (fase 1) e 01/07/2026 (fase 2); contas de emergência também precisam de MFA, com passkey (FIDO2) ou autenticação por certificado; identidades de workload (identidades gerenciadas e service principals) não são afetadas; contas de usuário usadas em automação são afetadas e devem migrar para identidades de workload.'
+- id: AZURE-DENY-ASSIGNMENTS
+  title: Understand Azure deny assignments — Azure RBAC
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 06/10/2026
+  url: https://learn.microsoft.com/en-us/azure/role-based-access-control/deny-assignments
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M10
+  reading_role: reference
+  priority: 3
+  subject: Deny assignments do Azure RBAC — quem os cria e o que bloqueiam
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: deny assignments bloqueiam ações mesmo quando uma atribuição de função concede acesso; nos cenários disponíveis de forma geral, são criados e gerenciados pelo Azure — o cliente não os cria diretamente; configurações de negação de uma deployment stack criam um deny assignment; deny assignments gerenciados pelo cliente em private preview.'
+- id: MS-ENTRA-CROSS-TENANT-ACCESS
+  title: "Overview: Cross-tenant access with Microsoft Entra External ID"
+  publisher: Microsoft Learn
+  year: 2025
+  edition: Atualizado em 28/03/2025
+  url: https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview
+  type: Documentation
+  language: en
+  level: professional
+  category: identity
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M10
+  reading_role: reference
+  priority: 3
+  subject: Configurações de acesso entre locatários e confiança em declarações de MFA e de dispositivo de outra organização
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29: as configurações de confiança de entrada determinam se as políticas de acesso condicional confiam nas declarações de MFA, de dispositivo compatível e de dispositivo ingressado no Entra híbrido vindas da organização externa; com a confiança em MFA, as políticas continuam aplicadas, mas o usuário que já fez MFA no locatário de origem não a repete.'
+- id: AZURE-POLICY-DENYACTION
+  title: Azure Policy definitions denyAction effect
+  publisher: Microsoft Learn
+  year: 2025
+  edition: Atualizado em 04/03/2025
+  url: https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny-action
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-10-29'
+  modules:
+  - M10
+  reading_role: reference
+  priority: 3
+  subject: Efeito denyAction do Azure Policy e seus limites
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-10-29 (versão localizada, com o texto em inglês das citações): a única ação suportada é DELETE; tipos isentos para evitar autobloqueio (atribuições de política, deny assignments, blueprints, deployment stacks, assinaturas, locks); não bloqueia remoções em exclusão de assinatura; exclusão de grupo de recursos só é bloqueada com cascadeBehaviors deny em modo indexed; não bloqueia a remoção de recursos filhos e de extensão quando o pai é excluído.'
+- id: AZURE-ARC-MANAGED-IDENTITY
+  title: Authenticate against Azure resources with Azure Arc-enabled servers
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 05/02/2026
+  url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/managed-identity-authentication
+  type: Documentation
+  language: en
+  level: professional
+  category: hybrid-multicloud
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Identidade gerenciada de servidores habilitados para o Azure Arc e obtenção de tokens no servidor
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: servidores habilitados para o Azure Arc têm identidade gerenciada atribuída pelo sistema; o código no servidor pede token a um endpoint local (localhost:40342), acessível só de dentro do servidor, com desafio baseado em arquivo; no Windows, exige ser membro do grupo local Administrators ou Hybrid Agent Extension Applications; no Linux, do grupo himds; processos de qualquer nível fazem pedidos de metadados, mas a obtenção de token exige o segredo que só usuários mais privilegiados leem.'
+- id: AZURE-STORAGE-SHAREDKEY-PREVENT
+  title: Prevent Shared Key authorization for an Azure Storage account
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 11/08/2026
+  url: https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Desabilitar a autorização por chave compartilhada em contas de armazenamento do Azure
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: com a autorização por Shared Key desabilitada (propriedade AllowSharedKeyAccess), o Azure Storage rejeita requisições autorizadas com as chaves da conta e só aceita as autorizadas pelo Microsoft Entra ID; a propriedade não vem definida, e nulo ou verdadeiro permite Shared Key; a Microsoft recomenda analisar logs e métricas e migrar os clientes que usam Shared Key antes de desabilitar.'
+- id: AZURE-SHARED-RESPONSIBILITY
+  title: Shared responsibility in the cloud — Azure security fundamentals
+  publisher: Microsoft Learn
+  year: 2026
+  edition: Atualizado em 24/08/2026
+  url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Modelo de responsabilidade compartilhada da Microsoft por tipo de serviço
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: em todos os tipos de implantação, dados e identidades são do cliente, que responde por dados, endpoints, contas e gestão de acesso; na matriz, dados do cliente, configurações e identidades ficam com o cliente em on-premises, IaaS, PaaS e SaaS; dispositivos cliente passam a compartilhados em SaaS; aplicações compartilhadas em PaaS e SaaS; controles de rede compartilhados em PaaS e da Microsoft em SaaS; sistema operacional da Microsoft em PaaS e SaaS; hosts, rede e datacenter físicos da Microsoft a partir de IaaS.'
+- id: GCP-SHARED-FATE
+  title: Shared responsibilities and shared fate on Google Cloud — Well-Architected Framework
+  publisher: Google Cloud
+  year: 2026
+  edition: Atualizado em 28/10/2026
+  url: https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Responsabilidade compartilhada e o conceito de shared fate do Google Cloud
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: o modelo de responsabilidade compartilhada descreve as tarefas do cliente; shared fate trata de como as partes interagem para melhorar continuamente a segurança; o cliente continua responsável por suas políticas de acesso e por seus dados e precisa identificar e configurar os controles exigidos por obrigações regulatórias, padrões internos e requisitos de clientes e fornecedores; elementos citados: enterprise foundations e blueprints com recomendações habilitadas por padrão, Risk Protection Program com seguradoras, Assured Workloads, Security Command Center Premium, políticas da organização, Confidential Computing e Sovereign Controls by Partners.'
+- id: GCP-INTERCONNECT-MACSEC
+  title: MACsec for Cloud Interconnect overview
+  publisher: Google Cloud
+  year: 2026
+  edition: Atualizado em 26/10/2026
+  url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+  type: Documentation
+  language: en
+  level: professional
+  category: hybrid-multicloud
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: MACsec no Cloud Interconnect — trecho cifrado no Dedicated e no Partner Interconnect
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: MACsec (IEEE 802.1AE) cifra o tráfego entre o roteador do cliente e os roteadores de borda do Google no Dedicated Interconnect (e no Cross-Site Interconnect); no Partner Interconnect, entre a borda do Google e o roteador do provedor, cabendo ao cliente tratar com o provedor o trecho pela rede dele; não cifra dentro da rede do Google; recomenda combinar com IPsec ou TLS.'
+- id: GITHUB-ACTIONS-OIDC
+  title: OpenID Connect reference — GitHub Actions
+  publisher: GitHub Docs
+  year: 2026
+  edition: Consultado em 04/11/2026
+  url: https://docs.github.com/en/actions/reference/security/oidc
+  type: Documentation
+  language: en
+  level: professional
+  category: identity
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Formatos do claim sub do token OIDC do GitHub Actions — ambiente, ramo, tag e pull request
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: quando o job referencia um ambiente, o sub é repo:ORG/REPO:environment:NOME; a forma ref:refs/heads/RAMO só vale quando o job não referencia ambiente e não é pull request; repositórios criados depois de 15/07/2026 usam por padrão um formato imutável com os identificadores do dono e do repositório; repositórios anteriores mantêm o formato antigo salvo opção do dono; o formato imutável não existe no GitHub Enterprise Server. Reconferida em 2026-11-13 (formatos com ambiente, com ramo e imutável, com o exemplo repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main) e passou a ser citada como fonte da M09-L03.'
+- id: AWS-GUARDDUTY-ORG-MEMBERS
+  title: Understanding the relationship between GuardDuty administrator account and member accounts — Amazon GuardDuty User Guide
+  publisher: AWS
+  year: Pending
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/guardduty/latest/ug/administrator_member_relationships.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Ações permitidas ao administrador delegado e às contas-membro do GuardDuty
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: na tabela de ações, a conta-membro associada pelo AWS Organizations não pode suspender nem desabilitar o GuardDuty nem se desassociar do administrador; o administrador delegado também não desabilita o GuardDuty de uma conta-membro diretamente (precisa desassociar e excluir o membro antes).'
+- id: AWS-RDS-ENGINE-UPGRADES
+  title: Upgrading a DB instance engine version — Amazon RDS User Guide
+  publisher: AWS
+  year: Pending
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Atualizações de versão principal e secundária do mecanismo no Amazon RDS
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: atualizações de versão principal são feitas manualmente pelo cliente (console, CLI ou API); as secundárias podem ser manuais ou automáticas pela opção Auto minor version upgrade; em problemas críticos de segurança ou fim de suporte, o RDS aplica atualização secundária mesmo sem a opção.'
+- id: AWS-S3-CLOUDTRAIL-LOGGING
+  title: Logging Amazon S3 API calls using AWS CloudTrail — Amazon S3 User Guide
+  publisher: AWS
+  year: Pending
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html
+  type: Documentation
+  language: en
+  level: professional
+  category: cloud-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  reading_role: reference
+  priority: 3
+  subject: Eventos de gerenciamento e eventos de dados do S3 no CloudTrail
+  billing_risk: Eventos de dados do CloudTrail são cobrados à parte
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: por padrão o CloudTrail registra chamadas de API no nível do bucket, não requisições a objetos; eventos de dados (como PutObject) precisam ser habilitados e têm cobrança adicional. A página de diagnóstico de erros 403 do S3 (troubleshoot-403-errors.html), lida no mesmo dia, mostra as mensagens de negação por política de VPC endpoint e diz que esse contexto também aparece nos logs do CloudTrail.'
+- id: AWS-DX-MACSEC
+  title: MAC Security in Direct Connect — AWS Direct Connect User Guide
+  publisher: AWS
+  year: Pending
+  edition: Documentação online; data não exibida
+  url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+  type: Documentation
+  language: en
+  level: professional
+  category: hybrid-multicloud
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Escopo, suporte e limites do MACsec no Direct Connect
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Página lida em 2026-11-04: cifragem ponto a ponto na camada 2 entre o equipamento de borda do cliente e o do Direct Connect, sem cifragem fim a fim por vários segmentos; disponível em conexões dedicadas de 10, 100 e 400 Gbps em pontos de presença selecionados e em LAGs, não em conexões hospedadas; a página afirma que a AWS cifra na camada física todo o tráfego entre os locais do Direct Connect e as regiões.'
 - id: MS-PROTECTED-USERS
   title: Protected Users Security Group
   publisher: Microsoft Learn
@@ -3953,7 +4646,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Identidades gerenciadas atribuídas pelo sistema e pelo usuário
@@ -3975,13 +4670,14 @@ references:
   verification: Verified
   verified_on: '2026-10-23'
   modules:
+  - M10
   - M06
   reading_role: reference
   priority: 2
   subject: Acesso privilegiado just-in-time, com prazo, aprovação, MFA na ativação e revisões
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: papéis do Entra, papéis de recursos do Azure e PIM for Groups; atribuições elegíveis versus ativas.'
+  notes: 'Página lida em 2026-10-23: papéis do Entra, papéis de recursos do Azure e PIM for Groups; atribuições elegíveis versus ativas. Página pim-how-to-add-role-to-user lida em 2026-10-29 (atualizada em 23/04/2026): não é possível remover a última atribuição ativa de Global Administrator, e atribuições temporárias de Global Administrator não expiram se forem as últimas — proteção contra autobloqueio; a página recomenda conta de emergência com atribuição ativa permanente de Global Administrator. A página não descreve essa proteção para Privileged Role Administrator. Página pim-approval-workflow lida em 2026-11-04: aprovadores podem ser um ou mais usuários ou grupos; a solicitação é resolvida pelo primeiro aprovador que aprova ou nega; aprovações em várias etapas não são suportadas.'
 - id: MS-ENTRA-WORKLOAD-ID-FED
   title: Workload identity federation — Microsoft Entra Workload ID
   publisher: Microsoft Learn
@@ -3998,6 +4694,8 @@ references:
   verified_on: '2026-10-29'
   modules:
   - M06
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: 'Credenciais de identidade federada: confiança por emissor, sujeito e audiência'
@@ -4095,6 +4793,9 @@ references:
   - M05
   - M06
   - M07
+  - M09
+  - M10
+  - M11
   reading_role: essential
   priority: 1
   subject: Prova de identidade, autenticação e federação; níveis IAL, AAL e FAL
@@ -4340,6 +5041,7 @@ references:
   - M05
   - M06
   - M07
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Identidade de workload: SPIFFE ID, SVID (X.509 e JWT), Workload API, trust domain e trust bundle'
@@ -4464,6 +5166,7 @@ references:
   modules:
   - M00
   - M07
+  - M11
   reading_role: reference
   priority: 3
   subject: ''
@@ -4628,6 +5331,7 @@ references:
   verified_on: '2026-10-28'
   modules:
   - M03
+  - M11
   reading_role: reference
   priority: 2
   subject: Prazos e critérios de comunicação de incidentes de segurança com dados pessoais
@@ -4643,22 +5347,45 @@ references:
   publisher: ANPD
   year: 2024
   edition: Agosto de 2024
-  url: https://lefosse.com/noticias/alerta/transferencia-internacional-de-dados-prazo-para-adocao-das-clausulas-padrao-da-anpd-se-encerra-em-23-de-agosto/
+  url: https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024
   type: Regulation
   language: pt
   level: professional
   category: data-security
   availability: Free Online Reading
   redistribution: Not Verified
-  verification: Partially Verified
-  verified_on: '2026-10-23'
-  modules: []
+  verification: Verified
+  verified_on: '2026-11-04'
+  modules:
+  - M11
   reading_role: reference
   priority: 2
   subject: Mecanismos de transferência internacional e cláusulas-padrão contratuais
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Conteúdo conferido em alerta de escritório de advocacia (Lefosse), não no texto oficial: prazo para adoção das cláusulas-padrão encerrado em 23/08/2025; mecanismos de adequação, cláusulas-padrão, cláusulas específicas e normas corporativas globais; cláusulas próprias ou estrangeiras precisam ser substituídas ou aprovadas. Conferir no texto oficial antes de citar literalmente.'
+  notes: 'Em 2026-10-23, conteúdo conferido apenas em alerta de escritório de advocacia (Lefosse, <https://lefosse.com/noticias/alerta/transferencia-internacional-de-dados-prazo-para-adocao-das-clausulas-padrao-da-anpd-se-encerra-em-23-de-agosto/>). Em 2026-11-04, texto integral lido em reprodução impressa da página oficial (arquivo hospedado pelo portal Migalhas, que termina com a advertência de que não substitui a versão certificada do DOU); o portal oficial do Planalto bloqueou o acesso nesta data e o texto no DOU não foi lido. Pontos conferidos: ementa (aprova o Regulamento de Transferência Internacional de Dados e o conteúdo das cláusulas-padrão contratuais); Anexo I, art. 1º, I e II (adequação; garantias do controlador por cláusulas contratuais específicas, cláusulas-padrão contratuais e normas corporativas globais) e art. 9º, II; art. 2º, parágrafo único (incorporar as cláusulas-padrão em até 12 meses da publicação); art. 3º, III e IV (transferência como transmitir, compartilhar ou disponibilizar acesso; transferência internacional para país estrangeiro ou organismo internacional); arts. 5º e 6º (caracterização; coleta feita diretamente por agente no exterior não é transferência internacional); art. 17, caput e §§ 1º e 2º (texto das cláusulas ao titular mediante solicitação, em 15 dias; publicação na internet de documento em português com as informações da transferência); art. 32. O texto não trata de computação em nuvem. Ainda em 2026-11-04, lido o texto na página oficial da ANPD (<https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024>), que registra publicação no DOU em 23/08/2024 e retificação de 18/08/2025 e adverte não substituir o DOU: conferidos Resolução art. 1º e art. 2º, parágrafo único (12 meses); Anexo I, art. 1º (I, II a–c, parágrafo único), art. 3º, III e IV, art. 6º, art. 9º (I, II a–c, parágrafo único) e art. 17, §§ 1º e 2º; a página não menciona computação em nuvem. A página de assuntos internacionais da ANPD confirma data e escopo. Texto no DOU não lido (in.gov.br bloqueia a ferramenta). Registro passa a Verified com base na publicação oficial da ANPD. Em 2026-11-13, o campo url passou a apontar para a página oficial da ANPD, que fundamenta a verificação, no lugar da reprodução hospedada pelo portal Migalhas.'
+- id: ANPD-RES-32-2026
+  title: 'Resolução CD/ANPD nº 32, de 26 de janeiro de 2026 — Reconhecimento da União Europeia como organismo internacional com grau de proteção adequado'
+  publisher: ANPD
+  year: 2026
+  edition: Janeiro de 2026
+  url: https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados
+  type: Regulation
+  language: pt
+  level: professional
+  category: data-security
+  availability: Free Online Reading
+  redistribution: Not Verified
+  verification: Verified
+  verified_on: '2026-12-16'
+  modules:
+  - M11
+  reading_role: reference
+  priority: 3
+  subject: Decisão de adequação da União Europeia para transferência internacional de dados pessoais
+  billing_risk: Nenhum
+  prerequisites: —
+  notes: 'Conferida em 2026-12-16 em duas publicações da ANPD: a página de transferência internacional (registra o reconhecimento, aponta o texto no DOU e não lista outro país ou organismo) e a versão em inglês da resolução (<https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/resolucao-no-32-decisao-de-adequacao-uniao-europeia-em-lingua-inglesa.pdf>): art. 1º e parágrafo único (Estados-membros, Islândia, Liechtenstein e Noruega e instituições da União), art. 2º (exclusões), art. 4º (reavaliação em até quatro anos), art. 5º (demais mecanismos do art. 33 preservados) e art. 6º (vigência na publicação). O texto no DOU não foi lido: in.gov.br não respondeu à ferramenta.'
 - id: AWS-KMS
   title: AWS Key Management Service — Developer Guide (overview e concepts)
   publisher: AWS
@@ -4672,15 +5399,17 @@ references:
   availability: Free Online Reading
   redistribution: Not Verified
   verification: Verified
-  verified_on: '2026-10-23'
-  modules: []
+  verified_on: '2026-11-04'
+  modules:
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Chaves KMS, tipos de chave, políticas de chave e hierarquia
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Páginas overview e concepts lidas em 2026-10-23: chaves protegidas por HSMs validados FIPS 140-3 nível 3, nunca saem do KMS sem cifragem; chaves gerenciadas pelo cliente (política exclusiva do cliente, rotação opcional), gerenciadas pela AWS (rotação anual) e de propriedade da AWS. Também lidas em 2026-10-23: key-policies.html (política de chave como forma principal de controle; exatamente uma por chave; sem permissão na política de chave, políticas IAM que permitem não têm efeito; política padrão habilita IAM; políticas de chave são regionais), kms-cryptography.html (cifragem envelope, root key) e a referência da API GenerateDataKey (retorna cópia em claro e cópia cifrada; apagar a cópia em claro da memória após o uso; guardar a cifrada com os dados). rotate-keys.html lida em 2026-10-23: o KMS retém todo o material de chave anterior e escolhe a versão correta ao decifrar; rotação automática só para chaves simétricas gerenciadas pelo cliente com material gerado pelo KMS; período
-    padrão de 365 dias, configurável; chaves gerenciadas pela AWS rotacionam anualmente.'
+  notes: 'Páginas overview e concepts lidas em 2026-10-23: chaves protegidas por HSMs validados FIPS 140-3 nível 3, nunca saem do KMS sem cifragem; chaves gerenciadas pelo cliente (política exclusiva do cliente, rotação opcional), gerenciadas pela AWS (rotação anual) e de propriedade da AWS. Também lidas em 2026-10-23: key-policies.html (política de chave como forma principal de controle; exatamente uma por chave; sem permissão na política de chave, políticas IAM que permitem não têm efeito; política padrão habilita IAM; políticas de chave são regionais), kms-cryptography.html (cifragem envelope, root key) e a referência da API GenerateDataKey (retorna cópia em claro e cópia cifrada; apagar a cópia em claro da memória após o uso; guardar a cifrada com os dados). rotate-keys.html lida em 2026-10-23: o KMS retém todo o material de chave anterior e escolhe a versão correta ao decifrar; rotação automática só para chaves simétricas gerenciadas pelo cliente com material gerado pelo KMS; período padrão de 365 dias, configurável; chaves gerenciadas pela AWS rotacionam anualmente. Reconferido em 2026-10-29: key-policy-default.html — a declaração ''Enable IAM User Permissions'' dá à conta acesso total à chave e torna eficazes as políticas IAM; administradores da chave não têm permissão de uso, mas, como podem mudar a política de chave e criar grants, ''can give themselves and others AWS KMS permissions not specified in this policy''; rotating-keys-enable.html — rotação automática só para chaves simétricas com material gerado pelo KMS (inclusive multi-Região), período de 90 a 2560 dias, padrão de 365; sem rotação automática para chaves assimétricas, HMAC, com material importado ou em custom key stores; chaves gerenciadas pela AWS giram todo ano; permissão kms:RotateKeyOnDemand existe na política padrão de administradores. Página rotate-keys.html lida em 2026-11-04: rotação automática só para chaves simétricas com material gerado pelo KMS; sob demanda também para material importado; chaves assimétricas, HMAC e em custom key stores só com rotação manual; a rotação não recifra dados e o KMS usa a versão do material que cifrou; período padrão de 365 dias (a faixa permitida não aparece nessa página). Referência da API EnableKeyRotation lida em 2026-11-04: RotationPeriodInDays entre 90 e 2560 dias, padrão de 365 dias — confirma a faixa citada na M09-L05.'
 - id: AWS-KMS-XKS
   title: External key stores — AWS KMS Developer Guide
   publisher: AWS
@@ -4695,7 +5424,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Chaves mantidas fora da AWS (HYOK) e a transferência de responsabilidade
@@ -4716,7 +5446,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Descoberta de dados sensíveis em S3 e avaliação de postura de buckets
@@ -4737,13 +5469,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Gestão e rotação de segredos
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: substitui credenciais embutidas por chamada em tempo de execução; rotação automática (gerenciada ou por Lambda); cifragem com KMS. Página rotating-secrets.html lida em 2026-10-23: rotação gerenciada sem Lambda para a maioria dos segredos gerenciados; rotação externa gerenciada para parceiros; rotação por função Lambda para os demais.'
+  notes: 'Página lida em 2026-10-23: substitui credenciais embutidas por chamada em tempo de execução; rotação automática (gerenciada ou por Lambda); cifragem com KMS. Página rotating-secrets.html lida em 2026-10-23: rotação gerenciada sem Lambda para a maioria dos segredos gerenciados; rotação externa gerenciada para parceiros; rotação por função Lambda para os demais. Página rotate-secrets_managed.html lida em 2026-11-04 (revisão independente): rotação gerenciada só para credenciais do usuário mestre do Aurora, do RDS e do DocumentDB, senha de administrador do Redshift, certificados do ECS Service Connect e segredos de parceiros; demais segredos por função Lambda; a página recomenda que a aplicação use usuário de banco com privilégio mínimo, e não o usuário mestre, com a estratégia de usuários alternados.'
 - id: CABF-SC081
   title: 'CA/Browser Forum — Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods'
   publisher: CA/Browser Forum
@@ -4757,15 +5491,16 @@ references:
   availability: Free Online Reading
   redistribution: Not Verified
   verification: Verified
-  verified_on: '2026-10-23'
+  verified_on: '2026-12-16'
   modules:
   - M01
+  - M11
   reading_role: reference
   priority: 2
   subject: Redução da validade máxima de certificados TLS públicos
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página oficial conferida: aprovada (emissores 25 sim, 0 não, 5 abstenções; consumidores 4 sim); validade máxima de 398 dias para 47 dias, com reduções de março de 2026 a março de 2029. Etapas intermediárias não exibidas na página; conferidas na base de conhecimento da DigiCert (fonte secundária): 200 dias a partir de 15/03/2026, 100 dias a partir de 15/03/2027 e 47 dias a partir de 15/03/2029.'
+  notes: 'Página oficial conferida: aprovada (emissores 25 sim, 0 não, 5 abstenções; consumidores 4 sim); validade máxima de 398 dias para 47 dias, com reduções de março de 2026 a março de 2029. Etapas intermediárias conferidas em 2026-12-16 nos Baseline Requirements do próprio fórum (versão 2.2.6, seção 6.3.2; antes, em fonte secundária): 200 dias a partir de 15/03/2026, 100 dias a partir de 15/03/2027 e 47 dias a partir de 15/03/2029.'
 - id: GCP-CLOUD-EKM
   title: Cloud External Key Manager
   publisher: Google Cloud
@@ -4780,13 +5515,14 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: Chaves em gerenciador externo de parceiro, Key Access Justifications
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: chave nunca enviada ao Google; perda de acesso à chave pode tornar dados irrecuperáveis; preferir EKM via VPC para disponibilidade; parceiros Fortanix, Futurex e Thales.'
+  notes: 'Página lida em 2026-10-23: chave nunca enviada ao Google; perda de acesso à chave pode tornar dados irrecuperáveis; preferir EKM via VPC para disponibilidade; parceiros Fortanix, Futurex e Thales. Reconferido em 2026-11-04 (atualizada em 27/10/2026): cada pedido ao parceiro inclui um campo com o motivo (Key Access Justifications), e o parceiro pode permitir ou negar conforme o código; a chave fica no sistema externo e nunca é enviada ao Google; perdido o acesso a qualquer das chaves, os dados não podem ser recuperados; para melhor disponibilidade, considerar Cloud EKM via VPC ou chaves do Cloud HSM.'
 - id: GCP-VPC-SC
   title: Overview of VPC Service Controls
   publisher: Google Cloud
@@ -4801,13 +5537,15 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M10
+  - M11
   reading_role: reference
   priority: 3
   subject: Perímetros de serviço contra exfiltração em serviços gerenciados
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página lida em 2026-10-23: perímetros em torno de recursos; níveis de acesso; regras de entrada e saída; modo dry-run; complementa o IAM, com recomendação de usar ambos.'
+  notes: 'Página lida em 2026-10-23: perímetros em torno de recursos; níveis de acesso; regras de entrada e saída; modo dry-run; complementa o IAM, com recomendação de usar ambos. Página ingress-egress-rules lida em 2026-11-04: egressTo.resources aceita projetos, pastas ou organizações (ou curinga), não buckets individuais; externalResources só para S3, Azure Blob e ADLS Gen2 usados por BigQuery Omni ou catálogo federado.'
 - id: LGPD-L13709
   title: Lei nº 13.709, de 14 de agosto de 2018 — Lei Geral de Proteção de Dados Pessoais (LGPD), texto compilado
   publisher: Presidência da República (Planalto)
@@ -4825,6 +5563,7 @@ references:
   modules:
   - M03
   - M06
+  - M11
   reading_role: essential
   priority: 1
   subject: Proteção de dados pessoais no Brasil
@@ -4874,7 +5613,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: DSPM centrado em dados versus CSPM centrado em infraestrutura
@@ -4971,6 +5711,8 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M01
+  - M09
+  - M11
   reading_role: essential
   priority: 1
   subject: 'Gerenciamento de chaves criptográficas: tipos de chave, ciclo de vida, cryptoperiods'
@@ -4995,6 +5737,8 @@ references:
   - M03
   - M04
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Princípios de confiabilidade em cloud
@@ -5185,6 +5929,9 @@ references:
   verified_on: '2026-10-23'
   modules:
   - M08
+  - M09
+  - M10
+  - M11
   reading_role: reference
   priority: 2
   subject: Guias de configuração segura por consenso, com perfis Level 1, Level 2 e STIG
@@ -5207,6 +5954,7 @@ references:
   verified_on: '2026-11-04'
   modules:
   - M08
+  - M11
   reading_role: essential
   priority: 1
   subject: Prevenção de ransomware e extorsão de dados e lista de verificação de resposta
@@ -5233,12 +5981,14 @@ references:
   - M05
   - M06
   - M08
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: Táticas e técnicas de adversários
   billing_risk: Nenhum
   prerequisites: M01
-  notes: 'Página de atualizações conferida: versão atual v20, de 13/10/2026. Página de táticas Enterprise lida em 2026-10-23 (conteúdo v20.0): 15 táticas — Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth (TA0005), Defense Impairment (TA0112), Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact. Termos de uso (página Legal & Branding) não verificados. Técnicas conferidas nas páginas da v20: T1133 External Remote Services (Persistence, Initial Access), T1078 Valid Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), T1003 OS Credential Dumping, T1087 Account Discovery, T1021 Remote Services, T1685 Disable or Modify Tools (Defense Impairment, 18 técnicas), T1490 Inhibit System Recovery e T1486 Data Encrypted for Impact (Impact). T1558 Steal or Forge Kerberos Tickets (Credential Access) conferida, com subtécnicas .001 Golden Ticket, .002 Silver Ticket, .003 Kerberoasting, .004 AS-REP Roasting e .005 Ccache Files. Reconferido em 2026-10-28: página de versões (v20.0 desde 13/10/2026; v19.2 de 28/04/2026 a 12/10/2026; v18.1 de 28/10/2025 a 27/04/2026); lista de 15 táticas Enterprise; T1078 (Stealth, Persistence, Privilege Escalation, Initial Access), T1133 (Persistence, Initial Access) e T1490 (Impact); página da TA0112 Defense Impairment criada em 14/04/2026 (anterior à v20), com 18 técnicas. As páginas de versões anteriores (/versions/v19, /versions/v18) não puderam ser lidas (robots), então a versão exata em que a tática foi introduzida não foi confirmada. Também em 2026-10-28: T1003 (Credential Access), T1685 (Defense Impairment), T1070 Indicator Removal (Stealth; subtécnicas .003 a .010), T1566 Phishing (Initial Access), T1213 e T1530 (Collection), T1567 (Exfiltration) e T1598 Phishing for Information (Reconnaissance; objetivo de obter dados da vítima, frequentemente credenciais, em vez de executar código). Em 2026-10-29 (v20): T1606.002 Forge Web Credentials: SAML Tokens (Credential Access) — com um certificado de assinatura válido, o adversário forja tokens SAML com quaisquer declarações de permissão. Em 2026-10-29 (v20): T1046 Network Service Discovery (Discovery, TA0007), usada na sequência da avaliação intermediária.'
+  notes: 'Página de atualizações conferida: versão atual v20, de 13/10/2026. Página de táticas Enterprise lida em 2026-10-23 (conteúdo v20.0): 15 táticas — Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth (TA0005), Defense Impairment (TA0112), Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact. Termos de uso (página Legal & Branding) não verificados. Técnicas conferidas nas páginas da v20: T1133 External Remote Services (Persistence, Initial Access), T1078 Valid Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), T1003 OS Credential Dumping, T1087 Account Discovery, T1021 Remote Services, T1685 Disable or Modify Tools (Defense Impairment, 18 técnicas), T1490 Inhibit System Recovery e T1486 Data Encrypted for Impact (Impact). T1558 Steal or Forge Kerberos Tickets (Credential Access) conferida, com subtécnicas .001 Golden Ticket, .002 Silver Ticket, .003 Kerberoasting, .004 AS-REP Roasting e .005 Ccache Files. Reconferido em 2026-10-28: página de versões (v20.0 desde 13/10/2026; v19.2 de 28/04/2026 a 12/10/2026; v18.1 de 28/10/2025 a 27/04/2026); lista de 15 táticas Enterprise; T1078 (Stealth, Persistence, Privilege Escalation, Initial Access), T1133 (Persistence, Initial Access) e T1490 (Impact); página da TA0112 Defense Impairment criada em 14/04/2026 (anterior à v20), com 18 técnicas. As páginas de versões anteriores (/versions/v19, /versions/v18) não puderam ser lidas (robots), então a versão exata em que a tática foi introduzida não foi confirmada. Também em 2026-10-28: T1003 (Credential Access), T1685 (Defense Impairment), T1070 Indicator Removal (Stealth; subtécnicas .003 a .010), T1566 Phishing (Initial Access), T1213 e T1530 (Collection), T1567 (Exfiltration) e T1598 Phishing for Information (Reconnaissance; objetivo de obter dados da vítima, frequentemente credenciais, em vez de executar código). Em 2026-10-29 (v20): T1606.002 Forge Web Credentials: SAML Tokens (Credential Access) — com um certificado de assinatura válido, o adversário forja tokens SAML com quaisquer declarações de permissão. Em 2026-10-29 (v20): T1046 Network Service Discovery (Discovery, TA0007), usada na sequência da avaliação intermediária. Em 2026-10-29 (v20): T1136.003 Create Account: Cloud Account (Persistence) e T1078.004 Valid Accounts: Cloud Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), usadas na Aula 06 do Módulo 9.'
 - id: NIST-IR-8374-R1
   title: 'NIST IR 8374 Rev. 1 — Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile'
   authors:
@@ -5271,7 +6021,7 @@ references:
   title: 'SP 1800-11 — Data Integrity: Recovering from Ransomware and Other Destructive Events'
   publisher: NIST NCCoE
   year: 2020
-  edition: Final
+  edition: Final (setembro de 2020), volumes A–C
   url: https://www.nccoe.nist.gov/projects/building-blocks/data-integrity/recover
   type: Practice guide
   language: en
@@ -5279,16 +6029,17 @@ references:
   category: operational-resilience
   availability: Free Download
   redistribution: Not Verified
-  verification: Partially Verified
-  verified_on: '2026-10-23'
+  verification: Verified
+  verified_on: '2026-12-16'
   modules:
   - M08
+  - M11
   reading_role: reference
   priority: 3
   subject: Recuperação de dados íntegros após ransomware e eventos destrutivos
   billing_risk: Nenhum
   prerequisites: —
-  notes: 'Página do projeto conferida em 2026-10-23: recuperação de sistemas operacionais, bancos, arquivos, aplicações e configurações com dados precisos, completos e livres de malware; projetos irmãos de identificar/proteger e detectar/responder. Ano registrado por conhecimento prévio — a página não exibe a data.'
+  notes: 'Página do projeto conferida em 2026-10-23: recuperação de sistemas operacionais, bancos, arquivos, aplicações e configurações com dados precisos, completos e livres de malware; projetos irmãos de identificar/proteger e detectar/responder. Em 2026-12-16, volume B (PDF oficial do NCCoE, <https://www.nccoe.nist.gov/sites/default/files/legacy-files/di-nist-sp1800-11b-final.pdf>) aberto: data de setembro de 2020 confirmada e trechos conferidos — Sec. 5, p. 19 (armazenamento protegido contra escrita), Sec. 4.1.2, p. 16 (frequência de backup), Sec. 5.1.1.3, p. 21 (backup posterior ao ataque contém dados corrompidos) e Sec. 5.1.2.2, p. 22 (última versão íntegra identificada pelos registros). Passa a Verified para essas afirmações e para as da página do projeto; os volumes não foram lidos por inteiro.'
 - id: NIST-SP800-128
   title: SP 800-128 — Guide for Security-Focused Configuration Management of Information Systems
   authors:
@@ -5353,6 +6104,7 @@ references:
   - M04
   - M06
   - M08
+  - M11
   reading_role: reference
   priority: 2
   subject: Planejamento de contingência, Business Impact Analysis, estratégias de recuperação
@@ -5400,7 +6152,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 2
   subject: Resposta a incidentes integrada à gestão de riscos, como perfil comunitário do CSF 2.0
@@ -5449,7 +6203,9 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M09
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Gestão de logs: infraestrutura, processos e planejamento'
@@ -5470,7 +6226,8 @@ references:
   redistribution: Not Verified
   verification: Verified
   verified_on: '2026-10-23'
-  modules: []
+  modules:
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Esquema aberto e agnóstico para eventos de segurança: atributos, classes, categorias, perfis e extensões'
@@ -5565,6 +6322,7 @@ references:
   - M03
   - M05
   - M06
+  - M11
   reading_role: reference
   priority: 3
   subject: 'Novo outline do ISSAP: 4 domínios e pesos, vigente desde 01/08/2025'

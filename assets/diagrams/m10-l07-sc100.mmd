@@ -1,0 +1,11 @@
+flowchart LR
+  accTitle: Grupos de habilidades do SC-100 e módulos do curso
+  accDescr: O exame SC-100 tem quatro grupos de habilidades, conforme o guia de estudo com habilidades vigentes a partir de 21 de outubro de 2026. Práticas e prioridades de segurança, com 20 a 25 por cento, se relaciona aos módulos 02, 03, 07, 08, 10, 12, 15 e ao complemento de IA. Operações de segurança, identidade e conformidade, com 25 a 30 por cento, se relaciona aos módulos 03, 04, 06, 08, 10, 11 e 15. Infraestrutura, com 25 a 30 por cento, se relaciona aos módulos 05, 07, 08, 10, 11, 12 e 14. Aplicações e dados, com 20 a 25 por cento, se relaciona aos módulos 04, 06, 09, 12 e 13 e ao complemento de IA. O mapeamento é do curso, não da Microsoft.
+
+  S1["Práticas e prioridades<br/><small>20–25%</small>"] --> A1["Módulos 2 · 3 · 7<br/>8 · 10 · 12<br/>15 · C01"]
+  S2["SecOps, identidade<br/>e conformidade<br/><small>25–30%</small>"] --> A2["Módulos 3 · 4 · 6<br/>8 · 10 · 11 · 15"]
+  S3["Infraestrutura<br/><small>25–30%</small>"] --> A3["Módulos 5 · 7 · 8<br/>10 · 11 · 12 · 14"]
+  S4["Aplicações e dados<br/><small>20–25%</small>"] --> A4["Módulos 4 · 6 · 9<br/>12 · 13 · C01"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class S1,S2,S3,S4 control

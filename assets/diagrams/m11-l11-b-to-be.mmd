@@ -1,0 +1,34 @@
+flowchart LR
+  accTitle: Modelo B — Lumen, nuvem primária com borda distribuída (To-Be)
+  accDescr: As clínicas conectam-se por SD-WAN diretamente ao hub de conectividade do Azure, com o datacenter também ligado ao hub por ExpressRoute com IPsec. Os equipamentos de imagem ficam em segmento próprio com controle de acesso à rede, e os servidores das clínicas são projetados no Azure com Azure Arc, recebendo as mesmas políticas e o Defender for Servers. A landing zone separa plataforma e workloads, com o portal em Online e o prontuário em Corp. O Entra ID com acesso condicional e PIM controla o acesso. O projeto de pesquisa está na organização Google Cloud, em pasta própria com VPC Service Controls, e a postura das duas nuvens é consolidada no Defender for Cloud e no SIEM.
+
+  subgraph CLI["20 clínicas"]
+    SRV["Servidor local<br/><small>Azure Arc · baseline</small>"]
+    EQ["Equipamentos<br/><small>segmento + NAC</small>"]
+  end
+  DC["Datacenter<br/><small>AD · laudos</small>"]
+  subgraph AZ["Azure Landing Zone"]
+    HUB["Connectivity hub<br/><small>firewall · DNS resolver</small>"]
+    CORP["Corp: prontuário"]
+    ONL["Online: portal"]
+    MGMT["Management · Security<br/><small>logs · SIEM</small>"]
+  end
+  ENTRA["Entra ID<br/><small>acesso condicional · PIM</small>"]
+  subgraph GC["Organização Google Cloud"]
+    RES["Pasta research<br/><small>VPC Service Controls</small>"]
+  end
+  DFC["Defender for Cloud<br/><small>postura Azure + GCP</small>"]
+
+  CLI -- "SD-WAN" --> HUB
+  DC -- "ExpressRoute + IPsec" --> HUB
+  HUB --> CORP & ONL
+  ENTRA -.-> AZ & GC
+  DFC -.-> AZ & GC & SRV
+  DFC --> MGMT
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CLI,AZ,GC zone
+  class HUB,MGMT,DFC,RES control
+  class ENTRA identity

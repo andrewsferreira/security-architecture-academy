@@ -102,6 +102,18 @@ def test_transform_nav_drops_missing_pages_and_empty_groups(tmp_path):
     assert '"index.md"' not in out  # docs/index.md não existe neste diretório de teste
 
 
+def test_publish_page_without_individual_review_never_says_reviewed():
+    """Aprovar a release não é revisar cada aula: sem revisão individual, a página não diz "Revisado por"."""
+    text = ("---\nstatus: in-review\nreviewed_by: []\n---\n\n"
+            "| Revisão técnica | Pendente — aguardando revisão do mantenedor |\n")
+    out = ex.publish_page(text, ["Mantenedor"], dt.date(2026, 12, 20), "docs/modules/09-aws/01-x.md",
+                          "essential-path", "0.4.0")
+    assert "Revisado por" not in out and "Pendente" not in out
+    assert "reviewed_by: []\napproved_by: [Mantenedor]" in out
+    assert "| Aprovação da release | Mantenedor — v0.4.0, 2026-12-20 |" in out
+    assert f"| Processo de revisão | {ex.REVIEW_PROCESS}. [Entenda o processo](../../about/editorial-process.md) |" in out
+
+
 def test_publish_page_marks_review():
     text = ("---\nstatus: in-review\nreviewed_by: []\n---\n\n"
             "| Revisão técnica | Pendente — aguardando revisão do mantenedor |\n"

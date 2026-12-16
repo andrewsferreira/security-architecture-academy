@@ -273,6 +273,8 @@ Critérios de aceite:
 
     Você concluiu a última aula do **Módulo 8** — [voltar ao módulo](index.md).
 
+    Em seguida: [Módulo 9 — AWS Security Architecture](../../modules/09-aws/index.md).
+
 <!-- next-steps:end -->
 
 ## Referências

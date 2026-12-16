@@ -30,7 +30,7 @@ Só conteúdo *Published* aparece no portal; a publicação acontece por release
 
 <!-- curriculum:start -->
 
-**18 módulos · 135 aulas · cerca de 162 horas de aulas** (sem laboratórios, estudos de caso e avaliações). Status das aulas: Planned **68** · Published **67**.
+**18 módulos · 135 aulas · cerca de 162 horas de aulas** (sem laboratórios, estudos de caso e avaliações). Status das aulas: Planned **43** · Published **92**.
 
 ### Nível 0 — Fundamentos de Tecnologia e Segurança
 
@@ -198,9 +198,9 @@ AWS, Azure, Google Cloud e a integração segura entre ambientes.
 
 | Módulo | Título | Aulas | Carga | Fase | Status |
 |:---|:---|:---|:---|:---|:---|
-| Módulo 9<br><small>`M09`</small> | AWS Security Architecture | 7 | 9 h 15 min | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| Módulo 10<br><small>`M10`</small> | Azure e Google Cloud | 7 | 7 h 45 min | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| Módulo 11<br><small>`M11`</small> | Hybrid & Multicloud Security Architecture | 11 | 14 h 30 min | 2 | <span class="saa-status saa-status--planned">Planned</span> |
+| Módulo 9<br><small>`M09`</small> | [AWS Security Architecture](../modules/09-aws/index.md) | 7 | 9 h 15 min | 3 | <span class="saa-status saa-status--published">Published</span> |
+| Módulo 10<br><small>`M10`</small> | [Azure e Google Cloud](../modules/10-azure-gcp/index.md) | 7 | 7 h 45 min | 3 | <span class="saa-status saa-status--published">Published</span> |
+| Módulo 11<br><small>`M11`</small> | [Hybrid & Multicloud Security Architecture](../modules/11-hybrid-multicloud/index.md) | 11 | 14 h 30 min | 2 | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 9 — AWS Security Architecture"
 
@@ -208,13 +208,13 @@ AWS, Azure, Google Cloud e a integração segura entre ambientes.
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M09-L01`</small> | Security Pillar do Well-Architected e responsabilidade compartilhada | Fundamental | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M09-L02`</small> | AWS Organizations, multi-account, landing zones e Control Tower | Professional | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M09-L03`</small> | IAM e IAM Identity Center | Professional | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M09-L04`</small> | Rede: VPC, Security Groups, NACLs, roteamento e endpoints | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M09-L05`</small> | Dados e segredos: AWS KMS e Secrets Manager | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M09-L06`</small> | Detecção e governança: CloudTrail, Config, GuardDuty, Security Hub, Inspector e Macie | Professional | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M09-L07`</small> | AWS Security Reference Architecture e integração com on-premises | Architect | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M09-L01`</small> | [Security Pillar do Well-Architected e responsabilidade compartilhada](../modules/09-aws/01-security-pillar-shared-responsibility.md) | Fundamental | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M09-L02`</small> | [AWS Organizations, multi-account, landing zones e Control Tower](../modules/09-aws/02-organizations-landing-zones.md) | Professional | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M09-L03`</small> | [IAM e IAM Identity Center](../modules/09-aws/03-iam-identity-center.md) | Professional | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M09-L04`</small> | [Rede: VPC, Security Groups, NACLs, roteamento e endpoints](../modules/09-aws/04-vpc-network-security.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M09-L05`</small> | [Dados e segredos: AWS KMS e Secrets Manager](../modules/09-aws/05-kms-secrets-manager.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M09-L06`</small> | [Detecção e governança: CloudTrail, Config, GuardDuty, Security Hub, Inspector e Macie](../modules/09-aws/06-detection-governance.md) | Professional | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M09-L07`</small> | [AWS Security Reference Architecture e integração com on-premises](../modules/09-aws/07-sra-onprem-integration.md) | Architect | 90 min | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 10 — Azure e Google Cloud"
 
@@ -222,13 +222,13 @@ AWS, Azure, Google Cloud e a integração segura entre ambientes.
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M10-L01`</small> | Azure Well-Architected, Cloud Adoption Framework e Azure Landing Zones | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M10-L02`</small> | Microsoft Entra ID e identidade híbrida | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M10-L03`</small> | Defender for Cloud, Azure Policy e Azure Arc | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M10-L04`</small> | Google Cloud: Architecture Framework e hierarquia de recursos | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M10-L05`</small> | Google Cloud IAM, Organization Policy e Security Command Center | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M10-L06`</small> | Equivalências e particularidades entre AWS, Azure e Google Cloud | Architect | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M10-L07`</small> | Mapeamento para o Microsoft SC-100 | Architect | 45 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M10-L01`</small> | [Azure Well-Architected, Cloud Adoption Framework e Azure Landing Zones](../modules/10-azure-gcp/01-azure-waf-caf-landing-zones.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M10-L02`</small> | [Microsoft Entra ID e identidade híbrida](../modules/10-azure-gcp/02-entra-id-hybrid-identity.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M10-L03`</small> | [Defender for Cloud, Azure Policy e Azure Arc](../modules/10-azure-gcp/03-defender-policy-arc.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M10-L04`</small> | [Google Cloud: Well-Architected Framework e hierarquia de recursos](../modules/10-azure-gcp/04-gcp-framework-hierarchy.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M10-L05`</small> | [Google Cloud IAM, Organization Policy e Security Command Center](../modules/10-azure-gcp/05-gcp-iam-orgpolicy-scc.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M10-L06`</small> | [Equivalências e particularidades entre AWS, Azure e Google Cloud](../modules/10-azure-gcp/06-cloud-equivalences.md) | Architect | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M10-L07`</small> | [Mapeamento para o Microsoft SC-100](../modules/10-azure-gcp/07-sc100-mapping.md) | Architect | 45 min | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 11 — Hybrid & Multicloud Security Architecture"
 
@@ -236,17 +236,17 @@ AWS, Azure, Google Cloud e a integração segura entre ambientes.
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M11-L01`</small> | Conectividade híbrida: VPN site-to-site, AWS Direct Connect e Azure ExpressRoute | Professional | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M11-L02`</small> | Arquitetura de DNS híbrido | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M11-L03`</small> | Identidade e federação entre Active Directory e provedores cloud | Architect | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M11-L04`</small> | Logs, observabilidade, SIEM e SOC multiambiente | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M11-L05`</small> | Segredos, certificados, criptografia e chaves distribuídos | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M11-L06`</small> | Políticas consistentes e postura: CSPM, CNAPP, CWPP, CIEM e DSPM | Architect | 90 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M11-L07`</small> | Asset discovery e inventário corporativo | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 08<br><small>`M11-L08`</small> | Backup, disaster recovery e continuidade em ambientes híbridos | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 09<br><small>`M11-L09`</small> | Comunicação segura entre workloads | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 10<br><small>`M11-L10`</small> | Responsabilidade compartilhada, soberania, latência e vendor lock-in | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 11<br><small>`M11-L11`</small> | Três modelos de referência híbridos: As-Is e To-Be | Architect | 120 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M11-L01`</small> | [Conectividade híbrida: VPN site-to-site, AWS Direct Connect e Azure ExpressRoute](../modules/11-hybrid-multicloud/01-hybrid-connectivity.md) | Professional | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M11-L02`</small> | [Arquitetura de DNS híbrido](../modules/11-hybrid-multicloud/02-hybrid-dns.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M11-L03`</small> | [Identidade e federação entre Active Directory e provedores cloud](../modules/11-hybrid-multicloud/03-identity-federation.md) | Architect | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M11-L04`</small> | [Logs, observabilidade, SIEM e SOC multiambiente](../modules/11-hybrid-multicloud/04-logs-siem-soc.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M11-L05`</small> | [Segredos, certificados, criptografia e chaves distribuídos](../modules/11-hybrid-multicloud/05-secrets-certs-keys.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M11-L06`</small> | [Políticas consistentes e postura: CSPM, CNAPP, CWPP, CIEM e DSPM](../modules/11-hybrid-multicloud/06-posture-cnapp.md) | Architect | 90 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M11-L07`</small> | [Asset discovery e inventário corporativo](../modules/11-hybrid-multicloud/07-asset-inventory.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 08<br><small>`M11-L08`</small> | [Backup, disaster recovery e continuidade em ambientes híbridos](../modules/11-hybrid-multicloud/08-backup-dr.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 09<br><small>`M11-L09`</small> | [Comunicação segura entre workloads](../modules/11-hybrid-multicloud/09-workload-communication.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 10<br><small>`M11-L10`</small> | [Responsabilidade compartilhada, soberania, latência e vendor lock-in](../modules/11-hybrid-multicloud/10-responsibility-sovereignty-lockin.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 11<br><small>`M11-L11`</small> | [Três modelos de referência híbridos: As-Is e To-Be](../modules/11-hybrid-multicloud/11-hybrid-reference-models.md) | Architect | 120 min | <span class="saa-status saa-status--published">Published</span> |
 
 ### Nível 4 — Arquitetura de Segurança Aplicada
 
@@ -372,8 +372,8 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | ID | Título | Módulos | Fase | Status |
 |:---|:---|:---|:---|:---|
 | `CS-A` | [Caso A — Datacenter tradicional (Meridiana Distribuidora)](../case-studies/case-a-meridiana/index.md) | Módulo 2, Módulo 5, Módulo 6, Módulo 8 | 1 | <span class="saa-status saa-status--published">Published</span> |
-| `CS-B` | Caso B — Migração para AWS | Módulo 9, Módulo 11 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| `CS-C` | Caso C — Arquitetura híbrida com Azure e AWS | Módulo 10, Módulo 11 | 2 | <span class="saa-status saa-status--planned">Planned</span> |
+| `CS-B` | [Caso B — Migração para AWS (Ipê Educação)](../case-studies/case-b-ipe/index.md) | Módulo 9, Módulo 11 | 3 | <span class="saa-status saa-status--published">Published</span> |
+| `CS-C` | [Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)](../case-studies/case-c-vertice/index.md) | Módulo 10, Módulo 11 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `CS-D` | Caso D — Grupo empresarial com subsidiárias | Módulo 16 | 2 | <span class="saa-status saa-status--planned">Planned</span> |
 | `CS-E` | Caso E — Programa corporativo de Vulnerability Management | Módulo 14 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 
@@ -396,6 +396,7 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | `AS-M02` | [Avaliação do Módulo 2](../assessments/m02-security-architecture.md) | Módulo 2 | 1 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-N1` | [Avaliação integradora do Nível 1](../assessments/level-1-integrative.md) | Módulo 2, Módulo 3, Módulo 4 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-MID` | [Avaliação intermediária (Níveis 1 e 2)](../assessments/level-2-intermediate.md) | Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8 | 2 | <span class="saa-status saa-status--published">Published</span> |
+| `AS-N3` | [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](../assessments/level-3-integrative.md) | Módulo 9, Módulo 10, Módulo 11 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-FINAL` | Avaliação final | Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14, Módulo 15, Módulo 16 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 | `AS-ADV-EN` | Advanced assessment (English, CISSP/ISSAP reasoning style) | Módulo 2, Módulo 3, Módulo 6, Módulo 7, Módulo 11, Módulo 16 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 
@@ -410,7 +411,7 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | `ART-TM` | [Threat Model](../artifacts/threat-model.md) | — | 3 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-SCM` | [Security Control Matrix](../artifacts/security-control-matrix.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-RR` | [Risk Register](../artifacts/risk-register.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
-| `ART-HSAB` | Hybrid Security Architecture Blueprint | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |
+| `ART-HSAB` | [Hybrid Security Architecture Blueprint](../artifacts/hybrid-security-architecture-blueprint.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-SMA` | Security Maturity Assessment | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |
 | `ART-VMP` | Vulnerability Management Program | — | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 | `ART-ROAD` | Security Architecture Roadmap | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |

@@ -1,0 +1,39 @@
+flowchart TB
+  accTitle: Aurora Pagamentos — arquitetura-alvo baseada na AWS SRA (To-Be)
+  accDescr: A Aurora passa a ter uma organização AWS com OUs de segurança, infraestrutura e workloads, e SCPs e RCPs que impedem desabilitar a trilha e restringem regiões. Os colaboradores acessam por IAM Identity Center federado com o IdP corporativo e permission sets, sem usuários IAM. O pipeline usa federação OIDC com papéis de curta duração. A conta Network concentra o Transit Gateway, a VPC de inspeção com Network Firewall, duas VPNs redundantes e, em fase seguinte, VPN IPsec sobre Direct Connect (MACsec só se a avaliação aceitar o trecho sem cifragem entre o local do Direct Connect e a região), além dos endpoints do Route 53 Resolver para DNS híbrido com o datacenter. Servidores do datacenter que chamam APIs da AWS usam IAM Roles Anywhere com certificados da PKI corporativa. A conta de pagamentos, em OU própria, recebe apenas os fluxos necessários. A trilha da organização grava na Log Archive; a Security Tooling administra GuardDuty, Security Hub, Inspector, Macie e Config para todas as contas; os achados seguem ao SIEM corporativo.
+
+  subgraph ORG["Organização AWS — SCPs e RCPs"]
+    subgraph SEC["Security OU"]
+      ST["Security Tooling<br/><small>GuardDuty · Security Hub ·<br/>Inspector · Macie · Config</small>"]
+      LA["Log Archive<br/><small>trilha da organização</small>"]
+    end
+    subgraph INF["Infrastructure OU"]
+      NET["Network<br/><small>Transit Gateway · inspeção ·<br/>Resolver endpoints</small>"]
+      SS["Shared Services<br/><small>Identity Center</small>"]
+    end
+    subgraph WRK["Workloads OU"]
+      CDE["Pagamentos — prod<br/><small>OU PCI</small>"]
+      ANP["Analytics — prod"]
+      NP["Não produção"]
+    end
+  end
+  IDP["IdP corporativo<br/><small>MFA resistente a phishing</small>"]
+  CI["Pipeline<br/><small>OIDC · papel temporário</small>"]
+  LINK{{"2 VPNs IPsec redundantes<br/><small>VPN IPsec sobre Direct Connect<br/>na fase 2</small>"}}
+  DC["Datacenter Aurora<br/><small>AD · DNS · PKI · SIEM</small>"]
+  RA["Servidores on-premises<br/><small>IAM Roles Anywhere</small>"]
+
+  IDP -- "SAML · SCIM" --> SS
+  CI -- "OIDC" --> CDE
+  DC <--> LINK <--> NET
+  NET --> WRK
+  RA -- "certificado X.509" --> CDE
+  WRK -. "logs e achados" .-> SEC
+  ST -. "achados ao SIEM" .-> DC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class ORG,SEC,INF,WRK zone
+  class ST,LA,NET,LINK control
+  class IDP,SS,CI,RA identity

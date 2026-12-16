@@ -1,0 +1,18 @@
+sequenceDiagram
+  accTitle: Cifragem envelope com KMS e obtenção de segredo em tempo de execução
+  accDescr: A aplicação, executando com um papel IAM, pede ao Secrets Manager a credencial do banco. O Secrets Manager verifica a permissão do papel, usa a chave KMS gerenciada pelo cliente para decifrar o segredo e o devolve à aplicação, sem que a credencial fique no código. Para cifrar um arquivo grande, a aplicação pede ao KMS uma chave de dados. O KMS verifica a política da chave e devolve a chave de dados em claro e cifrada. A aplicação cifra o arquivo localmente, descarta a chave em claro e guarda a chave cifrada junto com o arquivo. Todas as chamadas ao KMS e ao Secrets Manager ficam no CloudTrail.
+
+  participant APP as Aplicação (papel IAM)
+  participant SM as Secrets Manager
+  participant KMS as AWS KMS (chave do cliente)
+  participant CT as CloudTrail
+  APP->>SM: GetSecretValue (credencial do banco)
+  SM->>KMS: Decrypt do segredo
+  KMS-->>SM: valor em claro
+  SM-->>APP: credencial (não fica no código)
+  APP->>KMS: GenerateDataKey
+  KMS-->>APP: chave de dados em claro e cifrada
+  Note over APP: cifra o arquivo localmente e descarta a chave em claro
+  Note over APP: guarda a chave cifrada junto com o arquivo
+  SM-->>CT: evento de acesso ao segredo
+  KMS-->>CT: eventos de uso da chave

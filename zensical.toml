@@ -131,6 +131,42 @@ nav = [
         "modules/08-onprem-legacy/07-modernization.md",
       ] },
     ] },
+    { "Nível 3 — Arquitetura Cloud e Híbrida" = [
+      { "Módulo 9 — AWS Security Architecture" = [
+        "modules/09-aws/index.md",
+        "modules/09-aws/01-security-pillar-shared-responsibility.md",
+        "modules/09-aws/02-organizations-landing-zones.md",
+        "modules/09-aws/03-iam-identity-center.md",
+        "modules/09-aws/04-vpc-network-security.md",
+        "modules/09-aws/05-kms-secrets-manager.md",
+        "modules/09-aws/06-detection-governance.md",
+        "modules/09-aws/07-sra-onprem-integration.md",
+      ] },
+      { "Módulo 10 — Azure e Google Cloud" = [
+        "modules/10-azure-gcp/index.md",
+        "modules/10-azure-gcp/01-azure-waf-caf-landing-zones.md",
+        "modules/10-azure-gcp/02-entra-id-hybrid-identity.md",
+        "modules/10-azure-gcp/03-defender-policy-arc.md",
+        "modules/10-azure-gcp/04-gcp-framework-hierarchy.md",
+        "modules/10-azure-gcp/05-gcp-iam-orgpolicy-scc.md",
+        "modules/10-azure-gcp/06-cloud-equivalences.md",
+        "modules/10-azure-gcp/07-sc100-mapping.md",
+      ] },
+      { "Módulo 11 — Hybrid & Multicloud Security Architecture" = [
+        "modules/11-hybrid-multicloud/index.md",
+        "modules/11-hybrid-multicloud/01-hybrid-connectivity.md",
+        "modules/11-hybrid-multicloud/02-hybrid-dns.md",
+        "modules/11-hybrid-multicloud/03-identity-federation.md",
+        "modules/11-hybrid-multicloud/04-logs-siem-soc.md",
+        "modules/11-hybrid-multicloud/05-secrets-certs-keys.md",
+        "modules/11-hybrid-multicloud/06-posture-cnapp.md",
+        "modules/11-hybrid-multicloud/07-asset-inventory.md",
+        "modules/11-hybrid-multicloud/08-backup-dr.md",
+        "modules/11-hybrid-multicloud/09-workload-communication.md",
+        "modules/11-hybrid-multicloud/10-responsibility-sovereignty-lockin.md",
+        "modules/11-hybrid-multicloud/11-hybrid-reference-models.md",
+      ] },
+    ] },
   ] },
   { "Prática" = [
     { "Estudos de caso" = [
@@ -141,6 +177,20 @@ nav = [
         "case-studies/case-a-meridiana/adr-001-remote-access.md",
         "case-studies/case-a-meridiana/adr-002-segmentation.md",
         "case-studies/case-a-meridiana/adr-003-logging.md",
+      ] },
+      { "Caso B — Ipê" = [
+        "case-studies/case-b-ipe/index.md",
+        "case-studies/case-b-ipe/solution.md",
+        "case-studies/case-b-ipe/adr-001-landing-zone.md",
+        "case-studies/case-b-ipe/adr-002-pipeline-identity.md",
+        "case-studies/case-b-ipe/adr-003-erp-integration.md",
+      ] },
+      { "Caso C — Vértice" = [
+        "case-studies/case-c-vertice/index.md",
+        "case-studies/case-c-vertice/solution.md",
+        "case-studies/case-c-vertice/adr-001-identity.md",
+        "case-studies/case-c-vertice/adr-002-common-policies.md",
+        "case-studies/case-c-vertice/adr-003-legacy-integration.md",
       ] },
     ] },
     { "Laboratórios" = [
@@ -157,6 +207,7 @@ nav = [
       "assessments/fundamentals-final.md",
       "assessments/level-1-integrative.md",
       "assessments/level-2-intermediate.md",
+      "assessments/level-3-integrative.md",
       "assessments/rubrics.md",
       { "Gabaritos" = [
         "assessments/answers/diagnostic-fundamentals.md",
@@ -166,6 +217,7 @@ nav = [
         "assessments/answers/fundamentals-final.md",
         "assessments/answers/level-1-integrative.md",
         "assessments/answers/level-2-intermediate.md",
+        "assessments/answers/level-3-integrative.md",
       ] },
     ] },
     { "Modelos" = [
@@ -177,6 +229,7 @@ nav = [
       "artifacts/threat-model.md",
       "artifacts/security-control-matrix.md",
       "artifacts/risk-register.md",
+      "artifacts/hybrid-security-architecture-blueprint.md",
     ] },
   ] },
   { "Research Library" = [
@@ -209,6 +262,7 @@ nav = [
     "about/index.md",
     { "Referências" = "about/references.md" },
     { "Licenciamento" = "about/licensing.md" },
+    { "Processo editorial" = "about/editorial-process.md" },
     { "Como contribuir" = "https://github.com/andrewsferreira/security-architecture-academy/blob/main/CONTRIBUTING.md" },
   ] },
 ]

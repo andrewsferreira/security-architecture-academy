@@ -1,0 +1,29 @@
+flowchart TB
+  accTitle: Backup e recuperação de desastres em ambiente híbrido
+  accDescr: O site primário é o datacenter. Os backups são copiados para um cofre isolado em conta ou assinatura separada na nuvem, com imutabilidade, chaves próprias e administração distinta da produção. Uma região de recuperação na nuvem recebe réplicas dos sistemas críticos em modelo de luz piloto, com infraestrutura descrita como código. As dependências compartilhadas — identidade, DNS, chaves e conectividade — têm plano próprio de recuperação, porque sem elas nenhum sistema volta. Testes periódicos de restauração e de failover medem RTO e RPO reais, e os resultados voltam para a BIA.
+
+  subgraph PRI["Site primário — datacenter"]
+    APP["Sistemas críticos"]
+    BKP["Backup local<br/><small>restauração rápida</small>"]
+  end
+  subgraph VAULT["Cofre isolado — conta separada"]
+    IMM[("Cópias imutáveis<br/><small>chaves próprias ·<br/>administração distinta</small>")]
+  end
+  subgraph DR["Região de recuperação — nuvem"]
+    PILOT["Luz piloto<br/><small>réplicas · IaC</small>"]
+  end
+  DEP{{"Dependências compartilhadas<br/><small>identidade · DNS · chaves ·<br/>conectividade</small>"}}
+  TEST["Testes de restauração<br/>e failover<br/><small>RTO e RPO medidos</small>"]
+
+  APP --> BKP
+  BKP -- "cópia" --> IMM
+  APP -- "replicação" --> PILOT
+  IMM -. "restauração" .-> PILOT
+  DEP -.-> PILOT
+  TEST -.-> VAULT
+  TEST -.-> DR
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class PRI,VAULT,DR zone
+  class IMM,DEP,TEST control

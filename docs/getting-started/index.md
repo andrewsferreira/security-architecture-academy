@@ -9,7 +9,7 @@ description: Como a Security Architecture Academy está organizada, por onde com
 
 <!-- available:start -->
 
-O portal traz **Níveis 0, 1 e 2 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7 e Módulo 8, 67 aulas (v0.1.1, v0.2.1, v0.3.0), com laboratórios, estudo de caso, avaliações e modelos.
+O portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10 e Módulo 11, 92 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0), com laboratórios, estudos de caso, avaliações e modelos.
 
 <div class="grid cards" markdown>
 
@@ -67,6 +67,24 @@ O portal traz **Níveis 0, 1 e 2 completos** — Módulo Inicial, Módulo 1, Mó
 
     Sete aulas: datacenter, hardening e baselines, Windows, Linux e AD, backup e resiliência contra ransomware, sistemas sem suporte, protocolos inseguros e modernização gradual.
 
+-   :lucide-cloud:{ .lg .saa-card-icon } **[Módulo 9 — AWS Security Architecture](../modules/09-aws/index.md)**
+
+    ---
+
+    Sete aulas: responsabilidade compartilhada, Organizations e landing zones, IAM e Identity Center, VPC, KMS e Secrets Manager, detecção e governança, AWS SRA e integração com on-premises.
+
+-   :lucide-cloud:{ .lg .saa-card-icon } **[Módulo 10 — Azure e Google Cloud](../modules/10-azure-gcp/index.md)**
+
+    ---
+
+    Sete aulas: Azure Landing Zones, Entra ID, Defender for Cloud, Azure Policy e Arc, hierarquia e IAM do Google Cloud, equivalências entre as três nuvens e, como complemento, o mapeamento para o SC-100.
+
+-   :lucide-git-fork:{ .lg .saa-card-icon } **[Módulo 11 — Hybrid & Multicloud Security Architecture](../modules/11-hybrid-multicloud/index.md)**
+
+    ---
+
+    Onze aulas: conectividade, DNS, identidade, logs e SOC, chaves e certificados, postura, inventário, recuperação, comunicação entre workloads, soberania e três modelos de referência.
+
 -   :lucide-flask-conical:{ .lg .saa-card-icon } **[Laboratórios 00, 01 e 02](../labs/index.md)**
 
     ---
@@ -79,11 +97,23 @@ O portal traz **Níveis 0, 1 e 2 completos** — Módulo Inicial, Módulo 1, Mó
 
     Uma distribuidora com rede plana, VPN só com senha e pressão da seguradora. As-Is, To-Be e ADRs.
 
+-   :lucide-building-2:{ .lg .saa-card-icon } **[Caso B — Ipê Educação](../case-studies/case-b-ipe/index.md)**
+
+    ---
+
+    Uma instituição de ensino que sai do colocation em doze meses e leva a plataforma de ensino para a AWS. As-Is, To-Be e ADRs.
+
+-   :lucide-building-2:{ .lg .saa-card-icon } **[Caso C — Vértice Seguros](../case-studies/case-c-vertice/index.md)**
+
+    ---
+
+    Uma seguradora com legado no datacenter, dados no Azure e uma empresa adquirida na AWS. As-Is, To-Be e ADRs.
+
 -   :lucide-clipboard-check:{ .lg .saa-card-icon } **[Avaliações](../assessments/index.md)**
 
     ---
 
-    Diagnóstica, uma por módulo, a avaliação integradora do Módulo Inicial ao Módulo 2, a avaliação integradora do Nível 1 e a avaliação intermediária dos Níveis 1 e 2, com gabaritos comentados.
+    Diagnóstica, avaliações próprias do Módulo Inicial, do Módulo 1 e do Módulo 2, a avaliação integradora do Módulo Inicial ao Módulo 2, a avaliação integradora do Nível 1, a avaliação intermediária dos Níveis 1 e 2 e a avaliação integradora do Nível 3, com gabaritos comentados.
 
 </div>
 

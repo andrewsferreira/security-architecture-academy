@@ -1,0 +1,29 @@
+flowchart LR
+  accTitle: Conectividade híbrida com três nuvens a partir do datacenter
+  accDescr: O datacenter tem uma borda de conectividade com firewall e roteadores redundantes. Para a AWS, duas conexões Site-to-Site VPN, cada uma com dois túneis IPsec, terminam no Transit Gateway da conta Network, e um Direct Connect com VPN IPsec por cima é adicionado quando o volume justifica. Para o Azure, um circuito ExpressRoute com duas conexões a dois roteadores da Microsoft chega ao hub de conectividade, com IPsec por meio do VPN gateway porque o ExpressRoute não cifra por padrão, e uma VPN serve de contingência. Para o Google Cloud, o HA VPN com duas interfaces chega à VPC do projeto host da Shared VPC. Em cada nuvem, o tráfego vindo do datacenter passa por inspeção e só alcança as redes autorizadas. Os blocos de endereços não se sobrepõem.
+
+  subgraph DC["Datacenter"]
+    EDGE{{"Borda de conectividade<br/><small>firewall · roteadores<br/>redundantes · BGP</small>"}}
+  end
+  subgraph AWS["AWS — conta Network"]
+    TGW["Transit Gateway<br/><small>tabelas por zona</small>"]
+    AINS["VPC de inspeção"]
+    TGW --> AINS
+  end
+  subgraph AZ["Azure — Connectivity"]
+    HUB["Hub<br/><small>VPN gateway · Azure Firewall</small>"]
+  end
+  subgraph GC["Google Cloud — projeto host"]
+    SVPC["Shared VPC<br/><small>Cloud Router · firewall</small>"]
+  end
+
+  EDGE == "2× VPN IPsec<br/>(2 túneis cada)" ==> TGW
+  EDGE -. "Direct Connect + IPsec<br/>(fase 2)" .-> TGW
+  EDGE == "ExpressRoute<br/>+ IPsec" ==> HUB
+  EDGE -. "VPN de contingência" .-> HUB
+  EDGE == "HA VPN<br/>(2 interfaces)" ==> SVPC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class DC,AWS,AZ,GC zone
+  class EDGE,TGW,AINS,HUB,SVPC control

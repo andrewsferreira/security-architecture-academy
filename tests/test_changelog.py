@@ -28,6 +28,7 @@ PUBLISHED_SECTIONS = {
     "0.1.1": "2cfdd5b00cd3f046ed456d1aa128e917856c7ce1ee6f91ae17ad930a6f44fe53",
     "0.2.0": "984fecc4fb3fc0f7cf5e6f120ef6f3469aa73ac821f11b6dbbc91583871dc731",
     "0.2.1": "079929c8d4a2c431bb42cbeb5f267c8bcb54532b4662a00b9ebfcd59fd84d00f",
+    "0.3.0": "ef45e45415f81a844ca46092cba3f155d19a02c9f6da7baf4b7d98241c1828b3",
 }
 
 
@@ -41,8 +42,8 @@ def r2(manifest: dict) -> dict:
 
 # Os cenários usam uma base sintética, independente do que estiver em preparo no momento (outra correção,
 # outra release em revisão) e válida tanto no desenvolvimento quanto na árvore pública: só as publicações
-# já feitas, R3 em desenvolvimento, R4–R6 planejadas e uma correção fictícia 0.2.99 em revisão.
-SYN = "0.2.99"
+# já feitas, R4 em desenvolvimento, R5–R6 planejadas e uma correção fictícia 0.3.99 da R3 em revisão.
+SYN = "0.3.99"
 
 
 def _published_text(text: str) -> str:
@@ -67,12 +68,12 @@ for _rel in BASE_MANIFEST["releases"]:
     if _rel["patches"] is None:
         _rel.pop("patches")
     if _rel.get("status") != "published":
-        _rel["status"] = "in-development" if _rel["id"] == "R3" else "planned"
-r2(BASE_MANIFEST).setdefault("patches", []).append(
+        _rel["status"] = "in-development" if _rel["id"] == "R4" else "planned"
+next(r for r in BASE_MANIFEST["releases"] if r["id"] == "R3").setdefault("patches", []).append(
     {"version": SYN, "title": "Correção sintética", "status": "in-review", "approved_by": [], "approved_on": None,
      "approved_source_commit": None, "public_commit": None, "published_on": None})
 DEV_TEXT = BASE_TEXT.replace("## [Unreleased]\n\n", f"## [Unreleased]\n\n## [{SYN}] — {cc.PENDING_LABEL}\n\n"
-                             "Correção sintética da Release 2.\n\n### Fixed\n\n- Item.\n\n", 1)
+                             "Correção sintética da Release 3.\n\n### Fixed\n\n- Item.\n\n", 1)
 
 
 def approved(manifest: dict, version: str, on: dt.date) -> dict:
@@ -144,28 +145,28 @@ def test_final_export_dates_the_approved_version_and_passes_release_rules():
 
 def test_export_keeps_only_the_release_and_published_history():
     """Notas de Unreleased e seções pendentes de outro nível não vão à árvore pública."""
-    work = DEV_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n- nota interna\n\n## [0.3.0] — não publicada\n\n"
-                            "Release 3 em desenvolvimento.\n\n", 1)
+    work = DEV_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n- nota interna\n\n## [0.4.0] — não publicada\n\n"
+                            "Release 4 em desenvolvimento.\n\n", 1)
     assert errors(work, BASE_MANIFEST, release=False) == []
     candidate = ex.publish_changelog(work, SYN, None)
-    assert "nota interna" not in candidate and "[0.3.0]" not in candidate
+    assert "nota interna" not in candidate and "[0.4.0]" not in candidate
     assert f"## [{SYN}] — {cc.PENDING_LABEL}" in candidate
     for version in PUBLISHED_SECTIONS:
         assert cc.section_body(candidate, version) == cc.section_body(TEXT, version)
 
 
 def test_patch_can_ship_while_another_release_is_in_review():
-    """Correção da R2 exportada com a R3 em revisão (e o inverso): só a versão-alvo tem seção na árvore."""
+    """Correção da R3 exportada com a R4 em revisão (e o inverso): só a versão-alvo tem seção na árvore."""
     data = copy.deepcopy(BASE_MANIFEST)
-    next(r for r in data["releases"] if r["id"] == "R3")["status"] = "in-review"
-    work = DEV_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.3.0] — não publicada\n\n"
-                            "Release 3: Nível 2 (37 aulas).\n\n", 1)
+    next(r for r in data["releases"] if r["id"] == "R4")["status"] = "in-review"
+    work = DEV_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.4.0] — não publicada\n\n"
+                            "Release 4: Nível 3 (93 aulas).\n\n", 1)
     assert errors(work, data, release=False) == []
     on = dt.date(2026, 11, 2)
     final = ex.publish_changelog(work, SYN, on)
     assert errors(final, approved(data, SYN, on), release=True, tag=f"v{SYN}") == []
-    candidate_r3 = ex.publish_changelog(work, "0.3.0", None)
-    assert errors(candidate_r3, data, release=False, target="0.3.0") == []
+    candidate_r4 = ex.publish_changelog(work, "0.4.0", None)
+    assert errors(candidate_r4, data, release=False, target="0.4.0") == []
     assert any("não pertence a esta árvore" in e for e in errors(work, data, release=True, tag=f"v{SYN}"))
 
 
@@ -180,7 +181,7 @@ def test_dates_order_scope_and_planned_versions():
     assert any("difere de approved_on" in e for e in errors(wrong_date, data, release=False))
     planned = BASE_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.5.0] — não publicada\n")
     assert any("versão planejada" in e for e in errors(planned, data, release=False))
-    developing = BASE_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.3.0] — 2026-12-01\n")
+    developing = BASE_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [0.4.0] — 2026-12-01\n")
     assert any("em desenvolvimento" in e for e in errors(developing, data, release=False))
     unknown = BASE_TEXT.replace("## [Unreleased]\n", "## [Unreleased]\n\n## [9.9.9] — 2026-01-01\n")
     assert any("sem publicação correspondente" in e for e in errors(unknown, data, release=False))

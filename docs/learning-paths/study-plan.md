@@ -11,7 +11,7 @@ Dois horizontes, conforme o objetivo: a **trilha essencial** de 16 semanas para 
 
 !!! info "Disponibilidade do conteúdo"
 
-    O plano descreve o percurso completo. Hoje o portal traz **Níveis 0, 1 e 2 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7 e Módulo 8, 67 aulas (v0.1.1, v0.2.1, v0.3.0), com as atividades associadas. As demais semanas passam a valer à medida que os níveis seguintes forem publicados.
+    O plano descreve o percurso completo. Hoje o portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10 e Módulo 11, 92 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0), com as atividades associadas. As demais semanas passam a valer à medida que os níveis seguintes forem publicados.
 
 <!-- availability:end -->
 
@@ -75,7 +75,7 @@ Sem prazo rígido. A ordem respeita as dependências e permite paralelizar módu
 | 4 | Módulos 5 e 6 | ~19 h | Desenho de rede e de identidade |
 | 5 | Módulos 7 e 8 | ~16 h | Avaliação intermediária |
 | 6 | Módulos 9 e 10 | ~17 h | Caso B |
-| 7 | Módulo 11 | ~15 h | Caso C |
+| 7 | Módulo 11 | ~15 h | Caso C, avaliação integradora do Nível 3 |
 | 8 | Módulos 12 e 13 | ~17 h | Threat model de aplicação, classificação de dados |
 | 9 | Módulos 14 e 15 | ~17 h | Caso E |
 | 10 | Módulo 16 | ~10 h | Caso D, avaliação final |

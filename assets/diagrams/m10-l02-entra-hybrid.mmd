@@ -1,0 +1,37 @@
+flowchart LR
+  accTitle: Identidade híbrida com Microsoft Entra ID
+  accDescr: O Active Directory local continua sendo a fonte de usuários e grupos. Um agente de sincronização, do Entra Cloud Sync ou do Entra Connect Sync, envia identidades e, com sincronização de hash de senha, permite autenticação na nuvem mesmo se o ambiente local cair. No Entra ID, o acesso condicional avalia sinais de usuário, dispositivo, localização, aplicação e risco e decide bloquear ou conceder com requisitos como MFA resistente a phishing e dispositivo compatível. Papéis privilegiados do Entra e do Azure são elegíveis no PIM e ativados sob demanda com aprovação. Aplicações SaaS, recursos do Azure e aplicações on-premises publicadas recebem o acesso. Workloads usam identidades gerenciadas ou federação de identidade de workload.
+
+  subgraph ONP["On-premises"]
+    AD["Active Directory<br/><small>fonte de usuários e grupos</small>"]
+    AG["Agente de sincronização<br/><small>Cloud Sync ou Connect Sync</small>"]
+    AD --> AG
+  end
+  subgraph ENTRA["Microsoft Entra ID"]
+    DIR["Diretório<br/><small>PHS como contingência</small>"]
+    CA{{"Acesso condicional<br/><small>usuário · dispositivo · local ·<br/>app · risco</small>"}}
+    PIM["PIM<br/><small>papéis elegíveis ·<br/>ativação com aprovação</small>"]
+    DIR --> CA
+    PIM -.-> CA
+  end
+  U(["Usuário"])
+  subgraph RES["Recursos"]
+    SAAS["SaaS"]
+    AZR["Azure<br/><small>RBAC</small>"]
+    APP["Apps on-premises<br/><small>publicadas</small>"]
+  end
+  WL["Workloads<br/><small>identidades gerenciadas ·<br/>federação de workload</small>"]
+
+  AG -- "saída apenas" --> DIR
+  U --> CA
+  CA --> SAAS & AZR & APP
+  WL --> AZR
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b
+  class ONP,ENTRA,RES zone
+  class AD,AG,DIR,PIM,WL identity
+  class CA control
+  class U actor

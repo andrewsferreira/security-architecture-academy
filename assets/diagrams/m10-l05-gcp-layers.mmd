@@ -1,0 +1,20 @@
+flowchart LR
+  accTitle: Camadas de controle de acesso no Google Cloud
+  accDescr: Uma requisição de um principal a um recurso passa por camadas independentes. A política de principal access boundary define quais recursos o principal é elegível a acessar. As políticas de negação do IAM bloqueiam permissões específicas mesmo quando concedidas. A política de permissão efetiva, união da política do recurso com as dos ancestrais, precisa conceder um papel com a permissão, opcionalmente com condições. O perímetro do VPC Service Controls verifica se a requisição atravessa a fronteira de serviço e se há regra de entrada ou nível de acesso. Em paralelo, a Organization Policy restringe quais configurações são permitidas nos recursos, independentemente de quem as faz. O Security Command Center avalia a postura e detecta ameaças, e os Cloud Audit Logs registram atividade e negações.
+
+  P(["Principal"]) --> PAB{"Principal access<br/>boundary"}
+  PAB --> DENY{"Deny policies"}
+  DENY --> ALLOW{"Allow policy efetiva<br/><small>recurso + ancestrais ·<br/>condições</small>"}
+  ALLOW --> VPCSC{"Perímetro<br/>VPC Service Controls"}
+  VPCSC --> R[("Recurso")]
+  OP{{"Organization Policy<br/><small>o que pode ser configurado</small>"}} -.-> R
+  SCC["Security Command Center<br/><small>postura · ameaças</small>"] -.-> R
+  AL["Cloud Audit Logs<br/><small>Admin Activity · Policy Denied</small>"]
+  VPCSC -.-> AL
+
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b
+  class PAB,DENY,ALLOW identity
+  class VPCSC,OP,SCC,AL control
+  class P actor

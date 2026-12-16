@@ -1,0 +1,29 @@
+flowchart LR
+  accTitle: Aurora Pagamentos — situação atual na AWS (As-Is)
+  accDescr: A Aurora tem duas contas AWS criadas por projetos diferentes, ambas fora de uma organização com guardrails. Na conta de produção ficam juntos workloads de pagamento, ambiente de testes e a trilha do CloudTrail, que os próprios administradores da conta podem alterar. Os acessos usam usuários IAM com chaves de longa duração, inclusive em um pipeline. A conexão com o datacenter é uma VPN com um único túnel e rotas amplas para toda a rede corporativa. O DNS é resolvido por arquivos de hosts. Não há detecção centralizada: GuardDuty está ativo apenas em uma região de uma das contas.
+
+  subgraph AWS["AWS — sem organização"]
+    subgraph P["Conta 'producao'"]
+      PAY["Pagamentos"]
+      TST["Testes"]
+      TR["CloudTrail local<br/><small>alterável pelos admins</small>"]
+      IU["Usuários IAM<br/><small>chaves de longa duração</small>"]
+    end
+    subgraph A["Conta 'analytics'"]
+      AN["Data lake<br/><small>bucket com acesso amplo</small>"]
+      GD1["GuardDuty<br/><small>uma região</small>"]
+    end
+  end
+  VPN{{"VPN — túnel único<br/><small>rotas para toda a rede</small>"}}
+  DC["Datacenter Aurora<br/><small>AD · CDE · SIEM</small>"]
+  CI["Pipeline<br/><small>chave de acesso fixa</small>"]
+
+  DC <--> VPN <--> P
+  CI -- "chave fixa" --> P
+  PAY --> AN
+  IU -.-> PAY
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class AWS,P,A zone
+  class TR,IU,VPN,CI,AN,TST untrusted

@@ -1,0 +1,29 @@
+flowchart TB
+  accTitle: Hierarquias comparadas de AWS, Azure e Google Cloud
+  accDescr: Três blocos empilhados, um por provedor. Na AWS, a organização contém OUs aninhadas e as OUs contêm contas; SCPs e RCPs são aplicadas na raiz, em OUs ou em contas, e a conta é a principal unidade de isolamento. No Azure, o tenant do Entra ID contém management groups aninhados, que contêm assinaturas, que contêm grupos de recursos; Azure Policy e RBAC são aplicados em management groups, assinaturas, grupos de recursos ou recursos, e a assinatura é a unidade de isolamento e de faturamento. No Google Cloud, a organização contém pastas aninhadas, que contêm projetos; políticas de IAM e Organization Policy são aplicadas na organização, em pastas ou em projetos, e o projeto é a unidade de isolamento. Em todas, o que se aplica em cima é herdado embaixo.
+
+  subgraph AWS["AWS"]
+    direction TB
+    A1["Organização"] --> A2["OUs<br/><small>aninhadas</small>"] --> A3["Contas<br/><small>unidade de isolamento</small>"]
+    AG{{"SCPs · RCPs"}}
+  end
+  subgraph AZ["Azure"]
+    direction TB
+    Z0["Tenant Entra ID"] --> Z1["Management groups<br/><small>aninhados</small>"] --> Z2["Assinaturas<br/><small>unidade de isolamento</small>"] --> Z3["Grupos de recursos"]
+    ZG{{"Azure Policy · RBAC"}}
+  end
+  subgraph GC["Google Cloud"]
+    direction TB
+    G1["Organização"] --> G2["Pastas<br/><small>aninhadas</small>"] --> G3["Projetos<br/><small>unidade de isolamento</small>"]
+    GG{{"IAM allow e deny ·<br/>Organization Policy"}}
+  end
+  AG -.-> A2
+  ZG -.-> Z1
+  GG -.-> G2
+  AWS ~~~ AZ ~~~ GC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class AWS,AZ,GC zone
+  class AG,ZG,GG control
+  class A3,Z2,G3 control

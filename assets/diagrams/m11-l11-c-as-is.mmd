@@ -1,0 +1,26 @@
+flowchart LR
+  accTitle: Modelo C — Aurora, multicloud regulado (As-Is)
+  accDescr: A Aurora opera o ambiente de dados de cartão em três lugares: o datacenter, com o autorizador legado; a AWS, com o novo processamento; e o Azure, com o Microsoft 365 e aplicações internas. Cada ambiente tem seu time, suas ferramentas de postura e seus logs, e o SOC só recebe eventos do datacenter. As chaves de cifragem seguem padrões diferentes em cada lugar. O parceiro de antecipação acessa arquivos por SFTP no datacenter, com credencial fixa. O escopo PCI inclui, na prática, as três redes, porque não há segmentação demonstrável entre elas.
+
+  subgraph DC["Datacenter"]
+    AUT["Autorizador legado<br/><small>CDE</small>"]
+    SFTP["SFTP do parceiro<br/><small>credencial fixa</small>"]
+    SOC["SOC<br/><small>só eventos do datacenter</small>"]
+  end
+  subgraph AWS["AWS"]
+    PROC["Processamento novo<br/><small>CDE</small>"]
+  end
+  subgraph AZ["Azure"]
+    M365["Microsoft 365 ·<br/>apps internas"]
+  end
+  PAR(["Parceiro"])
+
+  PAR --> SFTP
+  AUT <--> PROC
+  AZ <--> DC
+  AWS -. "logs não integrados" .- SOC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class DC,AWS,AZ zone
+  class SFTP,SOC untrusted

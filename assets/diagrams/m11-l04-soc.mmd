@@ -1,0 +1,23 @@
+flowchart LR
+  accTitle: Pipeline de logs e SOC multiambiente
+  accDescr: As fontes ficam em quatro grupos — datacenter (Active Directory, servidores, firewalls, EDR), AWS (trilha da organização, achados do Security Hub, fluxos e DNS), Azure (logs de atividade e de entrada do Entra ID, Defender for Cloud) e Google Cloud (Cloud Audit Logs, Security Command Center). Coletores e conectores levam os eventos a uma camada de normalização com um esquema comum, como OCSF, e enriquecimento com inventário e identidade. O SIEM correlaciona, por exemplo, uma entrada suspeita no IdP seguida de assumir papel na AWS. O armazenamento de retenção longa fica separado da consulta quente. O SOC trabalha os casos com runbooks e automação.
+
+  subgraph SRC["Fontes"]
+    DC["Datacenter<br/><small>AD · servidores ·<br/>firewalls · EDR</small>"]
+    AWS["AWS<br/><small>trilha · Security Hub ·<br/>fluxos · DNS</small>"]
+    AZ["Azure<br/><small>atividade · Entra ID ·<br/>Defender</small>"]
+    GC["Google Cloud<br/><small>Audit Logs · SCC</small>"]
+  end
+  NORM["Normalização e<br/>enriquecimento<br/><small>esquema comum (OCSF) ·<br/>inventário · identidade</small>"]
+  SIEM["SIEM<br/><small>correlação entre ambientes</small>"]
+  LAKE[("Retenção longa<br/><small>armazenamento imutável</small>")]
+  SOC["SOC<br/><small>casos · runbooks ·<br/>automação</small>"]
+
+  DC & AWS & AZ & GC --> NORM
+  NORM --> SIEM --> SOC
+  NORM --> LAKE
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class SRC zone
+  class NORM,SIEM,LAKE,SOC control

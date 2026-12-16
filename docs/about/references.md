@@ -30,7 +30,7 @@ Usada para exemplos concretos de cloud e identidade, sempre após o conceito neu
 
 - [AWS Well-Architected — Security Pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html)
 - [Microsoft Cloud Security Benchmark](https://learn.microsoft.com/security/benchmark/azure/)
-- [Google Cloud Architecture Framework — Security](https://cloud.google.com/architecture/framework/security)
+- [Google Cloud Well-Architected Framework — Security, privacy, and compliance](https://docs.cloud.google.com/architecture/framework/security)
 
 ## Política de referências
 

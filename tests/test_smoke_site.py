@@ -51,7 +51,11 @@ def test_expectations_come_from_navigation_and_manifest():
 
 
 def approved_not_published_root(tmp_path, published_modules: bool):
-    """Raiz mínima com a R3 aprovada; M05–M08 'in-review' (desenvolvimento) ou 'published' (árvore final)."""
+    """Raiz mínima com a R3 aprovada; M05–M08 'in-review' (desenvolvimento) ou 'published' (árvore final).
+
+    Os módulos das releases seguintes ficam 'planned', qualquer que seja a release da árvore em que o teste
+    roda: o cenário não pode depender de quais módulos já foram publicados.
+    """
     import yaml
 
     manifest = load_manifest()
@@ -61,6 +65,8 @@ def approved_not_published_root(tmp_path, published_modules: bool):
     for mod in manifest["modules"]:
         if mod["id"] in r3["modules"]:
             mod["status"] = "published" if published_modules else "in-review"
+        elif mod["id"] > max(r3["modules"]):
+            mod["status"] = "planned"
     (tmp_path / "curriculum").mkdir()
     (tmp_path / "curriculum" / "manifest.yml").write_text(yaml.safe_dump(manifest, allow_unicode=True), encoding="utf-8")
     (tmp_path / "zensical.toml").write_text((ROOT / "zensical.toml").read_text(encoding="utf-8"), encoding="utf-8")
@@ -83,7 +89,11 @@ def test_published_modules_of_an_approved_release_are_expected_online(tmp_path):
     for folder in ("modules/05-network-security/", "modules/08-onprem-legacy/"):
         assert folder not in exp["forbidden"]
         assert f"{folder}index.md" in exp["core"]
-    assert "modules/09-aws/" in exp["forbidden"]
+    later = [m for m in load_manifest()["modules"] if m["id"] > "M08"]
+    assert len(later) == 9  # M09 a M17
+    for mod in later:
+        folder = f"modules/{mod['id'][1:]}-{mod['slug']}/"
+        assert folder in exp["forbidden"] and f"{folder}index.md" not in exp["core"], mod["id"]
 
 
 def test_page_url_follows_directory_urls():

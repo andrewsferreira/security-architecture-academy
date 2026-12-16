@@ -146,13 +146,25 @@ def test_unknown_release_fails_closed(manifest):
         ex.cumulative_scope(manifest, "R99")
 
 
-def test_candidate_and_final_have_different_authorization_requirements(manifest, tmp_path):
-    """Teste O: a candidata não exige aprovação; a final exige status e campos preenchidos pelo mantenedor."""
-    r3 = next(r for r in manifest["releases"] if r["id"] == "R3")
-    if r3["status"] in {"approved", "published"}:
-        pytest.skip("R3 já aprovada neste manifesto")
-    with pytest.raises(ex.ExportError, match="modo final exige"):
-        ex.export("R3", "final", tmp_path / "out")
+@pytest.mark.parametrize("release_id", ["R3", "R4"])
+@pytest.mark.parametrize(("status", "approved_by", "message"), [
+    ("in-review", ["Mantenedor"], "modo final exige"),   # campos preenchidos não substituem o status
+    ("approved", [], "precisam estar preenchidos"),      # nem o status substitui os campos
+])
+def test_final_export_fails_closed_without_approval(manifest, tmp_path, monkeypatch, release_id, status,
+                                                    approved_by, message):
+    """Teste O: a exportação final exige status e campos preenchidos pelo mantenedor.
+
+    O estado sem aprovação é montado no teste, para ele continuar rodando depois que a release for aprovada.
+    """
+    data = copy.deepcopy(manifest)
+    release = next(r for r in data["releases"] if r["id"] == release_id)
+    release.update(status=status, approved_by=approved_by, approved_on=__import__("datetime").date(2026, 1, 1),
+                   patches=[])
+    monkeypatch.setattr(ex, "load_manifest", lambda *args, **kwargs: data)
+    with pytest.raises(ex.ExportError, match=message):
+        ex.export(release_id, "final", tmp_path / "out")
+    assert not (tmp_path / "out").exists()
 
 
 # ------------------------------------------------------------ preservação (H)
@@ -267,8 +279,13 @@ def test_handbook_pages_are_forbidden_only_in_the_public_tree(tmp_path):
 
 # ------------------------------------------------------------ exportação real (A, M)
 @pytest.mark.skipif(not DEV_REPOSITORY, reason="exportação: só no repositório de desenvolvimento")
-def test_export_is_reproducible_and_fully_classified(tmp_path):
-    """Teste M: duas exportações do mesmo commit geram o mesmo inventário e os mesmos SHA-256."""
+def test_export_is_reproducible_and_fully_classified(tmp_path, monkeypatch):
+    """Teste M: duas exportações do mesmo commit geram o mesmo inventário e os mesmos SHA-256.
+
+    O CHANGELOG da R3 já está datado depois da publicação; o contrato do CHANGELOG tem testes próprios
+    (test_changelog.py), então aqui ele passa sem transformação para que o teste continue valendo.
+    """
+    monkeypatch.setattr(ex, "publish_changelog", lambda text, version, date: text)
     runs = []
     for name in ("a", "b"):
         result = ex.export("R3", "candidate", tmp_path / name)
@@ -378,7 +395,7 @@ def test_available_block_has_a_card_for_every_module_of_a_published_release():
     for unit in manifest["modules"]:
         if str(unit["id"]) in ids and unit.get("path"):
             unit["status"] = "published"
-    for item in manifest.get("assessments") or []:
+    for item in (manifest.get("assessments") or []) + (manifest.get("case_studies") or []):
         if item.get("status") == "in-review":
             item["status"] = "published"
     out = rc.render_available(manifest)
@@ -386,4 +403,7 @@ def test_available_block_has_a_card_for_every_module_of_a_published_release():
     assert "\n\n\n" not in out
     for mid in sorted(ids):
         assert mid in rc.MODULE_CARDS, f"{mid} sem card em MODULE_CARDS"
+    for case in manifest.get("case_studies") or []:
+        if case["status"] == "published":
+            assert case["id"] in rc.CASE_CARDS, f"{case['id']} sem card em CASE_CARDS"
     assert "a avaliação intermediária dos Níveis 1 e 2" in out

@@ -1,0 +1,26 @@
+flowchart LR
+  accTitle: Inventário corporativo por reconciliação de fontes
+  accDescr: Nenhuma fonte isolada é completa. Inventários nativos das nuvens — AWS Config, Azure Resource Graph e Cloud Asset Inventory — trazem recursos de nuvem. Descoberta ativa e passiva de rede, logs de DHCP e varreduras trazem o que está conectado ao datacenter e às clínicas. EDR e gestão de dispositivos trazem estações e servidores com agente. O IdP traz identidades e aplicações SaaS integradas. A CMDB traz dono, criticidade e serviço de negócio. Uma camada de reconciliação cruza as fontes por identificadores, marca divergências — ativos sem dono, sem agente ou desconhecidos — e produz o inventário único, que alimenta gestão de vulnerabilidades, SOC, postura e risco.
+
+  subgraph SRC["Fontes"]
+    CL["Inventários nativos<br/><small>AWS Config · Resource Graph ·<br/>Cloud Asset Inventory</small>"]
+    NET["Descoberta de rede<br/><small>ativa · passiva · DHCP</small>"]
+    EDR["EDR e gestão<br/>de dispositivos"]
+    IDP["IdP<br/><small>identidades · SaaS</small>"]
+    CMDB["CMDB<br/><small>dono · criticidade</small>"]
+  end
+  REC{{"Reconciliação<br/><small>identificadores · divergências</small>"}}
+  INV[("Inventário único")]
+  GAP["Divergências<br/><small>sem dono · sem agente ·<br/>desconhecido</small>"]
+  USE["Consumidores<br/><small>vulnerabilidades · SOC ·<br/>postura · risco</small>"]
+
+  CL & NET & EDR & IDP & CMDB --> REC
+  REC --> INV --> USE
+  REC --> GAP
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class SRC zone
+  class REC,INV,USE control
+  class GAP untrusted

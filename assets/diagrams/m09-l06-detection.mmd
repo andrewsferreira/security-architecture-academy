@@ -1,0 +1,40 @@
+flowchart LR
+  accTitle: Fluxo de detecção e governança em uma organização AWS
+  accDescr: Em cada conta-membro, CloudTrail, AWS Config, VPC Flow Logs e logs de DNS são as fontes. A trilha da organização grava os eventos no bucket central da conta Log Archive. GuardDuty analisa eventos, fluxos e DNS para detectar ameaças; Inspector avalia vulnerabilidades de instâncias, imagens de container e funções; Macie descobre dados sensíveis em buckets; Security Hub CSPM avalia a configuração contra padrões usando o Config. Todos os achados são consolidados no Security Hub da conta Security Tooling, que correlaciona exposições. Achados seguem para o SIEM e para a automação de resposta, e o Security Lake coleta nativamente eventos do CloudTrail, fluxos e DNS, normalizados em OCSF, além dos achados do Security Hub CSPM.
+
+  subgraph MEM["Contas-membro"]
+    CT["CloudTrail"]
+    CFG["AWS Config"]
+    FLW["VPC Flow Logs ·<br/>logs de DNS"]
+    RES["EC2 · ECR · Lambda · S3"]
+  end
+  subgraph LA["Log Archive"]
+    BKT[("Bucket da trilha<br/>da organização")]
+    SL[("Security Lake<br/><small>OCSF</small>")]
+  end
+  subgraph ST["Security Tooling (admin. delegado)"]
+    GD["GuardDuty<br/><small>ameaças</small>"]
+    INS["Inspector<br/><small>vulnerabilidades</small>"]
+    MAC["Macie<br/><small>dados sensíveis</small>"]
+    CSPM["Security Hub CSPM<br/><small>postura × padrões</small>"]
+    SH["Security Hub<br/><small>correlação · exposições</small>"]
+    GD & INS & MAC & CSPM --> SH
+  end
+  SIEM["SIEM / SOC"]
+  AUTO["Automação de resposta<br/><small>runbooks</small>"]
+
+  CT --> BKT
+  CT & FLW -.-> GD
+  RES -.-> INS
+  RES -.-> MAC
+  CFG --> CSPM
+  CT & FLW -.-> SL
+  CSPM -.-> SL
+  SH --> SIEM
+  SH --> AUTO
+  SL -.-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class MEM,LA,ST zone
+  class GD,INS,MAC,CSPM,SH,SIEM,AUTO control

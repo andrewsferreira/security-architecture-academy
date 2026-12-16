@@ -50,7 +50,7 @@ Módulos: M00, M01, M02, M04 · Leitura: Essencial (prioridade 1).
 
 Página do RFC Editor conferida: BCP 5; obsoleta os RFCs 1597 e 1627.
 
-Módulos: M00, M05 · Leitura: Consulta (prioridade 3).
+Módulos: M00, M05, M11 · Leitura: Consulta (prioridade 3).
 
 ### RFC 2104 — HMAC: Keyed-Hashing for Message Authentication
 
@@ -91,7 +91,7 @@ Módulos: M01, M08 · Leitura: Consulta (prioridade 3).
 
 Página conferida: julho de 2026, Standards Track; obsoleta os RFCs 8446, 5246, 5077, 6961, 7627 e 8422. Segundo a seção 1.2, é uma atualização menor que mantém o número de versão e a compatibilidade, endurece alguns requisitos e esclarece o texto. O RFC 8446 deixa de ser a referência vigente. Em 2026-10-27 foram lidas as seções 2, 2.2 e 2.3 (modos de troca de chaves, forward secrecy e 0-RTT); a §4.3.9 foi localizada apenas pelo sumário. Em 2026-10-29: sumário da Seção 1 conferido (§1.2 Relationship to RFC 8446; §1.3 Major Differences from TLS 1.2) e lida, na §1.3, a frase 'All handshake messages after the ServerHello are now encrypted' (usada no Módulo 5 — Aula 02).
 
-Módulos: M00, M01, M05, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M00, M01, M05, M08, M11 · Leitura: Consulta (prioridade 2).
 
 ### The Protection of Information in Computer Systems
 
@@ -117,9 +117,9 @@ Módulos: M02 · Leitura: Consulta (prioridade 3).
 
 `AZURE-CAF-OVERVIEW` · Microsoft · Atualizado em 04/09/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview)
 
-Página lida em 2026-10-23.
+Página lida em 2026-10-23. Reconferido em 2026-10-29 (rodapé: atualizado em 04/09/2026): sete fases numeradas com a decisão central de cada uma (Strategy, Plan, Ready, Adopt, Govern, Secure, Manage); a página não afirma que as fases são sequenciais nem que as operacionais correm em paralelo.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M10 · Leitura: Consulta (prioridade 3).
 
 ### Strangler Fig
 
@@ -127,7 +127,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Artigo lido em 2026-10-23: quatro atividades (entender resultados, dividir o problema, entregar as partes, mudar a organização); riscos de substituições completas. Reconferido em 2026-11-04: data (22/08/2024), as quatro atividades atribuídas a Cartwright, Horn e Lewis e a frase sobre substituições completas que fracassam "most of the time".
 
-Módulos: M08 · Leitura: Consulta (prioridade 2).
+Módulos: M08, M11 · Leitura: Consulta (prioridade 2).
 
 ### ISO/IEC/IEEE 42010:2022 — Software, systems and enterprise — Architecture description
 
@@ -255,7 +255,7 @@ Módulos: M05, M07 · Leitura: Consulta (prioridade 3).
 
 Notícia oficial do CSRC conferida em 2026-10-23: final de 10/06/2025, 19 implementações de exemplo com 24 fornecedores; o documento mapeia as capacidades ao CSF, à SP 800-53 Rev. 5 e às medidas de segurança de software crítico. Conteúdo das implementações não lido.
 
-Módulos: M07 · Leitura: Consulta (prioridade 2).
+Módulos: M07, M11 · Leitura: Consulta (prioridade 2).
 
 ### SP 800-207 — Zero Trust Architecture
 
@@ -271,14 +271,14 @@ Módulos: M07 · Leitura: Consulta (prioridade 2).
 | §3.1 (p. 11–12) | Variations of Zero Trust Architecture Approaches (identity governance, micro-segmentation, SDP) | M05, M07 | **Lido** |
 | §3.2 (p. 13–16) | Deployed Variations of the Abstract Architecture | M07 | **Lido** |
 | §3.3 (p. 17–19) | Trust Algorithm | M07 | **Lido** |
-| §4 (p. 23) | Deployment Scenarios/Use Cases (inclui §4.2 Multi-cloud/Cloud-to-Cloud Enterprise) | M07 | Localizado |
+| §4 (p. 23) | Deployment Scenarios/Use Cases (inclui §4.2 Multi-cloud/Cloud-to-Cloud Enterprise) | M07, M11 | Localizado |
 | §5 (p. 28–30) | Threats Associated with Zero Trust Architecture | M04, M07 | **Lido** |
-| §7 (p. 36–41) | Migrating to a Zero Trust Architecture (inclui §7.2 Hybrid ZTA and Perimeter-Based Architecture) | M07 | **Lido** |
+| §7 (p. 36–41) | Migrating to a Zero Trust Architecture (inclui §7.2 Hybrid ZTA and Perimeter-Based Architecture) | M07, M11 | **Lido** |
 | Apêndice B (p. 46) | Identified Gaps in the Current State-of-the-Art in ZTA | M07 | Localizado |
 
 Página oficial conferida: final de 11/08/2020; relacionados SP 800-207A e CSWP 20. Sumário do PDF conferido (seções e páginas impressas) e §2.1 lida: sete princípios (tenets). Demais seções identificadas pelo sumário. Em 2026-10-23 foram lidos no PDF o §3 (componentes lógicos e fontes de dados), §3.1 (abordagens), §3.2 (modelos de implantação), §3.3 (algoritmo de confiança), §5 (ameaças) e §7 (migração). Reconferido no PDF em 2026-10-29: resumo (defesas de perímetros estáticos para usuários, ativos e recursos); sete princípios no §2.1 (pp. 6–7); componentes PE, PA, PEP e divisão do PDP em PE e PA (§3, pp. 9–10); fontes de dados (pp. 10–11); abordagens §3.1.1–3.1.3 (pp. 11–12); modelos §3.2.1–3.2.4 (pp. 13–16), com a desvantagem do enclave (p. 15) e do portal (p. 16); algoritmo de confiança §3.3 (pp. 17–19) e variações §3.3.1 (pp. 19–20), 'Ideally, a ZTA trust algorithm should be contextual'; requisitos de rede §3.4.1 itens 4 e 5 (pp. 21–22); sumário do §5 (5.1–5.7, pp. 28–30) e do §7 (7.1–7.3.7, pp. 36–41).
 
-Módulos: M00, M01, M02, M05, M06, M07, M08 · Leitura: Essencial (prioridade 1).
+Módulos: M00, M01, M02, M05, M06, M07, M08, M10, M11 · Leitura: Essencial (prioridade 1).
 
 ### SP 800-207A — A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Location Environments
 
@@ -286,7 +286,7 @@ Módulos: M00, M01, M02, M05, M06, M07, M08 · Leitura: Essencial (prioridade 1)
 
 Notícia oficial do CSRC conferida em 2026-10-23: políticas de nível de identidade e de rede; gateways e infraestrutura de identidade de serviço; monitoração e telemetria para ajustar acessos e exigir autenticação adicional; service mesh como infraestrutura de apoio. Texto integral não lido. PDF lido em 2026-10-29: sumário; políticas identity-tier (escopo de acesso por identidades de serviços e usuários) e network-tier (comunicação permitida entre elementos da rede) na Sec. 3.3 (p. 10); sidecar proxies (Sec. 2.1, p. 6); gateways de entrada, saída e borda (Sec. 4.5, p. 16); SPIFFE ID identifica de forma única e específica um workload (Sec. 4.6.2, p. 18); service mesh como plataforma integrada (sumário executivo, p. 1; Sec. 4.2); telemetria para ajustar direitos e exigir step-up (arcabouço de monitoração, pp. 20–21); ambientes multicloud, híbridos e on-premises. O documento não usa o termo 'API gateway'.
 
-Módulos: M07, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M07, M08, M09, M11 · Leitura: Consulta (prioridade 2).
 
 ### BeyondCorp: A New Approach to Enterprise Security
 
@@ -302,17 +302,17 @@ Módulos: M07 · Leitura: Aprofundada (prioridade 3).
 
 `CIS-CONTROLS-V8-1` · Center for Internet Security · v8.1 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-29 · [abrir fonte oficial](https://www.cisecurity.org/controls/v8-1)
 
-Página oficial conferida: v8.1 descrita como atualização iterativa da v8, com mapeamentos realinhados ao CSF 2.0, inclusão da função Govern, glossário ampliado e classes de ativos revisadas. Página de Implementation Groups: 153 safeguards nas versões 8 e 8.1; IG1 é 'essential cyber hygiene' e todo ambiente deveria começar por ele; IG3 inclui todos os safeguards. Contagem por IG não conferida (está em imagem). Licença não exibida — redistribuição não verificada. Reconferido em 2026-10-28: página de Implementation Groups — IG1 como essential cyber hygiene, recomendação de que toda organização comece pelo IG1, IG3 composto por todos os Controls e Safeguards, total de 153 Safeguards na v8 e na v8.1. Em 2026-10-29: lista dos 18 controles da v8.1, com números e nomes, conferida na página oficial cis-controls-list (cisecurity.org). Nomes conferidos na página cis-controls-list em 2026-10-29: 1 Inventory and Control of Enterprise Assets; 2 Inventory and Control of Software Assets; 3 Data Protection; 4 Secure Configuration of Enterprise Assets and Software; 5 Account Management; 6 Access Control Management; 7 Continuous Vulnerability Management; 8 Audit Log Management; 9 Email and Web Browser Protections; 10 Malware Defenses; 11 Data Recovery; 12 Network Infrastructure Management; 13 Network Monitoring and Defense; 14 Security Awareness and Skills Training; 15 Service Provider Management; 16 Application Software Security; 17 Incident Response Management; 18 Penetration Testing.
+Página oficial conferida: v8.1 descrita como atualização iterativa da v8, com mapeamentos realinhados ao CSF 2.0, inclusão da função Govern, glossário ampliado e classes de ativos revisadas. Página de Implementation Groups: 153 safeguards nas versões 8 e 8.1; IG1 é 'essential cyber hygiene' e todo ambiente deveria começar por ele; IG3 inclui todos os safeguards. Contagem por IG não conferida (está em imagem). Licença não exibida — redistribuição não verificada. Reconferido em 2026-10-28: página de Implementation Groups — IG1 como essential cyber hygiene, recomendação de que toda organização comece pelo IG1, IG3 composto por todos os Controls e Safeguards, total de 153 Safeguards na v8 e na v8.1. Em 2026-10-29: lista dos 18 controles da v8.1, com números e nomes, conferida na página oficial cis-controls-list (cisecurity.org). Nomes conferidos na página cis-controls-list em 2026-10-29: 1 Inventory and Control of Enterprise Assets; 2 Inventory and Control of Software Assets; 3 Data Protection; 4 Secure Configuration of Enterprise Assets and Software; 5 Account Management; 6 Access Control Management; 7 Continuous Vulnerability Management; 8 Audit Log Management; 9 Email and Web Browser Protections; 10 Malware Defenses; 11 Data Recovery; 12 Network Infrastructure Management; 13 Network Monitoring and Defense; 14 Security Awareness and Skills Training; 15 Service Provider Management; 16 Application Software Security; 17 Incident Response Management; 18 Penetration Testing. Em 2026-11-04: títulos das safeguards dos Controles 1 (1.1 a 1.5) e 2 (2.1 a 2.7) conferidos na CIS Controls Assessment Specification for Controls v8.1, hospedada em domínio da CIS (cas.docs.cisecurity.org).
 
-Módulos: M02, M03, M05, M06, M07, M08 · Leitura: Consulta (prioridade 3).
+Módulos: M02, M03, M05, M06, M07, M08, M09, M10, M11 · Leitura: Consulta (prioridade 3).
 
 ### BOD 23-01: Improving Asset Visibility and Vulnerability Detection on Federal Networks
 
 `CISA-BOD-23-01` · CISA · Diretiva de outubro de 2022; ações exigidas até 03/04/2023 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://cisa.gov/binding-operational-directive-23-01)
 
-Página lida em 2026-10-23: obrigatória apenas para agências civis federais dos EUA; usada no curso como referência de prática, não como obrigação.
+Página lida em 2026-10-23: obrigatória apenas para agências civis federais dos EUA; usada no curso como referência de prática, não como obrigação. Reconferido em 2026-11-04: emitida em 03/10/2022; 'Perform automated asset discovery every 7 days'; enumeração de vulnerabilidades em todos os ativos descobertos a cada 14 dias; 'Continuous and comprehensive asset visibility is a basic pre-condition'; aplica-se a sistemas do Federal Civilian Executive Branch.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### Navigating the ISO/IEC 27001:2022 Transition: A 90-Day Challenge
 
@@ -357,7 +357,7 @@ Módulos: M03, M08 · Leitura: Consulta (prioridade 3).
 
 Publicado em 26/02/2024. DOI 10.6028/NIST.CSWP.29. PDF lido em 2026-10-23 (Sec. 1–3 e Apêndices A–B): o CSF descreve resultados e declara que não prescreve como alcançá-los (Sec. 1, p. 1). Página oficial reconferida em 2026-10-28: publicação em 26/02/2024, DOI e a declaração de que o CSF não prescreve como os resultados devem ser alcançados.
 
-Módulos: M01, M02, M03, M04, M07 · Leitura: Essencial (prioridade 1).
+Módulos: M01, M02, M03, M04, M07, M11 · Leitura: Essencial (prioridade 1).
 
 ### Cybersecurity Framework — FAQs
 
@@ -431,7 +431,7 @@ Módulos: M03, M04 · Leitura: Essencial (prioridade 1).
 
 Página oficial conferida: Release 5.2.0 em 27/08/2025; materiais suplementares em OSCAL (JSON, XML, YAML), planilhas e crosswalk ISO/IEC 27001:2022. Partes: SP 800-53A Rev. 5 e SP 800-53B. Catálogo — não é uma lista de obrigações para toda organização. A página lista 20 famílias de controles, inclusive Supply Chain Risk Management. Texto do controle AC-5 (Separation of Duties) conferido em réplica do catálogo (stigviewer.com, 2026-10-23): identificar e documentar deveres que exigem separação e definir autorizações de acesso que a suportem; discussão inclui dividir funções de negócio e de suporte entre pessoas diferentes e evitar que quem administra controle de acesso também administre funções de auditoria; baselines moderada e alta. Texto do controle SA-22 (Unsupported System Components) conferido em réplica (stigviewer.com): substituir componentes sem suporte do fornecedor ou prover fontes alternativas de suporte; discussão admite isolamento como redução de risco; baselines baixa, moderada e alta. Reconferido em 2026-10-28: Release 5.2.0 (27/08/2025) com novos controles e melhorias SA-15(13), SA-24 e SI-02(07) e revisão de SI-07(12); 20 famílias. Em 2026-10-29: títulos e enunciados dos controles citados nas aulas do Professional conferidos no catálogo OSCAL oficial da Release 5.2.0 (usnistgov/oscal-content, NIST_SP-800-53_rev5_catalog.json, 1.196 controles e melhorias).
 
-Módulos: M01, M02, M03, M04, M05, M06, M07, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### SP 800-53A Rev. 5 — Assessing Security and Privacy Controls in Information Systems and Organizations
 
@@ -481,9 +481,33 @@ Módulos: M02, M04 · Leitura: Consulta (prioridade 3).
 
 `PCI-DSS-401` · PCI Security Standards Council · v4.0.1 (11/06/2024); substituiu a v4.0 em 31/12/2024 · Gratuito com cadastro · redistribuição: restrita · Parcialmente verificada em 2026-10-28 · [abrir fonte oficial](https://www.pcisecuritystandards.org/document_library/)
 
-Anúncio oficial do PCI SSC conferido em 2026-10-28 (blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1): publicação em 11/06/2024, sem requisitos adicionados ou removidos, v4.0 retirada em 31/12/2024 e data de vigência dos requisitos futuros (31/03/2025) mantida. Página oficial do padrão conferida (pcisecuritystandards.org/standards/pci-dss/): aplica-se a entidades que armazenam, processam ou transmitem dados de portadores de cartão ou dados sensíveis de autenticação e às que podem afetar a segurança do CDE; a exigência de conformidade fica a critério de organizações que mantêm programas de conformidade, como bandeiras e adquirentes. Estrutura de 12 requisitos em 6 objetivos conferida apenas em fonte secundária (opensecurityarchitecture.org); o documento oficial exige aceite de licença e não foi lido.
+Anúncio oficial do PCI SSC conferido em 2026-10-28 (blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1): publicação em 11/06/2024, sem requisitos adicionados ou removidos, v4.0 retirada em 31/12/2024 e data de vigência dos requisitos futuros (31/03/2025) mantida. Página oficial do padrão conferida (pcisecuritystandards.org/standards/pci-dss/): aplica-se a entidades que armazenam, processam ou transmitem dados de portadores de cartão ou dados sensíveis de autenticação e às que podem afetar a segurança do CDE; a exigência de conformidade fica a critério de organizações que mantêm programas de conformidade, como bandeiras e adquirentes. Estrutura de 12 requisitos em 6 objetivos conferida apenas em fonte secundária (opensecurityarchitecture.org); o documento oficial exige aceite de licença e não foi lido. Os requisitos 11.4.5, 11.4.6, 12.5.2 e 12.5.2.1 foram conferidos no SAQ D da mesma versão (PCI-SAQ-D-SP-401).
 
-Módulos: M03, M05 · Leitura: Consulta (prioridade 2).
+Módulos: M03, M05, M11 · Leitura: Consulta (prioridade 2).
+
+### Information Supplement — Guidance for PCI DSS Scoping and Network Segmentation
+
+`PCI-SSC-SCOPING-2017` · PCI Security Standards Council · v1.1 (maio de 2017) · Download gratuito · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://listings.pcisecuritystandards.org/documents/Guidance-PCI-DSS-Scoping-and-Segmentation_v1_1.pdf)
+
+Trechos do PDF oficial conferidos em 2026-12-16: Sec. 1.1, p. 4 (suplementa, não substitui o padrão); Sec. 2, p. 6 (segmentação não é requisito, é fortemente recomendada; sem segmentação adequada, a rede inteira está no escopo); Sec. 3, p. 12 (categorias de escopo; sistemas que prestam autenticação ao CDE estão no escopo e não podem dar caminho a sistemas fora dele; critérios para ficar fora); Sec. 4.1, p. 15 (serviços de diretório e autenticação como serviços compartilhados no escopo). Documento anterior ao PCI DSS v4.0; usar como orientação.
+
+Módulos: M11 · Leitura: Consulta (prioridade 3).
+
+### Information Supplement — PCI DSS Scoping and Segmentation Guidance for Modern Network Architectures
+
+`PCI-SSC-SCOPING-MODERN-2024` · PCI Security Standards Council · setembro de 2024 · Download gratuito · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://docs-prv.pcisecuritystandards.org/Guidance%20Document/PCI%20DSS%20General/PCI-DSS-Scoping-and-Segmentation-Guidance-for-Modern-Network-Architectures.pdf)
+
+Trechos do PDF oficial conferidos em 2026-12-16: Sec. 2, p. 4 (declaração de escopo, com remissão à seção 4 do PCI DSS v4.0.1; para ficar fora, o sistema não pode afetar os dados nem se for comprometido, e a segmentação é verificada por teste de intrusão); Sec. 3.1, p. 7 (VPN ou link privado não bastam como segmentação); Sec. 3.2, p. 9 (pipelines e console no teste); Sec. 5.1, p. 17 (ataque ao AD ou ao IAM); Sec. 7.1, p. 24 (pipelines que publicam no CDE no escopo); Sec. 8, p. 27 e 28 (11.4.5, 12.5.2 e 12.5.2.1). Suplementa, não substitui o padrão.
+
+Módulos: M11 · Leitura: Consulta (prioridade 3).
+
+### PCI DSS v4.0.1 — Self-Assessment Questionnaire D for Service Providers
+
+`PCI-SAQ-D-SP-401` · PCI Security Standards Council · r2 (janeiro de 2025) · Download gratuito · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://docs-prv.pcisecuritystandards.org/SAQ%20(Assessment)/SAQ/PCI-DSS-v4-0-1-SAQ-D-Service-Provider-r2.pdf)
+
+Requisitos conferidos no PDF oficial em 2026-12-16: 11.4.5 (p. 104), 11.4.6 (p. 105), 12.5.2 (p. 117 e 118) e 12.5.2.1 (p. 119). Reproduz os requisitos, sem as orientações do padrão integral.
+
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### SABSA — White Paper Requests (catálogo de white papers)
 
@@ -507,17 +531,17 @@ Módulos: M02 · Leitura: Consulta (prioridade 3).
 
 `AWS-IAM-BEST-PRACTICES` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
-Página lida em 2026-10-23: 14 práticas — federação com credenciais temporárias para humanos, papéis para workloads, MFA (resistente a phishing quando possível), proteção do root, privilégio mínimo, Access Analyzer, revisão de não usados, condições, verificação de acesso público e entre contas, guardrails com SCPs e RCPs, permissions boundaries.
+Página lida em 2026-10-23: 14 práticas — federação com credenciais temporárias para humanos, papéis para workloads, MFA (resistente a phishing quando possível), proteção do root, privilégio mínimo, Access Analyzer, revisão de não usados, condições, verificação de acesso público e entre contas, guardrails com SCPs e RCPs, permissions boundaries. Reconferido em 2026-10-29: 14 títulos, inclusive 'Apply least-privilege permissions'; MFA: 'We recommend that you use phishing-resistant MFA such as passkeys and security keys wherever possible.'
 
-Módulos: — · Leitura: Essencial (prioridade 1).
+Módulos: M09 · Leitura: Essencial (prioridade 1).
 
 ### What is IAM Identity Center?
 
 `AWS-IAM-IDENTITY-CENTER` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 
-Página lida em 2026-10-23: conectar o IdP existente ou criar usuários; permission sets para funções comuns em várias contas; instância de organização como boa prática e única que gerencia acesso a contas.
+Página lida em 2026-10-23: conectar o IdP existente ou criar usuários; permission sets para funções comuns em várias contas; instância de organização como boa prática e única que gerencia acesso a contas. Reconferido em 2026-10-29 (identity-center-instances.html): instância de organização recomendada para minimizar pontos de gestão; instâncias de conta sem permissões multi-conta nem portal de acesso às contas AWS. Anúncio What's New de 05/08/2026: em novas instâncias de organização, a gestão de acesso a contas AWS passou a ser opcional na configuração inicial; sem ela, o serviço não provisiona seu service-linked role nas contas-membro; pode ser habilitada depois. Página manage-your-identity-source-considerations.html lida em 2026-11-04: na troca entre dois IdPs externos, o IAM Identity Center preserva usuários, grupos, associações e atribuições, desde que as asserções do novo IdP tragam os nomes de usuário existentes; com SCIM, conferir o casamento de usuários e grupos; sessões ativas persistem até o fim da duração máxima configurada e podem ser encerradas pela console.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 2).
 
 ### Create a role for OpenID Connect federation (console) — AWS IAM User Guide
 
@@ -525,7 +549,7 @@ Módulos: — · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: condições de aud e sub na política de confiança; aviso de que sem limitar o sub ao repositório, ações do GitHub de organizações fora do controle da conta podem assumir o papel; o IAM rejeita políticas sem sub ou com curinga para o provedor do GitHub. Reconferido em 2026-10-29: o IAM rejeita sub ausente, nulo ou só curinga (asterisco ou ponto de interrogação) para o provedor do GitHub, mas aceita valores como repo:Org/ seguido de curinga; recomenda limitar a repositórios ou ramos específicos; aud sts.amazonaws.com nos exemplos; HCP Terraform exige app.terraform.io:sub.
 
-Módulos: M06 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M09, M11 · Leitura: Consulta (prioridade 2).
 
 ### Policy evaluation logic e Cross-account policy evaluation logic — IAM User Guide
 
@@ -533,15 +557,15 @@ Módulos: M06 · Leitura: Consulta (prioridade 2).
 
 Páginas lidas em 2026-10-23: na mesma conta, identidade e recurso formam união; boundaries, SCPs e RCPs formam interseção; negação explícita prevalece; entre contas, a requisição só é permitida se a avaliação nas duas contas permitir (reference_policies_evaluation-logic-cross-account.html).
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M09, M10 · Leitura: Consulta (prioridade 2).
 
 ### What is AWS Identity and Access Management Roles Anywhere?
 
 `AWS-IAM-ROLES-ANYWHERE` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html)
 
-Página lida em 2026-10-23: trust anchors (AWS Private CA ou CA externa), perfis com session policy, papéis que confiam no serviço; fronteira de confiança é a conta, salvo condições na política de confiança.
+Página lida em 2026-10-23: trust anchors (AWS Private CA ou CA externa), perfis com session policy, papéis que confiam no serviço; fronteira de confiança é a conta, salvo condições na política de confiança. Página trust-model.html lida em 2026-10-29: o serviço valida que o certificado foi emitido por CA configurada como trust anchor na conta; recomenda condições adicionais sobre atributos do certificado (Subject, Issuer e SAN viram PrincipalTag) e recomenda fortemente aws:SourceArn ou aws:SourceAccount ou sts:SourceIdentity na política de confiança; exemplo com aws:SourceArn do trust anchor e aws:PrincipalTag/x509Subject/CN.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### Configure SAML and SCIM with Microsoft Entra ID and IAM Identity Center
 
@@ -549,15 +573,15 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: SAML 2.0 para entrada e SCIM 2.0 para provisionamento; atributos para controle de acesso; limitações: remoção de atributo não sincroniza, grupos aninhados não são provisionados, atributos multivalorados rejeitados, convidados exigem mapeamento de claims.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### What is Azure role-based access control (Azure RBAC)?
 
 `AZURE-RBAC-OVERVIEW` · Microsoft · Atualizado em 12/03/2024 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
 
-Página lida em 2026-10-23: quatro níveis de escopo (management group, assinatura, grupo de recursos, recurso); modelo aditivo; deny assignment aplicável bloqueia o acesso antes do cálculo das permissões; condições em atribuições.
+Página lida em 2026-10-23: quatro níveis de escopo (management group, assinatura, grupo de recursos, recurso); modelo aditivo; deny assignment aplicável bloqueia o acesso antes do cálculo das permissões; condições em atribuições. Em 2026-10-29, a página de deny assignments (AZURE-DENY-ASSIGNMENTS) foi lida: o cliente não cria deny assignments diretamente, salvo pelas configurações de negação de deployment stacks.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M10 · Leitura: Consulta (prioridade 2).
 
 ### Guidance on Phishing-Resistant and Numbers Matching Multifactor Authentication
 
@@ -573,23 +597,23 @@ Módulos: M06 · Leitura: Aprofundada (prioridade 3).
 
 Página lida em 2026-10-23 (primeiros 100 mil caracteres): sincronização unidirecional sem senhas; SSO por SAML aplicando MFA e políticas do Entra; mapeamento por UPN com domínio personalizado; limitações com convidados B2B; um Cloud Identity por tenant; exclusão de grupo no Entra não exclui no Google Cloud.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### IAM overview — Google Cloud
 
 `GCP-IAM-OVERVIEW` · Google Cloud · Atualizado em 20/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.cloud.google.com/iam/docs/overview)
 
-Página lida em 2026-10-23: não se concedem permissões diretamente; papéis básicos não devem ser usados em produção; política de permissão efetiva é a união com as dos ancestrais; deny policies bloqueiam permissões mesmo concedidas; PAB define recursos elegíveis; Privileged Access Manager para acesso temporário; API eventualmente consistente.
+Página lida em 2026-10-23: não se concedem permissões diretamente; papéis básicos não devem ser usados em produção; política de permissão efetiva é a união com as dos ancestrais; deny policies bloqueiam permissões mesmo concedidas; PAB define recursos elegíveis; Privileged Access Manager para acesso temporário; API eventualmente consistente. Em 2026-11-04 (revisão final do Professional), a página Roles overview (docs.cloud.google.com/iam/docs/roles-overview, atualizada em 2026-11-04) informa que os papéis básicos são Admin (roles/admin), Writer (roles/writer) e Reader (roles/reader), que Owner, Editor e Viewer são os papéis básicos legados e que 'In production environments, do not grant basic roles unless there is no alternative'.
 
-Módulos: — · Leitura: Essencial (prioridade 2).
+Módulos: M10 · Leitura: Essencial (prioridade 2).
 
 ### Best practices for using service accounts securely
 
 `GCP-SA-BEST-PRACTICES` · Google Cloud · Atualizado em 20/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.cloud.google.com/iam/docs/best-practices-service-accounts)
 
-Página lida em 2026-10-23: evitar chaves sempre que possível; contas de serviço anexadas e workload identity federation; contas padrão podem receber Editor automaticamente — desabilitar com restrição organizacional; restrições de criação de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024.
+Página lida em 2026-10-23: evitar chaves sempre que possível; contas de serviço anexadas e workload identity federation; contas padrão podem receber Editor automaticamente — desabilitar com restrição organizacional; restrições de criação de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024. Reconferido em 2026-10-29 (atualizada em 26/10/2026): com chave, 'there is no reliable way to tell who used the key'; impersonação registra o principal que agiu como a conta de serviço, e o guia recomenda evitar que usuários impersonem contas mais privilegiadas; a restrição que desabilita concessões automáticas não remove o Editor das contas padrão já existentes; restrições de chaves aplicadas por padrão em organizações criadas a partir de 03/05/2024.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
 
 ### Workforce Identity Federation — Google Cloud IAM
 
@@ -597,7 +621,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: não armazena contas no Google Cloud; IdPs OIDC ou SAML (Entra ID, AD FS, Okta); mapeamento de atributos em CEL; condições de atributo; limite de 400 grupos por usuário; lista própria de produtos suportados.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### Workload Identity Federation — Google Cloud IAM
 
@@ -605,7 +629,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: troca de credenciais pelo STS (RFC 8693) por tokens de curta duração; pools e provedores; mapeamento e condições de atributos; um pool por ambiente; risco de conceder acesso a todo o pool. Reconferido em 2026-10-29 (página atualizada em 26/10/2026): chaves de conta de serviço como credenciais poderosas; especificação OAuth 2.0 token exchange (link para a RFC 8693); STS devolve token federado; pools, provedores, mapeamento de atributos e condições em CEL; conceder acesso a todo o pool pode trazer risco; um pool por ambiente fora do Google Cloud; condições contra confused deputy.
 
-Módulos: M06, M07 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M07, M09, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### What is cloud infrastructure entitlement management (CIEM)?
 
@@ -613,7 +637,7 @@ Módulos: M06, M07 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: CIEM como módulo frequentemente entregue dentro de uma CNAPP; comparação entre permissões concedidas e usadas.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### Active Directory Forest Recovery Guide
 
@@ -621,7 +645,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página de entrada lida em 2026-10-23 (versão localizada): recuperação de floresta como último recurso quando todos os DCs deixam de funcionar normalmente, por corrupção ou comprometimento; estrutura do guia em etapas. Detalhes de planejamento não lidos. Página 'Steps for restoring the forest' lida: cinco etapas — identificar o problema; determinar como recuperar; recuperação inicial isolada de um DC por domínio, limpeza, redefinição de contas privilegiadas e correção de problemas da violação; reimplantar os demais DCs; limpeza final (resolução de nomes e aplicações). Procedimentos detalhados (subpáginas) não lidos. Reconferido em 2026-10-29: a página de entrada descreve falha de toda a floresta que deixa todos os DCs incapazes de funcionar normalmente; não menciona corrupção nem comprometimento, e a expressão 'último recurso' não está nela — a página de etapas registra que, em muitos casos, a recuperação total da floresta deve ser a última opção. Etapa 3: em isolamento, recuperar um DC por domínio, limpá-lo, reconectar os domínios, redefinir contas privilegiadas e corrigir problemas de violações. Os passos minimizam a reintrodução de dados perigosos. A página de procedimentos lista a redefinição das senhas da krbtgt, de relações de confiança e da conta de computador do DC (detalhes não lidos). Rodapé da página de entrada: 'Last updated on 2025-07-11'. Em 2026-10-29: página 'Reset the krbtgt password' (atualizada em 22/05/2025) — redefinir duas vezes, com espera de 10 horas entre as redefinições (tempo de vida máximo padrão de tíquetes de usuário e de serviço; mais, se a política mudou), porque o histórico de senhas da krbtgt é 2.
 
-Módulos: M06, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M08, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### The enterprise access model (módulo de treinamento SC-100)
 
@@ -629,7 +653,7 @@ Módulos: M06, M08 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: planos de dados/workload, gestão e controle; caminhos de acesso de usuários, aplicações e privilegiados; separação de funções entre planos, ativação just-in-time, aprovação, escopo mínimo e contas de emergência. Não compara explicitamente com o modelo de tiers legado. Reconferido em 2026-10-29: tabela de princípios para papéis privilegiados (separação de funções entre planos, ativação just-in-time, aprovação para papéis de alto impacto, escopo mínimo com unidades administrativas, contas de emergência com credenciais únicas e tokens físicos); seção Zero Trust: impor hierarquia para impedir o controle de planos superiores a partir de inferiores. A página não trata de estações de acesso privilegiado, intermediários nem gravação de sessão.
 
-Módulos: M06, M07, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M07, M08, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### What is Microsoft Entra Cloud Sync?
 
@@ -637,7 +661,7 @@ Módulos: M06, M07, M08 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: agente de provisionamento com conexões apenas de saída; serviço de provisionamento na nuvem; múltiplos agentes para alta disponibilidade; florestas desconectadas; não é substituto direto de todas as implantações do Connect Sync — usar o guia de decisão.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
 
 ### What is Conditional Access in Microsoft Entra ID?
 
@@ -645,7 +669,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: sinais de usuário, grupo, agente, localização IP, dispositivo, aplicação, risco e Defender for Cloud Apps; decisões de bloqueio ou concessão com requisitos (MFA, força de autenticação, dispositivo compatível, etc.); aplicado após o primeiro fator; exige Entra ID P1; políticas de risco exigem ID Protection (P2).
 
-Módulos: M07 · Leitura: Consulta (prioridade 2).
+Módulos: M10, M07 · Leitura: Consulta (prioridade 2).
 
 ### Authentication for Microsoft Entra hybrid identity solutions
 
@@ -653,7 +677,39 @@ Módulos: M07 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23 (versão localizada, conteúdo em inglês): recomendação de habilitar PHS em qualquer cenário, como contingência e para detecção de credenciais vazadas; PTA e federação dependem do ambiente local; failover manual. Reconferido em 2026-10-29: PHS em qualquer método (contingência; troca manual pelo Entra Connect; relatório de credenciais vazadas do ID Protection exige PHS; failover só se configurado antes da falha); com PHS, organizações voltaram a operar em horas após ransomware, sem PHS levaram semanas; PTA com um ou mais agentes, três recomendados; federação com dois ou mais AD FS e dois ou mais WAP na DMZ, balanceamento e certificado TLS. A página não trata do certificado de assinatura de tokens. Correção em 2026-10-29 (revisão independente): a tabela comparativa lista, para PHS, só 'Disabled accounts (up to 30-minute delay)'; o texto diz que os estados de senha expirada e conta bloqueada não são sincronizados. PTA e federação aplicam conta desabilitada, bloqueada, expirada, senha expirada e horário de logon.
 
-Módulos: M06, M07, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M07, M08, M10, M11 · Leitura: Consulta (prioridade 2).
+
+### Manage emergency access admin accounts — Microsoft Entra ID
+
+`MS-ENTRA-EMERGENCY-ACCESS` · Microsoft Learn · Atualizado em 05/06/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-29 · [abrir fonte oficial](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access)
+
+Página lida em 2026-10-29: duas ou mais contas de emergência; métodos sem senha que atendem à MFA obrigatória — passkey (FIDO2), recomendado, ou autenticação baseada em certificado — diferentes dos usados pelos administradores comuns; excluir as contas apenas das políticas de acesso condicional que bloqueiam ou restringem a entrada (políticas em modo de relatório não precisam de exclusão), de preferência por um grupo dedicado; alerta de severidade crítica a cada uso; validação pelo menos a cada 90 dias e após mudanças de equipe ou de assinaturas. Página reconferida em 2026-11-04: validação pelo menos a cada 90 dias, após mudanças de equipe e de assinaturas; teste regular (por exemplo, trimestral) de entrada com a configuração atual de acesso condicional.
+
+Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
+
+### Planning for mandatory multifactor authentication for Azure and other admin portals — Microsoft Entra ID
+
+`MS-AZURE-MANDATORY-MFA` · Microsoft Learn · Atualizado em 03/04/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-29 · [abrir fonte oficial](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication)
+
+Página lida em 2026-10-29: fase 1 desde outubro de 2024 — MFA para operações no portal do Azure, Entra admin center e Intune admin center (Microsoft 365 admin center desde fevereiro de 2025); fase 2 desde 01/10/2025 — MFA para operações de criação, alteração e exclusão via Azure CLI, Azure PowerShell, app móvel, ferramentas de IaC e REST API (leitura não exige); adiamentos possíveis até 30/09/2025 (fase 1) e 01/07/2026 (fase 2); contas de emergência também precisam de MFA, com passkey (FIDO2) ou autenticação por certificado; identidades de workload (identidades gerenciadas e service principals) não são afetadas; contas de usuário usadas em automação são afetadas e devem migrar para identidades de workload.
+
+Módulos: M10 · Leitura: Consulta (prioridade 3).
+
+### Overview: Cross-tenant access with Microsoft Entra External ID
+
+`MS-ENTRA-CROSS-TENANT-ACCESS` · Microsoft Learn · Atualizado em 28/03/2025 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-29 · [abrir fonte oficial](https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview)
+
+Página lida em 2026-10-29: as configurações de confiança de entrada determinam se as políticas de acesso condicional confiam nas declarações de MFA, de dispositivo compatível e de dispositivo ingressado no Entra híbrido vindas da organização externa; com a confiança em MFA, as políticas continuam aplicadas, mas o usuário que já fez MFA no locatário de origem não a repete.
+
+Módulos: M10 · Leitura: Consulta (prioridade 3).
+
+### OpenID Connect reference — GitHub Actions
+
+`GITHUB-ACTIONS-OIDC` · GitHub Docs · Consultado em 04/11/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://docs.github.com/en/actions/reference/security/oidc)
+
+Página lida em 2026-11-04: quando o job referencia um ambiente, o sub é repo:ORG/REPO:environment:NOME; a forma ref:refs/heads/RAMO só vale quando o job não referencia ambiente e não é pull request; repositórios criados depois de 15/07/2026 usam por padrão um formato imutável com os identificadores do dono e do repositório; repositórios anteriores mantêm o formato antigo salvo opção do dono; o formato imutável não existe no GitHub Enterprise Server. Reconferida em 2026-11-13 (formatos com ambiente, com ramo e imutável, com o exemplo repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main) e passou a ser citada como fonte da M09-L03.
+
+Módulos: M09 · Leitura: Consulta (prioridade 3).
 
 ### Protected Users Security Group
 
@@ -669,15 +725,15 @@ Módulos: M08 · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: eliminam a gestão de credenciais; credenciais não acessíveis ao desenvolvedor; system-assigned vinculada ao ciclo de vida do recurso; user-assigned compartilhável e recomendada para serviços Microsoft; tokens obtidos pelo SDK sem segredos.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### What is Microsoft Entra Privileged Identity Management?
 
 `MS-ENTRA-PIM` · Microsoft · Atualizado em 23/04/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure)
 
-Página lida em 2026-10-23: papéis do Entra, papéis de recursos do Azure e PIM for Groups; atribuições elegíveis versus ativas.
+Página lida em 2026-10-23: papéis do Entra, papéis de recursos do Azure e PIM for Groups; atribuições elegíveis versus ativas. Página pim-how-to-add-role-to-user lida em 2026-10-29 (atualizada em 23/04/2026): não é possível remover a última atribuição ativa de Global Administrator, e atribuições temporárias de Global Administrator não expiram se forem as últimas — proteção contra autobloqueio; a página recomenda conta de emergência com atribuição ativa permanente de Global Administrator. A página não descreve essa proteção para Privileged Role Administrator. Página pim-approval-workflow lida em 2026-11-04: aprovadores podem ser um ou mais usuários ou grupos; a solicitação é resolvida pelo primeiro aprovador que aprova ou nega; aprovações em várias etapas não são suportadas.
 
-Módulos: M06 · Leitura: Consulta (prioridade 2).
+Módulos: M10, M06 · Leitura: Consulta (prioridade 2).
 
 ### Workload identity federation — Microsoft Entra Workload ID
 
@@ -685,7 +741,7 @@ Módulos: M06 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: elimina segredos e certificados de workloads externos; correspondência exata (sensível a maiúsculas) de issuer, subject e audience; cenários GitHub Actions, Kubernetes, Google Cloud, AWS e SPIFFE; o escopo da confiança depende da precisão do sujeito e do emissor. Reconferido em 2026-10-29: segredos e certificados exigem armazenamento seguro e rotação, com risco de indisponibilidade ao expirar; issuer, subject e audience com correspondência sensível a maiúsculas; credencial federada em identidade gerenciada atribuída pelo usuário ou registro de aplicação; cenários Kubernetes (inclusive on-premises), GitHub Actions, Google Cloud, AWS, SPIFFE/SPIRE e Azure Pipelines.
 
-Módulos: M06 · Leitura: Consulta (prioridade 2).
+Módulos: M06, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### Microsoft's guidance to help mitigate Kerberoasting
 
@@ -720,7 +776,7 @@ Módulos: M06, M07 · Leitura: Consulta (prioridade 2).
 
 Página oficial conferida em 2026-10-23 (final de 31/07/2025, substitui a 63-3 de 02/03/2020). Versão HTML da 63B-4 lida até a Sec. 3.2: AAL3 exige autenticador resistente a phishing; AAL2 deve oferecer ao menos uma opção resistente a phishing; autenticadores sincronizáveis (passkeys sincronizadas) não podem ser usados em AAL3; senhas de fator único com no mínimo 15 caracteres; sem regras de composição nem troca periódica; PSTN restrito; e-mail proibido para fora de banda. Escrito para sistemas do governo federal dos EUA. Em 2026-10-29 (HTML da 63B-4): Sec. 2.1 — 'Verifiers SHOULD make multi-factor authentication options available at AAL1'; Sec. 2.2.2 — oferta obrigatória de ao menos uma opção resistente a phishing no AAL2 (Sec. 3.2.5); Sec. 2.3.2 — AAL3 com chave privada não exportável, resistência a phishing e proibição de autenticadores sincronizáveis; Sec. 3.1.1–3.1.5 — senhas, look-up secrets, fora de banda e OTP não são resistentes a phishing.
 
-Módulos: M05, M06, M07 · Leitura: Essencial (prioridade 1).
+Módulos: M05, M06, M07, M09, M10, M11 · Leitura: Essencial (prioridade 1).
 
 ### Security Assertion Markup Language (SAML) V2.0 Technical Overview
 
@@ -780,7 +836,7 @@ Módulos: M06, M07 · Leitura: Essencial (prioridade 1).
 
 Página lida em 2026-10-23. Reconferido em 2026-10-29: formato spiffe://trust domain/workload identifier; SVID em X.509 ou JWT; tokens suscetíveis a repetição, X.509-SVID aconselhado sempre que possível (JWT pode ser a única opção com proxy L7 no caminho); a Workload API não exige que o workload conheça a própria identidade, sem segredos coimplantados; domínios de confiança distintos para locais ou ambientes com práticas de segurança diferentes (homologação versus produção).
 
-Módulos: M05, M06, M07 · Leitura: Consulta (prioridade 3).
+Módulos: M05, M06, M07, M11 · Leitura: Consulta (prioridade 3).
 
 ## Application Security
 
@@ -824,7 +880,7 @@ Módulos: M00 · Leitura: Consulta (prioridade 3).
 
 Página oficial conferida. Partes conferidas: 800-204A (maio de 2020, service mesh), 800-204B (agosto de 2021, ABAC com service mesh), 800-204C (março de 2022, DevSecOps com service mesh), 800-204D (fevereiro de 2024, segurança da cadeia de suprimentos em pipelines CI/CD). Conteúdo interno não lido.
 
-Módulos: M00, M07 · Leitura: Consulta (prioridade 3).
+Módulos: M00, M07, M11 · Leitura: Consulta (prioridade 3).
 
 ### Threat Modeling Again, STRIDE per Element
 
@@ -880,23 +936,31 @@ Módulos: M04 · Leitura: Essencial (prioridade 1).
 
 Texto integral conferido em 2026-10-28 na Biblioteca Digital do Ministério da Justiça (cópia oficial, que declara não substituir o original publicado no DOU), com ementa "Aprova o Regulamento de Comunicação de Incidente de Segurança" e assinatura do Diretor-Presidente: art. 5º, caput e incisos I a VI (risco ou dano relevante quando puder afetar significativamente interesses e direitos fundamentais e, cumulativamente, envolver ao menos um critério — dados sensíveis; de crianças, adolescentes ou idosos; financeiros; de autenticação em sistemas; protegidos por sigilo legal, judicial ou profissional; em larga escala); art. 6º, caput (três dias úteis para comunicar a ANPD, ressalvado prazo previsto em legislação específica), § 1º (contagem a partir do conhecimento pelo controlador de que o incidente afetou dados pessoais), § 3º (complementação fundamentada em vinte dias úteis), § 5º (comunicação pelo controlador, por meio do encarregado) e § 8º (prazos do caput e do § 3º em dobro para agentes de pequeno porte); art. 9º, caput (três dias úteis para comunicar o titular, contados do mesmo conhecimento) e § 6º (em dobro para agentes de pequeno porte); art. 10, caput (registro do incidente, inclusive do não comunicado, por no mínimo cinco anos a partir do registro). O art. 2º da resolução altera o regulamento de agentes de pequeno porte (Resolução CD/ANPD nº 2/2022). A cópia integral não mostra a data de publicação; o registro do mesmo item na Biblioteca Digital do Ministério da Justiça (<https://bibliotecadigital.mj.gov.br/handle/1/12879>, conferido em 2026-10-28) informa a fonte "Diário Oficial da União, Seção 1, p. 114-115" e a data 2024-04-26. A página do próprio Diário Oficial não foi lida. Orientação oficial da ANPD sobre comunicação de incidente de segurança conferida no mesmo dia (gov.br/anpd, página publicada em 23/12/2022 e modificada em 26/08/2026): três dias úteis para a ANPD e os titulares (arts. 6º e 9º), complementação em vinte dias úteis a contar da comunicação, comunicação pelo encarregado ou representante legal por peticionamento eletrônico no SEI!ANPD; a página não trata dos prazos em dobro nem do registro interno. Em 2026-10-28, antes desta conferência, o mesmo texto tinha sido conferido em reprodução integral (Normas Brasil), porque o portal da ANPD estava indisponível.
 
-Módulos: M03 · Leitura: Consulta (prioridade 2).
+Módulos: M03, M11 · Leitura: Consulta (prioridade 2).
 
 ### Resolução CD/ANPD nº 19, de 23 de agosto de 2024 — Regulamento de Transferência Internacional de Dados
 
-`ANPD-RES-19-2024` · ANPD · Agosto de 2024 · Leitura online gratuita · redistribuição: não verificada · Parcialmente verificada em 2026-10-23 · [abrir fonte oficial](https://lefosse.com/noticias/alerta/transferencia-internacional-de-dados-prazo-para-adocao-das-clausulas-padrao-da-anpd-se-encerra-em-23-de-agosto/)
+`ANPD-RES-19-2024` · ANPD · Agosto de 2024 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024)
 
-Conteúdo conferido em alerta de escritório de advocacia (Lefosse), não no texto oficial: prazo para adoção das cláusulas-padrão encerrado em 23/08/2025; mecanismos de adequação, cláusulas-padrão, cláusulas específicas e normas corporativas globais; cláusulas próprias ou estrangeiras precisam ser substituídas ou aprovadas. Conferir no texto oficial antes de citar literalmente.
+Em 2026-10-23, conteúdo conferido apenas em alerta de escritório de advocacia (Lefosse, <https://lefosse.com/noticias/alerta/transferencia-internacional-de-dados-prazo-para-adocao-das-clausulas-padrao-da-anpd-se-encerra-em-23-de-agosto/>). Em 2026-11-04, texto integral lido em reprodução impressa da página oficial (arquivo hospedado pelo portal Migalhas, que termina com a advertência de que não substitui a versão certificada do DOU); o portal oficial do Planalto bloqueou o acesso nesta data e o texto no DOU não foi lido. Pontos conferidos: ementa (aprova o Regulamento de Transferência Internacional de Dados e o conteúdo das cláusulas-padrão contratuais); Anexo I, art. 1º, I e II (adequação; garantias do controlador por cláusulas contratuais específicas, cláusulas-padrão contratuais e normas corporativas globais) e art. 9º, II; art. 2º, parágrafo único (incorporar as cláusulas-padrão em até 12 meses da publicação); art. 3º, III e IV (transferência como transmitir, compartilhar ou disponibilizar acesso; transferência internacional para país estrangeiro ou organismo internacional); arts. 5º e 6º (caracterização; coleta feita diretamente por agente no exterior não é transferência internacional); art. 17, caput e §§ 1º e 2º (texto das cláusulas ao titular mediante solicitação, em 15 dias; publicação na internet de documento em português com as informações da transferência); art. 32. O texto não trata de computação em nuvem. Ainda em 2026-11-04, lido o texto na página oficial da ANPD (<https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024>), que registra publicação no DOU em 23/08/2024 e retificação de 18/08/2025 e adverte não substituir o DOU: conferidos Resolução art. 1º e art. 2º, parágrafo único (12 meses); Anexo I, art. 1º (I, II a–c, parágrafo único), art. 3º, III e IV, art. 6º, art. 9º (I, II a–c, parágrafo único) e art. 17, §§ 1º e 2º; a página não menciona computação em nuvem. A página de assuntos internacionais da ANPD confirma data e escopo. Texto no DOU não lido (in.gov.br bloqueia a ferramenta). Registro passa a Verified com base na publicação oficial da ANPD. Em 2026-11-13, o campo url passou a apontar para a página oficial da ANPD, que fundamenta a verificação, no lugar da reprodução hospedada pelo portal Migalhas.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M11 · Leitura: Consulta (prioridade 2).
+
+### Resolução CD/ANPD nº 32, de 26 de janeiro de 2026 — Reconhecimento da União Europeia como organismo internacional com grau de proteção adequado
+
+`ANPD-RES-32-2026` · ANPD · Janeiro de 2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados)
+
+Conferida em 2026-12-16 em duas publicações da ANPD: a página de transferência internacional (registra o reconhecimento, aponta o texto no DOU e não lista outro país ou organismo) e a versão em inglês da resolução (<https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/resolucao-no-32-decisao-de-adequacao-uniao-europeia-em-lingua-inglesa.pdf>): art. 1º e parágrafo único (Estados-membros, Islândia, Liechtenstein e Noruega e instituições da União), art. 2º (exclusões), art. 4º (reavaliação em até quatro anos), art. 5º (demais mecanismos do art. 33 preservados) e art. 6º (vigência na publicação). O texto no DOU não foi lido: in.gov.br não respondeu à ferramenta.
+
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### AWS Key Management Service — Developer Guide (overview e concepts)
 
-`AWS-KMS` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
+`AWS-KMS` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
 
-Páginas overview e concepts lidas em 2026-10-23: chaves protegidas por HSMs validados FIPS 140-3 nível 3, nunca saem do KMS sem cifragem; chaves gerenciadas pelo cliente (política exclusiva do cliente, rotação opcional), gerenciadas pela AWS (rotação anual) e de propriedade da AWS. Também lidas em 2026-10-23: key-policies.html (política de chave como forma principal de controle; exatamente uma por chave; sem permissão na política de chave, políticas IAM que permitem não têm efeito; política padrão habilita IAM; políticas de chave são regionais), kms-cryptography.html (cifragem envelope, root key) e a referência da API GenerateDataKey (retorna cópia em claro e cópia cifrada; apagar a cópia em claro da memória após o uso; guardar a cifrada com os dados). rotate-keys.html lida em 2026-10-23: o KMS retém todo o material de chave anterior e escolhe a versão correta ao decifrar; rotação automática só para chaves simétricas gerenciadas pelo cliente com material gerado pelo KMS; período padrão de 365 dias, configurável; chaves gerenciadas pela AWS rotacionam anualmente.
+Páginas overview e concepts lidas em 2026-10-23: chaves protegidas por HSMs validados FIPS 140-3 nível 3, nunca saem do KMS sem cifragem; chaves gerenciadas pelo cliente (política exclusiva do cliente, rotação opcional), gerenciadas pela AWS (rotação anual) e de propriedade da AWS. Também lidas em 2026-10-23: key-policies.html (política de chave como forma principal de controle; exatamente uma por chave; sem permissão na política de chave, políticas IAM que permitem não têm efeito; política padrão habilita IAM; políticas de chave são regionais), kms-cryptography.html (cifragem envelope, root key) e a referência da API GenerateDataKey (retorna cópia em claro e cópia cifrada; apagar a cópia em claro da memória após o uso; guardar a cifrada com os dados). rotate-keys.html lida em 2026-10-23: o KMS retém todo o material de chave anterior e escolhe a versão correta ao decifrar; rotação automática só para chaves simétricas gerenciadas pelo cliente com material gerado pelo KMS; período padrão de 365 dias, configurável; chaves gerenciadas pela AWS rotacionam anualmente. Reconferido em 2026-10-29: key-policy-default.html — a declaração 'Enable IAM User Permissions' dá à conta acesso total à chave e torna eficazes as políticas IAM; administradores da chave não têm permissão de uso, mas, como podem mudar a política de chave e criar grants, 'can give themselves and others AWS KMS permissions not specified in this policy'; rotating-keys-enable.html — rotação automática só para chaves simétricas com material gerado pelo KMS (inclusive multi-Região), período de 90 a 2560 dias, padrão de 365; sem rotação automática para chaves assimétricas, HMAC, com material importado ou em custom key stores; chaves gerenciadas pela AWS giram todo ano; permissão kms:RotateKeyOnDemand existe na política padrão de administradores. Página rotate-keys.html lida em 2026-11-04: rotação automática só para chaves simétricas com material gerado pelo KMS; sob demanda também para material importado; chaves assimétricas, HMAC e em custom key stores só com rotação manual; a rotação não recifra dados e o KMS usa a versão do material que cifrou; período padrão de 365 dias (a faixa permitida não aparece nessa página). Referência da API EnableKeyRotation lida em 2026-11-04: RotationPeriodInDays entre 90 e 2560 dias, padrão de 365 dias — confirma a faixa citada na M09-L05.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M09, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### External key stores — AWS KMS Developer Guide
 
@@ -904,7 +968,7 @@ Módulos: — · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: cifragem dupla; cliente responde por disponibilidade, durabilidade e latência; revogação torna o texto cifrado irrecuperável; a AWS afirma que, para a maioria dos clientes, o risco de disponibilidade e latência supera o benefício percebido; RTT recomendado de até 35 ms.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### What is Amazon Macie?
 
@@ -912,39 +976,39 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: identificadores gerenciados e personalizados; achados de dados sensíveis e de política.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### What is AWS Secrets Manager?
 
 `AWS-SECRETS-MANAGER` · AWS · Documentação online; data não exibida · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
 
-Página lida em 2026-10-23: substitui credenciais embutidas por chamada em tempo de execução; rotação automática (gerenciada ou por Lambda); cifragem com KMS. Página rotating-secrets.html lida em 2026-10-23: rotação gerenciada sem Lambda para a maioria dos segredos gerenciados; rotação externa gerenciada para parceiros; rotação por função Lambda para os demais.
+Página lida em 2026-10-23: substitui credenciais embutidas por chamada em tempo de execução; rotação automática (gerenciada ou por Lambda); cifragem com KMS. Página rotating-secrets.html lida em 2026-10-23: rotação gerenciada sem Lambda para a maioria dos segredos gerenciados; rotação externa gerenciada para parceiros; rotação por função Lambda para os demais. Página rotate-secrets_managed.html lida em 2026-11-04 (revisão independente): rotação gerenciada só para credenciais do usuário mestre do Aurora, do RDS e do DocumentDB, senha de administrador do Redshift, certificados do ECS Service Connect e segredos de parceiros; demais segredos por função Lambda; a página recomenda que a aplicação use usuário de banco com privilégio mínimo, e não o usuário mestre, com a estratégia de usuários alternados.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### CA/Browser Forum — Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods
 
-`CABF-SC081` · CA/Browser Forum · Aprovada; votação encerrada em 11/04/2025 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)
+`CABF-SC081` · CA/Browser Forum · Aprovada; votação encerrada em 11/04/2025 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)
 
-Página oficial conferida: aprovada (emissores 25 sim, 0 não, 5 abstenções; consumidores 4 sim); validade máxima de 398 dias para 47 dias, com reduções de março de 2026 a março de 2029. Etapas intermediárias não exibidas na página; conferidas na base de conhecimento da DigiCert (fonte secundária): 200 dias a partir de 15/03/2026, 100 dias a partir de 15/03/2027 e 47 dias a partir de 15/03/2029.
+Página oficial conferida: aprovada (emissores 25 sim, 0 não, 5 abstenções; consumidores 4 sim); validade máxima de 398 dias para 47 dias, com reduções de março de 2026 a março de 2029. Etapas intermediárias conferidas em 2026-12-16 nos Baseline Requirements do próprio fórum (versão 2.2.6, seção 6.3.2; antes, em fonte secundária): 200 dias a partir de 15/03/2026, 100 dias a partir de 15/03/2027 e 47 dias a partir de 15/03/2029.
 
-Módulos: M01 · Leitura: Consulta (prioridade 2).
+Módulos: M01, M11 · Leitura: Consulta (prioridade 2).
 
 ### Cloud External Key Manager
 
 `GCP-CLOUD-EKM` · Google Cloud · Atualizado em 22/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.cloud.google.com/kms/docs/ekm)
 
-Página lida em 2026-10-23: chave nunca enviada ao Google; perda de acesso à chave pode tornar dados irrecuperáveis; preferir EKM via VPC para disponibilidade; parceiros Fortanix, Futurex e Thales.
+Página lida em 2026-10-23: chave nunca enviada ao Google; perda de acesso à chave pode tornar dados irrecuperáveis; preferir EKM via VPC para disponibilidade; parceiros Fortanix, Futurex e Thales. Reconferido em 2026-11-04 (atualizada em 27/10/2026): cada pedido ao parceiro inclui um campo com o motivo (Key Access Justifications), e o parceiro pode permitir ou negar conforme o código; a chave fica no sistema externo e nunca é enviada ao Google; perdido o acesso a qualquer das chaves, os dados não podem ser recuperados; para melhor disponibilidade, considerar Cloud EKM via VPC ou chaves do Cloud HSM.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### Overview of VPC Service Controls
 
 `GCP-VPC-SC` · Google Cloud · Atualizado em 22/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.cloud.google.com/vpc-service-controls/docs/overview)
 
-Página lida em 2026-10-23: perímetros em torno de recursos; níveis de acesso; regras de entrada e saída; modo dry-run; complementa o IAM, com recomendação de usar ambos.
+Página lida em 2026-10-23: perímetros em torno de recursos; níveis de acesso; regras de entrada e saída; modo dry-run; complementa o IAM, com recomendação de usar ambos. Página ingress-egress-rules lida em 2026-11-04: egressTo.resources aceita projetos, pastas ou organizações (ou curinga), não buckets individuais; externalResources só para S3, Azure Blob e ADLS Gen2 usados por BigQuery Omni ou catálogo federado.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
 
 ### Lei nº 13.709, de 14 de agosto de 2018 — Lei Geral de Proteção de Dados Pessoais (LGPD), texto compilado
 
@@ -961,7 +1025,7 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Texto oficial do Planalto conferido. Sem licença aplicável: a Lei nº 9.610/1998, art. 8º, IV (texto do Planalto conferido em 2026-10-23), exclui da proteção autoral 'os textos de tratados ou convenções, leis, decretos, regulamentos, decisões judiciais e demais atos oficiais'. Reconferido em 2026-10-28 no Planalto: arts. 5º, II; 11, caput; 37, caput; 46, caput e § 2º (desde a fase de concepção); 48, caput; 49.
 
-Módulos: M03, M06 · Leitura: Essencial (prioridade 1).
+Módulos: M03, M06, M11 · Leitura: Essencial (prioridade 1).
 
 ### What is data security posture management (DSPM)?
 
@@ -969,7 +1033,7 @@ Módulos: M03, M06 · Leitura: Essencial (prioridade 1).
 
 Página lida em 2026-10-23. Texto de fornecedor.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 ### FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)
 
@@ -1003,7 +1067,7 @@ Módulos: M01 · Leitura: Aprofundada (prioridade 2).
 
 Página oficial conferida; sem revisão mais nova mencionada; substitui a Rev. 4 (2016). Conteúdo interno não lido nesta revisão.
 
-Módulos: M01 · Leitura: Essencial (prioridade 1).
+Módulos: M01, M09, M11 · Leitura: Essencial (prioridade 1).
 
 ## Operational Resilience
 
@@ -1015,7 +1079,7 @@ Módulos: M01 · Leitura: Essencial (prioridade 1).
 
 Cinco princípios de design conferidos na página.
 
-Módulos: M00, M03, M04, M08 · Leitura: Consulta (prioridade 3).
+Módulos: M00, M03, M04, M08, M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### CIS Benchmarks
 
@@ -1023,7 +1087,7 @@ Módulos: M00, M03, M04, M08 · Leitura: Consulta (prioridade 3).
 
 FAQ oficial lido: processo de consenso; mais de 100 benchmarks em mais de 25 famílias de produtos (o próprio site cita mais de 140 tecnologias em outro trecho); Level 1 de baixo impacto, Level 2 para defesa em profundidade, perfil STIG substitui o antigo Level 3; PDFs gratuitos, outros formatos para membros. Termos de uso não verificados.
 
-Módulos: M08 · Leitura: Consulta (prioridade 2).
+Módulos: M08, M09, M10, M11 · Leitura: Consulta (prioridade 2).
 
 ### #StopRansomware Guide
 
@@ -1031,15 +1095,15 @@ Módulos: M08 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: backups offline e cifrados, testados; golden images; IaC versionado; armazenamento imutável com cautela; vetores iniciais (serviços expostos, credenciais, phishing, malware precursor, terceiros); checklist de resposta em quatro fases. Documento do governo dos EUA; contatos de notificação são dos EUA. Reconferido em 2026-10-29: não expor RDP na web e limitar seu uso, com MFA e registro de tentativas; separar contas administrativas e de usuário; privilégio mínimo; monitorar força bruta e password spraying; desabilitar SMBv1, migrar para SMBv3 e bloquear a porta TCP 445 de entrada e saída; LAPS onde possível em sistemas anteriores ao Windows Server 2019; trocar usuários e senhas administrativos padrão; backups offline e cifrados com teste de disponibilidade e integridade; golden images atualizadas; IaC versionado e auditado; armazenamento imutável com cautela, por não atender a critérios de certas regulações. Guia de setembro de 2023, atualiza o de setembro de 2020. Reaberto em 2026-11-04: edição de setembro de 2023; conferidos backups offline e cifrados, testados; variantes que procuram e apagam ou cifram backups acessíveis; armazenamento imutável com cautela por critérios regulatórios; SMBv1 desabilitado, SMBv3 e bloqueio da porta TCP 445 de entrada e saída no perímetro; LAPS onde possível em sistemas anteriores ao Windows Server 2019 e Windows 10; RDP não exposto, MFA resistente a phishing e registro de tentativas; contas administrativas separadas; lista de aplicações permitidas e/ou EDR em todos os ativos; o termo gerenciado centralmente refere-se ao antivírus, não ao EDR (M08-L05 corrigida).
 
-Módulos: M08 · Leitura: Essencial (prioridade 1).
+Módulos: M08, M11 · Leitura: Essencial (prioridade 1).
 
 ### MITRE ATT&CK
 
 `MITRE-ATTACK` · MITRE · v20 (outubro de 2026) · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-28 · [abrir fonte oficial](https://attack.mitre.org/)
 
-Página de atualizações conferida: versão atual v20, de 13/10/2026. Página de táticas Enterprise lida em 2026-10-23 (conteúdo v20.0): 15 táticas — Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth (TA0005), Defense Impairment (TA0112), Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact. Termos de uso (página Legal & Branding) não verificados. Técnicas conferidas nas páginas da v20: T1133 External Remote Services (Persistence, Initial Access), T1078 Valid Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), T1003 OS Credential Dumping, T1087 Account Discovery, T1021 Remote Services, T1685 Disable or Modify Tools (Defense Impairment, 18 técnicas), T1490 Inhibit System Recovery e T1486 Data Encrypted for Impact (Impact). T1558 Steal or Forge Kerberos Tickets (Credential Access) conferida, com subtécnicas .001 Golden Ticket, .002 Silver Ticket, .003 Kerberoasting, .004 AS-REP Roasting e .005 Ccache Files. Reconferido em 2026-10-28: página de versões (v20.0 desde 13/10/2026; v19.2 de 28/04/2026 a 12/10/2026; v18.1 de 28/10/2025 a 27/04/2026); lista de 15 táticas Enterprise; T1078 (Stealth, Persistence, Privilege Escalation, Initial Access), T1133 (Persistence, Initial Access) e T1490 (Impact); página da TA0112 Defense Impairment criada em 14/04/2026 (anterior à v20), com 18 técnicas. As páginas de versões anteriores (/versions/v19, /versions/v18) não puderam ser lidas (robots), então a versão exata em que a tática foi introduzida não foi confirmada. Também em 2026-10-28: T1003 (Credential Access), T1685 (Defense Impairment), T1070 Indicator Removal (Stealth; subtécnicas .003 a .010), T1566 Phishing (Initial Access), T1213 e T1530 (Collection), T1567 (Exfiltration) e T1598 Phishing for Information (Reconnaissance; objetivo de obter dados da vítima, frequentemente credenciais, em vez de executar código). Em 2026-10-29 (v20): T1606.002 Forge Web Credentials: SAML Tokens (Credential Access) — com um certificado de assinatura válido, o adversário forja tokens SAML com quaisquer declarações de permissão. Em 2026-10-29 (v20): T1046 Network Service Discovery (Discovery, TA0007), usada na sequência da avaliação intermediária.
+Página de atualizações conferida: versão atual v20, de 13/10/2026. Página de táticas Enterprise lida em 2026-10-23 (conteúdo v20.0): 15 táticas — Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth (TA0005), Defense Impairment (TA0112), Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact. Termos de uso (página Legal & Branding) não verificados. Técnicas conferidas nas páginas da v20: T1133 External Remote Services (Persistence, Initial Access), T1078 Valid Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), T1003 OS Credential Dumping, T1087 Account Discovery, T1021 Remote Services, T1685 Disable or Modify Tools (Defense Impairment, 18 técnicas), T1490 Inhibit System Recovery e T1486 Data Encrypted for Impact (Impact). T1558 Steal or Forge Kerberos Tickets (Credential Access) conferida, com subtécnicas .001 Golden Ticket, .002 Silver Ticket, .003 Kerberoasting, .004 AS-REP Roasting e .005 Ccache Files. Reconferido em 2026-10-28: página de versões (v20.0 desde 13/10/2026; v19.2 de 28/04/2026 a 12/10/2026; v18.1 de 28/10/2025 a 27/04/2026); lista de 15 táticas Enterprise; T1078 (Stealth, Persistence, Privilege Escalation, Initial Access), T1133 (Persistence, Initial Access) e T1490 (Impact); página da TA0112 Defense Impairment criada em 14/04/2026 (anterior à v20), com 18 técnicas. As páginas de versões anteriores (/versions/v19, /versions/v18) não puderam ser lidas (robots), então a versão exata em que a tática foi introduzida não foi confirmada. Também em 2026-10-28: T1003 (Credential Access), T1685 (Defense Impairment), T1070 Indicator Removal (Stealth; subtécnicas .003 a .010), T1566 Phishing (Initial Access), T1213 e T1530 (Collection), T1567 (Exfiltration) e T1598 Phishing for Information (Reconnaissance; objetivo de obter dados da vítima, frequentemente credenciais, em vez de executar código). Em 2026-10-29 (v20): T1606.002 Forge Web Credentials: SAML Tokens (Credential Access) — com um certificado de assinatura válido, o adversário forja tokens SAML com quaisquer declarações de permissão. Em 2026-10-29 (v20): T1046 Network Service Discovery (Discovery, TA0007), usada na sequência da avaliação intermediária. Em 2026-10-29 (v20): T1136.003 Create Account: Cloud Account (Persistence) e T1078.004 Valid Accounts: Cloud Accounts (Stealth, Persistence, Privilege Escalation, Initial Access), usadas na Aula 06 do Módulo 9.
 
-Módulos: M01, M03, M04, M05, M06, M08 · Leitura: Consulta (prioridade 3).
+Módulos: M01, M03, M04, M05, M06, M08, M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### NIST IR 8374 Rev. 1 — Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile
 
@@ -1051,11 +1115,11 @@ Módulos: M03, M08 · Leitura: Consulta (prioridade 2).
 
 ### SP 1800-11 — Data Integrity: Recovering from Ransomware and Other Destructive Events
 
-`NIST-SP1800-11` · NIST NCCoE · Final · Download gratuito · redistribuição: não verificada · Parcialmente verificada em 2026-10-23 · [abrir fonte oficial](https://www.nccoe.nist.gov/projects/building-blocks/data-integrity/recover)
+`NIST-SP1800-11` · NIST NCCoE · Final (setembro de 2020), volumes A–C · Download gratuito · redistribuição: não verificada · Verificada em 2026-12-16 · [abrir fonte oficial](https://www.nccoe.nist.gov/projects/building-blocks/data-integrity/recover)
 
-Página do projeto conferida em 2026-10-23: recuperação de sistemas operacionais, bancos, arquivos, aplicações e configurações com dados precisos, completos e livres de malware; projetos irmãos de identificar/proteger e detectar/responder. Ano registrado por conhecimento prévio — a página não exibe a data.
+Página do projeto conferida em 2026-10-23: recuperação de sistemas operacionais, bancos, arquivos, aplicações e configurações com dados precisos, completos e livres de malware; projetos irmãos de identificar/proteger e detectar/responder. Em 2026-12-16, volume B (PDF oficial do NCCoE, <https://www.nccoe.nist.gov/sites/default/files/legacy-files/di-nist-sp1800-11b-final.pdf>) aberto: data de setembro de 2020 confirmada e trechos conferidos — Sec. 5, p. 19 (armazenamento protegido contra escrita), Sec. 4.1.2, p. 16 (frequência de backup), Sec. 5.1.1.3, p. 21 (backup posterior ao ataque contém dados corrompidos) e Sec. 5.1.2.2, p. 22 (última versão íntegra identificada pelos registros). Passa a Verified para essas afirmações e para as da página do projeto; os volumes não foram lidos por inteiro.
 
-Módulos: M08 · Leitura: Consulta (prioridade 3).
+Módulos: M08, M11 · Leitura: Consulta (prioridade 3).
 
 ### SP 800-128 — Guide for Security-Focused Configuration Management of Information Systems
 
@@ -1081,7 +1145,7 @@ Módulos: M08 · Leitura: Consulta (prioridade 2).
 
 Página oficial conferida; nenhuma revisão mais nova mencionada. Escrito para sistemas federais dos EUA; conceitos de BIA, RTO e RPO são amplamente reutilizados. PDF lido em 2026-10-23 (Cap. 2–3): o RTO normalmente precisa ser menor que o MTD, e o RPO não faz parte do MTD (Sec. 3.2.1, p. 17). Página oficial reconferida em 2026-10-28: Rev. 1 (maio de 2010, atualizada em 11/11/2010), sem revisão nova; o PDF não pôde ser lido pela ferramenta nesta data — as seções citadas seguem a leitura de 2026-10-23.
 
-Módulos: M00, M03, M04, M06, M08 · Leitura: Consulta (prioridade 2).
+Módulos: M00, M03, M04, M06, M08, M11 · Leitura: Consulta (prioridade 2).
 
 ### SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile
 
@@ -1089,7 +1153,7 @@ Módulos: M00, M03, M04, M06, M08 · Leitura: Consulta (prioridade 2).
 
 Página da publicação conferida em 2026-10-23 (título, data, autores, resumo, substituição da Rev. 2). Conteúdo do documento não lido.
 
-Módulos: — · Leitura: Consulta (prioridade 2).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 2).
 
 ### SP 800-70 Rev. 5 — National Checklist Program for IT Products: Guidelines for Checklist Users and Developers
 
@@ -1105,7 +1169,7 @@ Módulos: M08 · Leitura: Consulta (prioridade 3).
 
 Página da publicação conferida em 2026-10-23 (título, data, autores, resumo). Documento de 2006; verificar status de revisão antes de citar como prática atual. Conteúdo não lido.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
 
 ### Understanding the Open Cybersecurity Schema Framework
 
@@ -1113,6 +1177,6 @@ Módulos: — · Leitura: Consulta (prioridade 3).
 
 Documento lido em 2026-10-23: categorias System Activity, Network Activity, Identity & Access Management, Findings, Discovery e Application Activity; agnóstico a formato de armazenamento e ETL.
 
-Módulos: — · Leitura: Consulta (prioridade 3).
+Módulos: M11 · Leitura: Consulta (prioridade 3).
 
 <!-- frameworks:end -->

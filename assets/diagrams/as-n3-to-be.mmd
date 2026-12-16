@@ -1,0 +1,43 @@
+flowchart TB
+  accTitle: Cabo Branco Logística — arquitetura-alvo de referência
+  accDescr: O Entra ID autentica pessoas no Azure e, por federação, no IAM Identity Center da nova organização AWS. A organização AWS tem contas de segurança, de logs, de rede e de rastreamento em produção e não produção. O rastreamento fica em uma VPC em camadas, com só a entrada em sub-rede pública, que recebe os veículos e o portal, e endpoints privados para os serviços da AWS. O portal do cliente, no Azure, chama a API de rastreamento com credencial temporária obtida por federação de workload. O datacenter liga-se ao Azure por ExpressRoute com IPsec e à conta de rede da AWS por duas VPNs com rotas mínimas; os seus servidores são governados pelo Azure Arc, e o AD sincroniza com o Entra ID. O SIEM, no Azure, recebe eventos de todos os ambientes. O modelo de previsão roda na AWS, junto da telemetria, e o projeto do Google Cloud é encerrado.
+
+  CLI(["Clientes"])
+  VEI(["Veículos"])
+
+  subgraph AZ["Azure — landing zone"]
+    PORT["Portal do cliente<br/><small>identidade gerenciada</small>"]
+    ENTRA["Entra ID<br/><small>IdP único</small>"]
+  end
+  subgraph ORG["Organização AWS"]
+    subgraph PRD["Conta rastreamento-prod"]
+      ALB["Entrada única<br/><small>WAF · balanceador · API</small>"]
+      APP["Aplicação · previsão"]
+      DATA[("Banco e telemetria<br/><small>endpoints privados</small>")]
+    end
+    NET["Rede<br/><small>Transit Gateway · inspeção</small>"]
+    SEC["Segurança e logs<br/><small>trilha protegida</small>"]
+  end
+  subgraph DC["Datacenter"]
+    WMS["WMS · TMS<br/><small>Azure Arc</small>"]
+    AD["AD · DNS corporativo"]
+  end
+  SIEM["SIEM no Azure<br/><small>todas as fontes</small>"]
+
+  CLI --> PORT
+  VEI --> ALB
+  PORT -- "credencial temporária" --> ALB --> APP --> DATA
+  ENTRA -. "SAML · SCIM" .-> ORG
+  PRD --- NET
+  PRD -. "registros" .-> SEC
+  NET -- "2 VPNs · rotas mínimas" --- DC
+  AZ -- "ExpressRoute + IPsec" --- DC
+  SEC -.-> SIEM
+  DC -.-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class DC,AZ,ORG,PRD zone
+  class SEC,NET,ALB,SIEM control
+  class AD,ENTRA identity

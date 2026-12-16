@@ -81,6 +81,21 @@ Verificação independente feita durante a auditoria de conteúdo dos Módulos 0
 | CISA ZTMM 2.0 (PDF e notícia oficial) | Duas URLs oficiais falharam; página da CISA sem versão; Microsoft Learn reconferido | Continua Partially Verified — conferência do PDF pelo mantenedor pendente |
 | SABSA W101 | Página oficial aberta; PDF não acessível pela ferramenta | Leitura continua pendente (ação manual abaixo) |
 
+## 2026-12-16 — Revisão independente M09–M11 (Fase 1.1 da R4)
+
+| Fonte | O que foi conferido | Resultado |
+|:---|:---|:---|
+| NIST SP 1800-11, volume B (PDF oficial do NCCoE) | Data (setembro de 2020); armazenamento protegido contra escrita (p. 19); restauração de versão anterior ao ataque (p. 21); última versão íntegra pelos registros (p. 22) | `NIST-SP1800-11` passa de Partially Verified a Verified para essas afirmações; os volumes não foram lidos por inteiro |
+| PCI SSC — *Guidance for PCI DSS Scoping and Network Segmentation* v1.1 (2017) | Natureza de suplemento (p. 4), rede plana no escopo (p. 6), autenticação no escopo (p. 12 e 15) | Novo registro `PCI-SSC-SCOPING-2017` (Verified); passa a ser a fonte de base de escopo em M11-L11 |
+| PCI SSC — *Scoping and Segmentation Guidance for Modern Network Architectures* (set. 2024) | Declaração de escopo, teste de intrusão da segmentação, multicloud, híbrido e pipelines (p. 4, 7 a 9, 17, 24, 27 e 28) | Novo registro `PCI-SSC-SCOPING-MODERN-2024` (Verified) |
+| PCI DSS v4.0.1 — SAQ D para prestadores de serviço, r2 (jan. 2025) | Requisitos 11.4.5, 11.4.6, 12.5.2 e 12.5.2.1 (p. 104, 105 e 117 a 119) | Novo registro `PCI-SAQ-D-SP-401` (Verified); sustenta a distinção entre teste funcional e teste de intrusão em M11-L11 |
+| PCI DSS v4.0.1 | Texto do padrão exige aceite de licença e continua não lido | `PCI-DSS-401` permanece Partially Verified e vai para leitura complementar em M11-L11 |
+| ANPD — Resolução CD/ANPD nº 32/2026 | Arts. 1º a 6º na versão em inglês publicada pela ANPD; página de transferência internacional | Novo registro `ANPD-RES-32-2026` (Verified); texto no DOU não lido |
+| AWS — *What is AWS Interconnect?* | MACsec por padrão, serviços da AWS a que se conecta, redundância | Novo registro `AWS-INTERCONNECT` (Verified) |
+| Microsoft — *Authentication for Microsoft Entra hybrid identity solutions* | Troca de PTA para PHS | Confere: manual, pelo Microsoft Entra Connect; M10-L02 corrigida |
+| AWS — *Security best practices in IAM* | Contagem de práticas | 14, como em M09-L03 |
+| CISA BOD 23-01 | Situação da diretiva | Nenhum registro de revogação localizado; M11-L07 mantida |
+
 ## Ações manuais pendentes (mantenedor)
 
 | Ação | Por quê |

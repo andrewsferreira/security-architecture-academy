@@ -1,0 +1,28 @@
+flowchart LR
+  accTitle: Comunicação segura entre workloads de ambientes diferentes
+  accDescr: Um serviço no datacenter chama uma API na nuvem. Cada workload tem uma identidade emitida por um provedor de identidade de workload, por exemplo um ID SPIFFE em certificado de curta duração. A chamada segue pela conexão privada, chega a um endpoint privado do serviço de destino, sem exposição à internet, e passa por um gateway de API ou proxy que exige TLS mútuo e verifica a identidade do chamador contra a política de autorização. O serviço de destino acessa serviços gerenciados de dados por endpoints privados — PrivateLink, Private Endpoint ou Private Service Connect — com sua própria identidade de nuvem. Logs de cada salto vão para o SIEM.
+
+  subgraph ONP["Datacenter"]
+    SVC["Serviço de conciliação<br/><small>identidade SPIFFE</small>"]
+  end
+  subgraph CLOUD["Nuvem"]
+    PE["Endpoint privado<br/><small>sem exposição à internet</small>"]
+    GW{{"Gateway de API / proxy<br/><small>mTLS · autorização<br/>por identidade</small>"}}
+    API["API de pagamentos<br/><small>identidade de nuvem</small>"]
+    DATA[("Serviço de dados<br/>gerenciado")]
+    PEP["Endpoint privado<br/>do serviço de dados"]
+    PE --> GW --> API --> PEP --> DATA
+  end
+  IDP["Emissor de identidade<br/>de workload<br/><small>certificados curtos</small>"]
+  SIEM["SIEM"]
+
+  SVC -- "conexão privada" --> PE
+  IDP -.-> SVC & API
+  GW -.-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class ONP,CLOUD zone
+  class PE,GW,PEP,SIEM control
+  class IDP,SVC,API identity

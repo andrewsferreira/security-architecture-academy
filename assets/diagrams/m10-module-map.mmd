@@ -1,0 +1,23 @@
+flowchart LR
+  accTitle: Mapa do Módulo 10
+  accDescr: O módulo tem duas trilhas que se encontram no fim. Na trilha Azure, a primeira aula trata do Well-Architected, do Cloud Adoption Framework e das Azure Landing Zones; a segunda, do Microsoft Entra ID e da identidade híbrida; a terceira, de Defender for Cloud, Azure Policy e Azure Arc. Na trilha Google Cloud, a quarta aula trata do Well-Architected Framework do Google Cloud e da hierarquia de recursos, e a quinta do IAM, da Organization Policy e do Security Command Center. A sexta aula compara AWS, Azure e Google Cloud, e a sétima mapeia o conteúdo para o exame SC-100. A quarta aula também depende da primeira, que apresenta a landing zone do Azure usada como comparação. O módulo prepara o Módulo 11, de ambientes híbridos e multicloud.
+
+  subgraph AZ["Trilha Azure"]
+    L01["Aula 01 · WAF, CAF e<br/>Azure Landing Zones"] --> L02["Aula 02 · Entra ID e<br/>identidade híbrida"]
+    L01 --> L03["Aula 03 · Defender for Cloud,<br/>Azure Policy e Arc"]
+  end
+  subgraph GC["Trilha Google Cloud"]
+    L04["Aula 04 · Well-Architected<br/>e hierarquia"] --> L05["Aula 05 · IAM, Org Policy<br/>e SCC"]
+  end
+  L01 --> L04
+  L02 --> L06["Aula 06 · Equivalências<br/>AWS · Azure · GCP"]
+  L03 --> L06
+  L05 --> L06
+  L02 --> L07["Aula 07 · Mapeamento<br/>SC-100"]
+  L03 --> L07
+  L06 --> M11(["Módulo 11 — Hybrid &<br/>Multicloud Security Architecture"])
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class AZ,GC zone
+  class M11 control

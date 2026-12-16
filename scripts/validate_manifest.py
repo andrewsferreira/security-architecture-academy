@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from _common import ROOT, STATUSES, Report, exit_with, load_config, load_manifest, nav_files, read_front_matter
+from _common import HUMAN_REVIEW, ROOT, STATUSES, Report, exit_with, load_config, load_manifest, nav_files, read_front_matter
 
 MODULE_ID_RE = re.compile(r"^M(\d{2})$")
 COMPLEMENT_ID_RE = re.compile(r"^C(\d{2})$")
@@ -95,11 +95,17 @@ class Validator:
         if status in {"in-review", "published"} and PLACEHOLDER_RE.search(body):
             self.err(f"{where}: docs/{rel} contém marcadores de rascunho (TODO/TBD/{{{{…}}}})")
 
+    def check_human_review(self) -> None:
+        """Alcance da revisão humana: ausente (formato até a R3) ou um dos valores conhecidos."""
+        for rel in self.m.get("releases") or []:
+            if rel.get("human_review", HUMAN_REVIEW[0]) not in HUMAN_REVIEW:
+                self.err(f"release {rel.get('id')}: human_review deve ser um de {', '.join(HUMAN_REVIEW)}")
+
     def check_published_meta(self, where: str, item: dict[str, Any]) -> None:
         if item.get("status") != "published":
             return
-        if not item.get("reviewed_by"):
-            self.err(f"{where}: item publicado exige reviewed_by")
+        if not item.get("reviewed_by") and not item.get("approved_by"):
+            self.err(f"{where}: item publicado exige reviewed_by (revisão individual) ou approved_by (aprovação da release)")
         if not isinstance(item.get("published_on"), dt.date):
             self.err(f"{where}: item publicado exige published_on (AAAA-MM-DD)")
 
@@ -253,6 +259,13 @@ class Validator:
                 self.check_published_meta(where, item)
                 if rel and status != "planned":
                     self.check_page(where, rel, iid, status, ("title", "description"))
+                example = item.get("example")
+                if example is not None:
+                    if key != "artifacts" or not isinstance(example, dict) or not example.get("label") \
+                            or not example.get("path"):
+                        self.err(f"{where}: example só vale para artefatos e exige label e path")
+                    elif status != "planned" and not (self.docs / str(example["path"]).partition("#")[0]).is_file():
+                        self.err(f"{where}: exemplo não encontrado: docs/{example['path']}")
                 answers = item.get("answers")
                 if key == "assessments" and status != "planned":
                     if not answers:
@@ -410,6 +423,7 @@ class Validator:
 
     def run(self) -> Report:
         self.check_header()
+        self.check_human_review()
         graph = self.check_units("modules", "module")
         graph.update(self.check_units("complements", "complement"))
         self.check_graph(graph)

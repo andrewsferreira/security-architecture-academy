@@ -1,0 +1,36 @@
+flowchart LR
+  accTitle: DNS híbrido com namespaces separados e encaminhamento condicional
+  accDescr: Cada ambiente é autoritativo por um subdomínio próprio. O DNS corporativo responde por corp.example.com e tem encaminhadores condicionais para aws.example.com, azure.example.com e gcp.example.com, apontando para os endpoints de entrada de cada nuvem — Route 53 Resolver inbound endpoint, Azure DNS Private Resolver inbound endpoint e política de servidor de entrada do Cloud DNS. No sentido contrário, cada nuvem tem regras de encaminhamento para corp.example.com através de endpoints de saída — Route 53 Resolver outbound endpoint com regras compartilhadas, DNS Private Resolver outbound endpoint com ruleset e zona de encaminhamento do Cloud DNS na VPC hub. Todo o tráfego DNS passa pelas conexões privadas, e o log de consultas de cada resolvedor vai para o SIEM.
+
+  subgraph ONP["On-premises"]
+    CDNS["DNS corporativo<br/><small>autoritativo: corp.example.com<br/>encaminhadores condicionais</small>"]
+  end
+  subgraph AWS["AWS"]
+    R53I["Resolver inbound"]
+    R53O["Resolver outbound<br/><small>regras compartilhadas</small>"]
+    PHZ["Zona privada<br/><small>aws.example.com</small>"]
+  end
+  subgraph AZ["Azure"]
+    PRI["Private Resolver inbound"]
+    PRO["Private Resolver outbound<br/><small>ruleset</small>"]
+    APZ["Zona privada<br/><small>azure.example.com</small>"]
+  end
+  subgraph GC["Google Cloud"]
+    GIN["Política de entrada"]
+    GFZ["Zona de encaminhamento<br/><small>VPC hub</small>"]
+    GPZ["Zona privada<br/><small>gcp.example.com</small>"]
+  end
+  SIEM["SIEM<br/><small>logs de consultas</small>"]
+
+  CDNS -- "aws.example.com" --> R53I --> PHZ
+  CDNS -- "azure.example.com" --> PRI --> APZ
+  CDNS -- "gcp.example.com" --> GIN --> GPZ
+  R53O -- "corp.example.com" --> CDNS
+  PRO -- "corp.example.com" --> CDNS
+  GFZ -- "corp.example.com" --> CDNS
+  AWS & AZ & GC -.-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class ONP,AWS,AZ,GC zone
+  class CDNS,SIEM control

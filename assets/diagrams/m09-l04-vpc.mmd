@@ -1,0 +1,35 @@
+flowchart LR
+  accTitle: VPC de workload com camadas e endpoints
+  accDescr: Uma VPC de workload em duas zonas de disponibilidade tem três camadas de sub-redes. Na camada pública fica apenas o balanceador de carga, protegido por WAF. Na camada de aplicação ficam as instâncias ou containers, cujo security group só aceita tráfego do security group do balanceador. Na camada de dados fica o banco gerenciado, cujo security group só aceita a porta do banco a partir do security group da aplicação. NACLs por sub-rede servem como defesa em profundidade. O acesso a serviços AWS como S3, KMS e Secrets Manager passa por VPC endpoints com políticas de endpoint. A saída para a internet e para on-premises passa pelo Transit Gateway até a VPC de inspeção na conta Network. VPC Flow Logs registram o tráfego.
+
+  INET(["Internet"])
+  subgraph VPC["VPC de workload — duas AZs"]
+    subgraph PUB["Sub-redes públicas"]
+      ALB["ALB + WAF<br/><small>sg-alb: 443 da internet</small>"]
+    end
+    subgraph APP["Sub-redes de aplicação"]
+      AP["App<br/><small>sg-app: 8443 só de sg-alb</small>"]
+    end
+    subgraph DATA["Sub-redes de dados"]
+      DB[("Banco gerenciado<br/><small>sg-db: 5432 só de sg-app</small>")]
+    end
+    EP["VPC endpoints<br/><small>S3 · KMS · Secrets Manager ·<br/>políticas de endpoint</small>"]
+    FL["VPC Flow Logs"]
+  end
+  TGW{{"Transit Gateway"}}
+  INSP["VPC de inspeção<br/><small>conta Network ·<br/>Network Firewall · NAT</small>"]
+  ONP(["On-premises"])
+
+  INET --> ALB --> AP --> DB
+  AP --> EP
+  AP -- "saída" --> TGW --> INSP
+  INSP --> ONP
+  INSP --> INET
+  VPC -.-> FL
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class VPC,PUB,APP,DATA zone
+  class ALB,EP,INSP,TGW,FL control
+  class INET untrusted

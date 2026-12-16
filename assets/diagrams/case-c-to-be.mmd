@@ -1,0 +1,40 @@
+flowchart LR
+  accTitle: Arquitetura To-Be da Vértice Seguros
+  accDescr: O Entra ID passa a ser o provedor de identidade único: federado com o IAM Identity Center da organização AWS da Rumo por SAML e SCIM, com acesso condicional e PIM para administradores; o IdP da Rumo é desativado depois da migração. Uma política de segurança comum é escrita como requisitos lógicos, realizados por Azure Policy no Azure e por SCPs e AWS Config na AWS, com testes por requisito. O sistema legado de apólices expõe uma API de consulta no datacenter, chamada pelo aplicativo de sinistros com TLS mútuo e credenciais temporárias, pela conexão híbrida com rotas mínimas; o SFTP é desligado. O ExpressRoute recebe cifragem IPsec. O SIEM recebe eventos do datacenter, do Entra ID, do Azure e da AWS, normalizados em esquema comum. A postura das duas nuvens é consolidada no Defender for Cloud.
+
+  subgraph DC["Datacenter Vértice"]
+    AD["Active Directory"]
+    LEG["Sistema de apólices"]
+    API["API de consulta<br/><small>mTLS</small>"]
+    SIEM["SIEM<br/><small>esquema comum</small>"]
+  end
+  ENTRA["Entra ID<br/><small>IdP único · acesso condicional · PIM</small>"]
+  subgraph AZ["Azure — landing zone"]
+    DATA["Plataforma de dados"]
+    APPS["Apps internas"]
+  end
+  subgraph AWS["Organização AWS"]
+    IDC["IAM Identity Center"]
+    SIN["App de sinistros"]
+  end
+  POL["Política comum<br/><small>requisitos lógicos ·<br/>Azure Policy · SCP · Config</small>"]
+  DFC["Defender for Cloud<br/><small>postura Azure + AWS</small>"]
+  ER{{"ExpressRoute + IPsec"}}
+  VPN{{"2 VPNs IPsec<br/><small>rotas mínimas</small>"}}
+
+  AD -- "sincronização" --> ENTRA
+  ENTRA -.-> AZ
+  ENTRA -- "SAML · SCIM" --> IDC
+  DC --- ER --- AZ
+  DC --- VPN --- AWS
+  SIN --> VPN --> API --> LEG
+  POL -.-> AZ & AWS
+  DFC -.-> AZ & AWS
+  AZ & AWS & ENTRA -. "eventos" .-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class DC,AZ,AWS zone
+  class ER,VPN,API,POL,DFC,SIEM control
+  class AD,ENTRA,IDC identity

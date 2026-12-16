@@ -11,13 +11,17 @@ Os estudos de caso colocam o estudante no papel de arquiteto diante de uma deman
 
     Todas as organizações, pessoas e dados dos estudos de caso são fictícios. Nenhum caso usa informações de empresas reais.
 
+<!-- case-studies:start -->
+
 | Caso | Cenário | Módulos | Status |
 |:---|:---|:---|:---|
-| [**A — Datacenter tradicional**](case-a-meridiana/index.md) | Meridiana Distribuidora: Active Directory, rede plana, VPN sem MFA, risco de ransomware e renovação do seguro | Módulos 2, 5, 6 e 8 | <span class="saa-status saa-status--published">Published</span> |
-| **B — Migração para AWS** | Empresa em transformação digital modernizando aplicações, com landing zone, IAM, rede e logging | Módulos 9 e 11 | <span class="saa-status saa-status--planned">Planned</span> |
-| **C — Arquitetura híbrida** | Identidade on-premises, aplicações legadas, serviços em Azure e AWS e políticas corporativas comuns | Módulos 10 e 11 | <span class="saa-status saa-status--planned">Planned</span> |
-| **D — Grupo empresarial** | Holding com subsidiárias independentes, tecnologias heterogêneas e governança transversal | Módulo 16 | <span class="saa-status saa-status--planned">Planned</span> |
-| **E — Programa de Vulnerability Management** | Múltiplos ambientes, baixa cobertura de ativos, responsáveis difusos e priorização insuficiente | Módulo 14 | <span class="saa-status saa-status--planned">Planned</span> |
+| [**Caso A — Datacenter tradicional (Meridiana Distribuidora)**](case-a-meridiana/index.md) | Meridiana Distribuidora: Active Directory, rede plana, VPN sem MFA, risco de ransomware e renovação do seguro | Módulos 2, 5, 6 e 8 | <span class="saa-status saa-status--published">Published</span> |
+| [**Caso B — Migração para AWS (Ipê Educação)**](case-b-ipe/index.md) | Ipê Educação: saída de um colocation em doze meses, piloto em contas avulsas que expôs documentos de alunos, landing zone, identidade do pipeline, integração com o ERP e semana de provas | Módulos 9 e 11 | <span class="saa-status saa-status--published">Published</span> |
+| [**Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)**](case-c-vertice/index.md) | Vértice Seguros: AD e sistema de apólices legado no datacenter, Azure, insurtech adquirida na AWS com outro IdP, integração por SFTP com credencial fixa e uma política para todos os ambientes | Módulos 10 e 11 | <span class="saa-status saa-status--published">Published</span> |
+| **Caso D — Grupo empresarial com subsidiárias** | Holding com subsidiárias independentes, tecnologias heterogêneas e governança transversal | Módulo 16 | <span class="saa-status saa-status--planned">Planned</span> |
+| **Caso E — Programa corporativo de Vulnerability Management** | Múltiplos ambientes, baixa cobertura de ativos, responsáveis difusos e priorização insuficiente | Módulo 14 | <span class="saa-status saa-status--planned">Planned</span> |
+
+<!-- case-studies:end -->
 
 ## Estrutura de cada caso
 

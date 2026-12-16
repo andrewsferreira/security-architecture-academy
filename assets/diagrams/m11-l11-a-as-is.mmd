@@ -1,0 +1,26 @@
+flowchart LR
+  accTitle: Modelo A — Meridiana, datacenter estendido para a AWS (As-Is)
+  accDescr: O ERP e o WMS ficam no datacenter da Meridiana. O portal B2B foi migrado para uma conta AWS única, com o banco do portal sincronizado com o ERP por uma porta de banco aberta na VPN. A VPN tem um único túnel com rotas para toda a rede corporativa. Administradores usam usuários IAM com chaves de acesso. Os logs da AWS ficam na própria conta e não chegam ao SIEM do datacenter. O DNS do portal é resolvido por arquivos de hosts nos servidores do ERP.
+
+  subgraph DC["Datacenter Meridiana"]
+    ERP["ERP · WMS"]
+    SIEM["SIEM"]
+    AD["Active Directory"]
+  end
+  subgraph AWS["Conta AWS única"]
+    PORTAL["Portal B2B"]
+    DB[("Banco do portal")]
+    KEYS["Usuários IAM<br/><small>chaves de acesso</small>"]
+    LOGS["Logs locais"]
+  end
+  VPN{{"VPN — túnel único<br/><small>rotas para toda a rede</small>"}}
+  INET(["Clientes B2B"])
+
+  INET --> PORTAL --> DB
+  DB <-- "porta do banco aberta" --> VPN <--> ERP
+  KEYS -.-> PORTAL
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class DC,AWS zone
+  class VPN,KEYS,LOGS untrusted

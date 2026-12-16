@@ -21,7 +21,7 @@ from test_level1_matrices import exercise, letter, matrices
 
 MANIFEST = load_manifest()
 MODULES = {m["id"]: m for m in MANIFEST["modules"]}
-REVIEWED = ["M05", "M06", "M07", "M08"]
+REVIEWED = ["M05", "M06", "M07", "M08", "M09", "M10", "M11"]
 SECTIONS = (
     "Resumo", "Conceito", "Fundamentos técnicos", "Exemplo empresarial", "Arquitetura tradicional",
     "Controles e padrões relevantes", "Aplicabilidade", "Como especificar", "Trade-offs", "Como validar",
@@ -97,6 +97,20 @@ def test_recommendation_matches_matrix(lid, path):
     assert match, f"{lid}: recomendação sem alternativa identificada"
     assert match.group(1) in best or "empate" in section.lower(), (
         f"{lid}: recomenda {match.group(1)}, mas a matriz favorece {best}")
+
+
+@pytest.mark.parametrize("lid,path", LESSONS, ids=IDS)
+def test_exercise_has_assessment_block(lid, path):
+    """Objetivos, entrega e critérios antes da resolução; erros comuns ao fim dela (padrão desde a v0.3.0)."""
+    section = exercise(path.read_text(encoding="utf-8"))
+    question, solution = section.split('??? success "Resolução de referência"', 1)
+    for label in ("**Objetivos avaliados:**", "**Entrega esperada:**", "**Critérios de avaliação:**"):
+        assert question.count(label) == 1, f"{lid}: '{label}' ausente ou repetido antes da resolução"
+    criteria = question.split("**Critérios de avaliação:**", 1)[1]
+    assert len(re.findall(r"^- ", criteria, re.M)) >= 3, f"{lid}: menos de três critérios de avaliação"
+    assert solution.count("**Erros comuns:**") == 1, f"{lid}: erros comuns ausentes da resolução"
+    errors = solution.split("**Erros comuns:**", 1)[1]
+    assert len(re.findall(r"^    - ", errors, re.M)) >= 3, f"{lid}: menos de três erros comuns"
 
 
 def test_matrix_judgment_note_in_module_indexes():

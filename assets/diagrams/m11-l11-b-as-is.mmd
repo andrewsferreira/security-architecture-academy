@@ -1,0 +1,23 @@
+flowchart LR
+  accTitle: Modelo B — Lumen, nuvem primária com borda distribuída (As-Is)
+  accDescr: A Lumen tem vinte clínicas, cada uma com servidor local e equipamentos de imagem, ligadas ao datacenter por VPNs de internet. O portal do paciente e o prontuário estão em uma única assinatura Azure com vinte e três Owners. Um projeto de pesquisa no Google Cloud foi criado fora da organização por um pesquisador. As clínicas acessam o Azure passando pelo datacenter. Os servidores Linux das clínicas têm baselines diferentes e uma chave SSH compartilhada.
+
+  subgraph CLI["20 clínicas"]
+    SRV["Servidor local<br/><small>chave SSH compartilhada</small>"]
+    EQ["Equipamentos<br/>de imagem"]
+  end
+  DC["Datacenter<br/><small>AD · laudos</small>"]
+  subgraph AZ["Azure — assinatura única"]
+    PORT["Portal do paciente"]
+    PRONT["Prontuário"]
+    OWN["23 Owners"]
+  end
+  GCP["Projeto Google Cloud<br/><small>fora da organização</small>"]
+
+  CLI -- "VPN internet" --> DC -- "VPN" --> AZ
+  GCP -.- DC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  class CLI,AZ zone
+  class SRV,OWN,GCP untrusted

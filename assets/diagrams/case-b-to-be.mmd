@@ -1,0 +1,47 @@
+flowchart TB
+  accTitle: Arquitetura To-Be da Ipê Educação
+  accDescr: A Ipê passa a ter uma organização AWS com Security OU, contas Security Tooling e Log Archive, Infrastructure OU com a conta Network e Workloads OU com contas separadas para o ambiente virtual de aprendizagem e para o portal do aluno, em produção e não produção. As pessoas entram pelo IAM Identity Center federado ao Entra ID; o pipeline do GitHub assume papéis por federação OIDC. O ambiente virtual roda em containers com banco gerenciado, atrás de CDN e WAF, com escala para a semana de provas; os documentos dos alunos ficam em bucket privado, cifrado com chave gerenciada pela Ipê. O ERP acadêmico continua no colocation por 24 meses, junto com o Active Directory e o servidor que o sincroniza com o Entra ID, e é acessado por uma API de integração, por duas VPNs redundantes terminadas no Transit Gateway da conta Network, com rotas mínimas e inspeção. Logs e achados vão para a Log Archive e para o SIEM contratado. Backups ficam em conta separada, com cópia imutável em outra região.
+
+  subgraph ORG["Organização AWS"]
+    subgraph SEC["Security OU"]
+      ST["Security Tooling"]
+      LA["Log Archive"]
+      BK["Backup<br/><small>cópia imutável<br/>em outra região</small>"]
+    end
+    subgraph INF["Infrastructure OU"]
+      NET["Network<br/><small>Transit Gateway · inspeção</small>"]
+    end
+    subgraph WRK["Workloads OU"]
+      AVA["AVA prod<br/><small>containers · banco gerenciado</small>"]
+      PORT["Portal prod"]
+      DOCS[("Documentos<br/><small>privado · chave da Ipê</small>")]
+    end
+    IDC["IAM Identity Center"]
+  end
+  EDGE{{"CDN + WAF"}}
+  ENTRA["Entra ID"]
+  GH["GitHub Actions<br/><small>OIDC</small>"]
+  subgraph COLO["Colocation — 24 meses"]
+    API["API de integração"]
+    ERP["ERP acadêmico"]
+    AD["Active Directory<br/><small>e sincronização</small>"]
+  end
+  VPN{{"2 VPNs IPsec<br/><small>rotas mínimas</small>"}}
+  SIEM["SIEM contratado"]
+  ALU(["Alunos e professores"])
+
+  ALU --> EDGE --> AVA & PORT
+  AVA --> DOCS
+  PORT --> NET --> VPN --> API --> ERP
+  ENTRA -- "SAML · SCIM" --> IDC
+  AD -- "sincronização" --> ENTRA
+  GH -- "papel por OIDC" --> WRK
+  WRK -. "logs e achados" .-> LA -.-> SIEM
+  WRK -. "backups" .-> BK
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class ORG,SEC,INF,WRK,COLO zone
+  class ST,LA,BK,NET,EDGE,VPN control
+  class ENTRA,IDC,GH identity

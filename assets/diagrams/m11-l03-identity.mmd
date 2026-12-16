@@ -1,0 +1,21 @@
+flowchart LR
+  accTitle: Identidade federada entre Active Directory, Entra ID, AWS e Google Cloud
+  accDescr: O Active Directory é a fonte autoritativa de colaboradores, alimentado pelo RH. A sincronização leva usuários e grupos ao Microsoft Entra ID, que é o provedor de identidade corporativo, com acesso condicional e MFA resistente a phishing. O Entra ID federa com o IAM Identity Center da AWS por SAML e provisiona usuários e grupos por SCIM; e federa com o Google Cloud por SAML, com provisionamento para o Cloud Identity ou, alternativamente, por Workforce Identity Federation sem sincronização. Workloads não usam essa cadeia: usam identidades nativas de cada nuvem e federação de workload entre elas. Um acesso emergencial independente do IdP existe em cada nuvem.
+
+  HR(["RH"]) --> AD["Active Directory<br/><small>fonte autoritativa</small>"]
+  AD -- "sincronização" --> ENTRA["Microsoft Entra ID<br/><small>IdP corporativo ·<br/>acesso condicional</small>"]
+  ENTRA -- "SAML + SCIM" --> IDC["AWS IAM<br/>Identity Center"]
+  ENTRA -- "SAML + provisionamento" --> CI["Google Cloud Identity"]
+  ENTRA -. "alternativa:<br/>Workforce Identity Federation" .-> GCP["Google Cloud IAM"]
+  CI --> GCP
+  ENTRA --> AZR["Azure RBAC"]
+  BG["Acesso emergencial<br/><small>por nuvem, sem IdP</small>"]
+  BG -.-> IDC & AZR & GCP
+  WL["Workloads<br/><small>papéis · identidades gerenciadas ·<br/>contas de serviço · federação</small>"]
+
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b
+  class AD,ENTRA,IDC,CI,GCP,AZR,WL identity
+  class BG control
+  class HR actor

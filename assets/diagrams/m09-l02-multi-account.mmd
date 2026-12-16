@@ -1,0 +1,38 @@
+flowchart TB
+  accTitle: Estrutura multi-conta inspirada na AWS SRA
+  accDescr: A conta de gerenciamento da organização fica na raiz e não hospeda workloads. Abaixo há três unidades organizacionais. A Security OU contém a conta Security Tooling, administradora delegada dos serviços de segurança, e a conta Log Archive, que recebe os logs da organização. A Infrastructure OU contém a conta Network, com conectividade e inspeção, e a conta Shared Services, com serviços como diretório e IAM Identity Center delegado. A Workloads OU separa contas de produção e de não produção por aplicação. Uma Sandbox OU isola experimentos. SCPs e RCPs aplicadas às OUs definem o máximo de permissões. Os logs de todas as contas fluem para a Log Archive e os achados para a Security Tooling.
+
+  MGMT["Conta de gerenciamento<br/><small>Organizations · faturamento ·<br/>sem workloads</small>"]
+  subgraph SEC["Security OU"]
+    ST["Security Tooling<br/><small>admin. delegado de detecção</small>"]
+    LA["Log Archive<br/><small>trilha da organização ·<br/>Security Lake</small>"]
+  end
+  subgraph INF["Infrastructure OU"]
+    NET["Network<br/><small>Transit Gateway ·<br/>inspeção · DNS</small>"]
+    SS["Shared Services<br/><small>Identity Center delegado ·<br/>diretório</small>"]
+  end
+  subgraph WRK["Workloads OU"]
+    subgraph PRD["Prod OU"]
+      P1["App A — prod"]
+      P2["App B — prod"]
+    end
+    subgraph NPRD["NonProd OU"]
+      D1["App A — dev/teste"]
+    end
+  end
+  subgraph SBX["Sandbox OU"]
+    SB["Experimentos<br/><small>sem dados reais</small>"]
+  end
+  GR{{"SCPs e RCPs por OU<br/><small>máximo de permissões</small>"}}
+
+  MGMT --- GR
+  GR --> SEC & INF & WRK & SBX
+  WRK -. "logs e achados" .-> SEC
+  INF -. "logs e achados" .-> SEC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class SEC,INF,WRK,PRD,NPRD,SBX zone
+  class ST,LA,GR control
+  class SS identity

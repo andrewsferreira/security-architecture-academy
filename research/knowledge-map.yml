@@ -1,4 +1,4 @@
-# Mapa de conhecimento público gerado por scripts/export_release.py — escopo até R3.
+# Mapa de conhecimento público gerado por scripts/export_release.py — escopo até R4.
 schema_version: 1
 updated: 2026-10-23
 concepts:
@@ -203,6 +203,7 @@ concepts:
   consulted: false
   modules:
   - M07
+  - M11
   tier: professional
   learning_type: conceito
   application: Projetar decisões de acesso por recurso, avaliadas continuamente, com pontos de decisão e de aplicação explícitos.
@@ -214,6 +215,7 @@ concepts:
   consulted: false
   modules:
   - M07
+  - M11
   tier: architect
   learning_type: método
   application: Planejar a migração gradual de uma rede de perímetro para decisões de acesso por recurso, mantendo os dois modelos por um período.
@@ -373,6 +375,55 @@ concepts:
   application: Registrar decisões com contexto e consequências, substituindo em vez de editar decisões aceitas.
   limitations: Formato mínimo; não trata de governança de decisões em escala.
   examples: ADR-001 a ADR-003 do Caso A.
+- concept: Áreas de segurança de um workload em cloud (AWS)
+  ref: AWS-SECURITY-PILLAR
+  locator: Definition — sete áreas de boas práticas
+  consulted: true
+  modules:
+  - M09
+  - M11
+  tier: professional
+  learning_type: catálogo
+  application: Revisar um workload pelas sete áreas e pelo modelo de responsabilidade compartilhada.
+  limitations: Específico da AWS; termos e serviços não se transpõem diretamente a outros provedores.
+  examples: Revisão do portal B2B da Meridiana se migrado para a AWS.
+- concept: Checklist de revisão de segurança (Azure SE:01–SE:12)
+  ref: AZURE-WAF-SECURITY-CHECKLIST
+  locator: SE:01–SE:12
+  consulted: true
+  modules:
+  - M10
+  - M11
+  tier: professional
+  learning_type: prática
+  application: Conduzir uma revisão de desenho com itens verificáveis, de baseline a resposta a incidentes.
+  limitations: Específico do Azure; data da página (14/11/2023) anterior à última atualização do pilar.
+  examples: Exercício do M10 aplicando SE:04 (segmentação) e SE:05 (IAM) a uma landing zone.
+- concept: Fundação corporativa em cloud — hierarquia, identidade, rede, guardrails e logs
+  ref: GCP-ENTERPRISE-FOUNDATIONS
+  locator: Página principal do blueprint (Markdown oficial)
+  consulted: true
+  modules:
+  - M10
+  - M11
+  tier: architect
+  learning_type: estudo de caso
+  application: Comparar landing zones de provedores e derivar guardrails preventivos (políticas) e detectivos (monitoramento central).
+  limitations: Específico do Google Cloud; o código de referência exige conta e pode gerar custo.
+  examples: Comparação de landing zones AWS, Azure e Google Cloud no M11.
+- concept: Domínios de segurança em cloud (CSA)
+  ref: CSA-GUIDANCE-V5
+  locator: Doze domínios (lista da página oficial)
+  consulted: true
+  modules:
+  - M09
+  - M10
+  - M11
+  tier: professional
+  learning_type: catálogo
+  application: Usar os domínios como checklist neutro de provedor antes de ir à documentação específica.
+  limitations: Download sujeito a login; conteúdo dos domínios não lido nesta revisão.
+  examples: Matriz de cobertura dos módulos de cloud.
 - id: KC-R1-20
   concept: Segurança e confiabilidade como propriedades conjuntas
   ref: BOOK-GOOGLE-BSRS
@@ -428,6 +479,7 @@ concepts:
   modules:
   - M00
   - M05
+  - M11
   lessons:
   - M00-L02
   diagrams:
@@ -494,6 +546,7 @@ concepts:
   consulted: true
   modules:
   - M00
+  - M09
   lessons:
   - M00-L04
   tier: fundamental
@@ -524,6 +577,9 @@ concepts:
   consulted: true
   modules:
   - M00
+  - M09
+  - M10
+  - M11
   lessons:
   - M00-L06
   diagrams:
@@ -816,6 +872,8 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M09
+  - M10
   lessons:
   - M03-L02
   - M03-L03
@@ -907,6 +965,7 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M09
   lessons:
   - M03-L05
   tier: professional
@@ -1380,6 +1439,7 @@ concepts:
   consulted: true
   modules:
   - M06
+  - M11
   lessons:
   - M06-L05
   - M06-L09
@@ -1397,6 +1457,9 @@ concepts:
   consulted: true
   modules:
   - M06
+  - M09
+  - M10
+  - M11
   lessons:
   - M06-L07
   diagrams:
@@ -1559,6 +1622,7 @@ concepts:
   consulted: true
   modules:
   - M07
+  - M11
   lessons:
   - M07-L07
   diagrams:
@@ -1702,6 +1766,7 @@ concepts:
   consulted: true
   modules:
   - M08
+  - M11
   lessons:
   - M08-L07
   diagrams:
@@ -1711,3 +1776,500 @@ concepts:
   application: Modernizar em etapas com fachada de autenticação moderna e marcos de segurança.
   limitations: Exige identificar costuras no sistema legado.
   examples: Portal de fornecedores e ERP antigo da Meridiana.
+- id: KC-M09-01
+  concept: Responsabilidade compartilhada — segurança da nuvem e na nuvem; controles herdados, compartilhados e específicos
+  ref: AWS-SHARED-RESPONSIBILITY
+  locator: Página única
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L01
+  diagrams:
+  - m09-l01-shared-responsibility
+  tier: fundamental
+  learning_type: conceito
+  application: Matriz de responsabilidades por serviço e por controle, com evidência de cada lado.
+  limitations: Página genérica; a responsabilidade exata está na documentação de segurança de cada serviço.
+  examples: Aurora monta a matriz para a avaliação PCI.
+- id: KC-M09-02
+  concept: Sete princípios de design do pilar de segurança do Well-Architected
+  ref: AWS-WA-SECURITY-DESIGN
+  locator: Página sec-design
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L01
+  diagrams: []
+  tier: fundamental
+  learning_type: princípio
+  application: Converter cada princípio em pergunta verificável de revisão de arquitetura.
+  limitations: Boas práticas do provedor, não obrigação normativa.
+  examples: Pergunta sobre credenciais de longa duração em revisão de workload.
+- id: KC-M09-03
+  concept: Estrutura multi-conta da AWS SRA e administração delegada
+  ref: AWS-SRA
+  locator: Architecture; Security Tooling account
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L02
+  - M09-L07
+  diagrams:
+  - m09-l02-multi-account
+  - m09-l07-to-be
+  tier: professional
+  learning_type: padrão
+  application: Desenhar OUs e contas de segurança, infraestrutura e workloads, registrando desvios.
+  limitations: Referência a adaptar; documento vivo.
+  examples: Organização da Aurora com OU PCI.
+- id: KC-M09-04
+  concept: SCPs e RCPs como teto de permissões que não concede acesso
+  ref: AWS-ORG-SCP
+  locator: Página de SCPs; página de RCPs (AWS-ORG-RCP)
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L02
+  - M09-L03
+  diagrams:
+  - m09-l03-policy-evaluation
+  tier: professional
+  learning_type: mecanismo
+  application: Proteger invariantes da organização, como a trilha e os serviços de detecção.
+  limitations: Não afetam a conta de gerenciamento nem service-linked roles; RCPs cobrem lista limitada de serviços.
+  examples: SCP que impede parar a trilha da organização.
+- id: KC-M09-05
+  concept: Avaliação de políticas — união na mesma conta, interseção com limites, duas contas no acesso entre contas
+  ref: AWS-IAM-POLICY-EVALUATION
+  locator: Policy evaluation logic; Cross-account policy evaluation logic
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L03
+  diagrams:
+  - m09-l03-policy-evaluation
+  tier: professional
+  learning_type: mecanismo
+  application: Diagnosticar acessos inesperados e projetar acesso entre contas.
+  limitations: A figura do curso é simplificada; casos específicos estão na documentação.
+  examples: Parceiro da Aurora lendo arquivos de conciliação por papel entre contas.
+- id: KC-M09-06
+  concept: Acesso da força de trabalho com IAM Identity Center e permission sets
+  ref: AWS-IAM-IDENTITY-CENTER
+  locator: What is IAM Identity Center
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L03
+  diagrams:
+  - m09-l03-identity-center
+  tier: professional
+  learning_type: padrão
+  application: Federar o IdP corporativo e atribuir permission sets por grupo e conta.
+  limitations: IdP passa a ser dependência crítica; exige acesso emergencial.
+  examples: Fim dos usuários IAM de pessoas na Aurora.
+- id: KC-M09-07
+  concept: Security groups stateful como controle principal e NACLs stateless como defesa adicional
+  ref: AWS-VPC-INFRA-SECURITY
+  locator: Infrastructure security in Amazon VPC
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L04
+  diagrams:
+  - m09-l04-vpc
+  tier: professional
+  learning_type: mecanismo
+  application: Encadear security groups por referência entre camadas.
+  limitations: Não inspecionam conteúdo.
+  examples: Banco aceitando apenas o security group da aplicação.
+- id: KC-M09-08
+  concept: Políticas de endpoint de VPC — camada adicional, acesso total por padrão
+  ref: AWS-VPC-ENDPOINT-POLICIES
+  locator: Control access to VPC endpoints using endpoint policies
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L04
+  diagrams:
+  - m09-l04-vpc
+  tier: professional
+  learning_type: mecanismo
+  application: Restringir o endpoint de S3 a recursos da organização.
+  limitations: Não substitui políticas de identidade e de recurso.
+  examples: Endpoint de S3 do ambiente de cartão da Aurora.
+- id: KC-M09-09
+  concept: Política de chave KMS como controle principal e cifragem envelope
+  ref: AWS-KMS
+  locator: Key policies; Cryptography essentials; GenerateDataKey
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L05
+  diagrams:
+  - m09-l05-envelope
+  tier: professional
+  learning_type: mecanismo
+  application: Separar administração e uso da chave e cifrar volumes grandes localmente.
+  limitations: Cifragem não protege contra quem tem permissão legítima de decifrar.
+  examples: Chaves por classificação no ambiente de cartão.
+- id: KC-M09-10
+  concept: Segredos obtidos em tempo de execução e rotacionados
+  ref: AWS-SECRETS-MANAGER
+  locator: What is AWS Secrets Manager; Rotate secrets
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L05
+  diagrams:
+  - m09-l05-envelope
+  tier: professional
+  learning_type: padrão
+  application: Retirar credenciais de banco e de terceiros do código.
+  limitations: Credenciais AWS de workloads devem usar papéis, não segredos.
+  examples: Credencial do banco de pagamentos com rotação gerenciada.
+- id: KC-M09-11
+  concept: Trilha da organização protegida contra alteração pelas contas-membro
+  ref: AWS-CLOUDTRAIL-ORG-TRAIL
+  locator: Creating a trail for an organization
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L06
+  diagrams:
+  - m09-l06-detection
+  tier: professional
+  learning_type: mecanismo
+  application: Centralizar o registro na conta Log Archive.
+  limitations: Eventos de dados exigem configuração e têm custo.
+  examples: Trilha da Aurora após a migração.
+- id: KC-M09-12
+  concept: Fontes fundamentais e planos de proteção do GuardDuty
+  ref: AWS-GUARDDUTY
+  locator: What is Amazon GuardDuty
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L06
+  diagrams:
+  - m09-l06-detection
+  tier: professional
+  learning_type: mecanismo
+  application: Detecção de ameaças sem agentes em todas as contas e regiões.
+  limitations: Cobre a AWS; correlação com IdP e datacenter exige SIEM.
+  examples: Prioridade de habilitação da Meridiana.
+- id: KC-M09-13
+  concept: Correlação de achados e exposições no novo Security Hub com OCSF
+  ref: AWS-SECURITY-HUB-GA-2025
+  locator: Post de 02/12/2025
+  consulted: true
+  modules:
+  - M09
+  lessons:
+  - M09-L06
+  diagrams:
+  - m09-l06-detection
+  tier: professional
+  learning_type: mecanismo
+  application: Priorizar achados por exposição em vez de severidade nominal.
+  limitations: Serviço recente; recursos podem mudar.
+  examples: Bucket exposto com dados pessoais na Aurora.
+- id: KC-M09-14
+  concept: Direct Connect sem cifragem por padrão; MACsec e VPN sobre Direct Connect
+  ref: AWS-DX-ENCRYPTION
+  locator: Encryption in transit in AWS Direct Connect
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L07
+  diagrams:
+  - m09-l07-to-be
+  tier: architect
+  learning_type: mecanismo
+  application: Exigir cifragem no link híbrido para dados regulados.
+  limitations: MACsec documentado cifra até o local do Direct Connect.
+  examples: Decisão de conectividade da Aurora em duas fases.
+- id: KC-M09-15
+  concept: DNS híbrido com endpoints de entrada e saída e regras por domínio
+  ref: AWS-ROUTE53-RESOLVER
+  locator: What is Route 53 VPC Resolver
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L07
+  diagrams:
+  - m09-l07-to-be
+  tier: architect
+  learning_type: padrão
+  application: Resolver nomes nos dois sentidos encaminhando apenas os domínios necessários.
+  limitations: Exige conectividade privada e DNS corporativo com encaminhamento condicional.
+  examples: Resolver endpoints na conta Network da Aurora.
+- id: KC-M09-16
+  concept: Credenciais temporárias para workloads fora da AWS com certificados X.509
+  ref: AWS-IAM-ROLES-ANYWHERE
+  locator: What is IAM Roles Anywhere
+  consulted: true
+  modules:
+  - M09
+  - M11
+  lessons:
+  - M09-L07
+  diagrams:
+  - m09-l07-to-be
+  tier: architect
+  learning_type: mecanismo
+  application: Eliminar chaves de acesso em servidores on-premises.
+  limitations: Fronteira de confiança é a conta, salvo condições na política de confiança.
+  examples: Job de conciliação on-premises da Aurora.
+- id: KC-M10-01
+  concept: Platform e workload landing zones no Azure
+  ref: AZURE-LANDING-ZONE
+  locator: What is an Azure landing zone
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L01
+  diagrams:
+  - m10-l01-alz-hierarchy
+  tier: professional
+  learning_type: padrão
+  application: Separar a base compartilhada dos ambientes dos workloads, com vending de assinaturas.
+  limitations: Orientação do fornecedor; desvios devem ser registrados.
+  examples: Lumen sai da assinatura única para a landing zone.
+- id: KC-M10-02
+  concept: Hierarquia rasa de management groups; ambientes como assinaturas
+  ref: AZURE-LZ-MANAGEMENT-GROUPS
+  locator: Resource organization — management groups
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L01
+  - M10-L06
+  diagrams:
+  - m10-l01-alz-hierarchy
+  - m10-l06-hierarchies
+  tier: professional
+  learning_type: padrão
+  application: Desenhar Platform, Landing zones, Sandboxes e Decommissioned sem grupos por ambiente.
+  limitations: Recomendações podem mudar com a evolução do CAF.
+  examples: Atribuição de Owner herdada descoberta na Aurora.
+- id: KC-M10-03
+  concept: Cinco princípios e doze recomendações do pilar de segurança do Azure Well-Architected
+  ref: AZURE-WAF-SECURITY-CHECKLIST
+  locator: SE:01 a SE:12
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L01
+  diagrams: []
+  tier: professional
+  learning_type: princípio
+  application: Revisão de workloads com checklist verificável.
+  limitations: Boas práticas do fornecedor, não obrigação normativa.
+  examples: Revisão do serviço de agendamento da Lumen.
+- id: KC-M10-04
+  concept: Acesso condicional como motor de políticas de Zero Trust
+  ref: MS-ENTRA-CONDITIONAL-ACCESS
+  locator: What is Conditional Access
+  consulted: true
+  modules:
+  - M10
+  - M07
+  lessons:
+  - M10-L02
+  diagrams:
+  - m10-l02-entra-hybrid
+  tier: professional
+  learning_type: mecanismo
+  application: Políticas por persona com sinais, decisões e exceções registradas.
+  limitations: Aplicado após o primeiro fator; políticas de risco exigem P2.
+  examples: Conjunto base de políticas da Aurora.
+- id: KC-M10-05
+  concept: Acesso privilegiado just-in-time com PIM
+  ref: MS-ENTRA-PIM
+  locator: What is PIM
+  consulted: true
+  modules:
+  - M10
+  - M06
+  lessons:
+  - M10-L02
+  diagrams:
+  - m10-l02-entra-hybrid
+  tier: professional
+  learning_type: mecanismo
+  application: Papéis elegíveis com aprovação, MFA na ativação e revisões.
+  limitations: Não substitui contas de emergência.
+  examples: Fornecedor de prontuário da Lumen.
+- id: KC-M10-06
+  concept: Azure RBAC aditivo com escopo herdado e deny assignments
+  ref: AZURE-RBAC-OVERVIEW
+  locator: What is Azure RBAC
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L02
+  - M10-L06
+  diagrams:
+  - m10-l06-hierarchies
+  tier: professional
+  learning_type: mecanismo
+  application: Conceder no menor escopo; usar negação para invariantes.
+  limitations: Atribuições amplas no alto da hierarquia não são restringidas abaixo.
+  examples: Owner herdado de management group.
+- id: KC-M10-07
+  concept: Efeitos de Azure Policy e ordem de avaliação
+  ref: AZURE-POLICY-EFFECTS
+  locator: Effect basics
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L03
+  diagrams:
+  - m10-l03-governance-posture
+  tier: professional
+  learning_type: mecanismo
+  application: Escolher deny, audit, modify, deployIfNotExists ou denyAction por requisito.
+  limitations: Não corrige recursos existentes sem tarefa de remediação.
+  examples: Quatro requisitos da Aurora.
+- id: KC-M10-08
+  concept: Governança de recursos fora do Azure com Azure Arc
+  ref: AZURE-ARC-OVERVIEW
+  locator: Azure Arc overview
+  consulted: true
+  modules:
+  - M10
+  - M11
+  lessons:
+  - M10-L03
+  diagrams:
+  - m10-l03-governance-posture
+  tier: professional
+  learning_type: mecanismo
+  application: Mesmas políticas, RBAC e ferramentas para servidores on-premises.
+  limitations: Serviços usados nos recursos com Arc são cobrados à parte.
+  examples: 140 servidores Linux da Lumen.
+- id: KC-M10-09
+  concept: CNAPP com CSPM, DevSecOps e CWPP; cobertura multicloud
+  ref: MS-DEFENDER-FOR-CLOUD
+  locator: What is Defender for Cloud
+  consulted: true
+  modules:
+  - M10
+  - M11
+  lessons:
+  - M10-L03
+  - M10-L06
+  diagrams:
+  - m10-l03-governance-posture
+  tier: professional
+  learning_type: mecanismo
+  application: Postura e proteção de workloads em Azure, AWS, Google Cloud e on-premises.
+  limitations: Cobertura varia por plano e por nuvem.
+  examples: Postura multicloud da Lumen.
+- id: KC-M10-10
+  concept: Hierarquia do Google Cloud com herança de políticas
+  ref: GCP-RESOURCE-HIERARCHY
+  locator: Resource hierarchy
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L04
+  - M10-L06
+  diagrams:
+  - m10-l04-gcp-hierarchy
+  - m10-l06-hierarchies
+  tier: professional
+  learning_type: conceito
+  application: Pastas por política e delegação; concessões no alto restritas.
+  limitations: Herança por união dificulta retirar acesso abaixo.
+  examples: Analytics da Meridiana trazido para a organização.
+- id: KC-M10-11
+  concept: Políticas de permissão, negação e principal access boundary no IAM do Google Cloud
+  ref: GCP-IAM-OVERVIEW
+  locator: IAM overview
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L05
+  diagrams:
+  - m10-l05-gcp-layers
+  tier: professional
+  learning_type: mecanismo
+  application: Combinar concessões com negações e limites de elegibilidade.
+  limitations: API eventualmente consistente.
+  examples: Parceiro acadêmico da Lumen.
+- id: KC-M10-12
+  concept: Organization Policy controla o quê; IAM controla quem
+  ref: GCP-ORG-POLICY
+  locator: Organization Policy Service
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L05
+  diagrams:
+  - m10-l05-gcp-layers
+  tier: professional
+  learning_type: mecanismo
+  application: Restrições de localização, domínio e chaves com dry-run antes de aplicar.
+  limitations: Normalmente não retroativa.
+  examples: Compartilhamento restrito por domínio na Meridiana.
+- id: KC-M10-13
+  concept: Perímetros de serviço contra exfiltração em serviços gerenciados
+  ref: GCP-VPC-SC
+  locator: Overview of VPC Service Controls
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L05
+  diagrams:
+  - m10-l05-gcp-layers
+  tier: professional
+  learning_type: mecanismo
+  application: Proteger BigQuery e Cloud Storage com níveis de acesso e regras explícitas.
+  limitations: Integrações legítimas exigem regras de entrada e saída.
+  examples: BigQuery de clientes da Meridiana.
+- id: KC-M10-14
+  concept: Grupos de habilidades do SC-100
+  ref: MS-SC100-GUIDE
+  locator: Skills measured as of October 21, 2026
+  consulted: true
+  modules:
+  - M10
+  lessons:
+  - M10-L07
+  diagrams:
+  - m10-l07-sc100
+  tier: architect
+  learning_type: referência
+  application: Autoavaliação e plano de estudo.
+  limitations: Guia muda com frequência; mapeamento é do curso.
+  examples: Plano de estudo de uma arquiteta da Aurora.

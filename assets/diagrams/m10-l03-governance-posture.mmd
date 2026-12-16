@@ -1,0 +1,21 @@
+flowchart LR
+  accTitle: Governança e postura com Azure Policy, Azure Arc e Defender for Cloud
+  accDescr: Azure Policy é atribuída nos management groups e aplicada às assinaturas do Azure e, por meio do Azure Arc, a servidores on-premises e de outras nuvens e a clusters Kubernetes externos projetados no Azure Resource Manager. Os efeitos deny impedem configurações proibidas, os efeitos audit e auditIfNotExists registram desvios e os efeitos modify e deployIfNotExists corrigem ou completam configurações. O Microsoft Defender for Cloud avalia a postura com o Microsoft cloud security benchmark em Azure, AWS e Google Cloud, calcula o secure score, aplica planos de proteção de workloads e, no plano Defender CSPM, analisa caminhos de ataque. Recomendações e alertas seguem para o SIEM e para os donos dos workloads.
+
+  subgraph SCOPE["Escopos"]
+    AZS["Assinaturas Azure"]
+    ARC["Recursos via Azure Arc<br/><small>servidores on-premises ·<br/>Kubernetes externo</small>"]
+    MC["Contas AWS e<br/>projetos Google Cloud<br/><small>conectores</small>"]
+  end
+  POL{{"Azure Policy<br/><small>deny · audit ·<br/>modify · deployIfNotExists</small>"}}
+  DFC["Defender for Cloud<br/><small>MCSB · secure score ·<br/>CWP · attack paths</small>"]
+  SIEM["SIEM e donos<br/>dos workloads"]
+
+  POL --> AZS & ARC
+  DFC -.-> AZS & ARC & MC
+  DFC --> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class SCOPE zone
+  class POL,DFC,SIEM control

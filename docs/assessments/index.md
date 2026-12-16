@@ -9,18 +9,22 @@ As avaliações verificam **competências**, não memorização. Elas pedem que 
 
 ## Tipos de avaliação
 
+<!-- assessments:start -->
+
 | Avaliação | Quando | Objetivo | Status |
 |:---|:---|:---|:---|
-| [Diagnóstica de fundamentos](diagnostic-fundamentals.md) | Antes do Módulo 2 | Identificar lacunas do Módulo Inicial e do Módulo 1 | <span class="saa-status saa-status--published">Published</span> |
+| [Avaliação diagnóstica de fundamentos](diagnostic-fundamentals.md) | Antes do Módulo 2 | Identificar lacunas do Módulo Inicial e do Módulo 1 | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação do Módulo Inicial](m00-foundations.md) | Fim do Módulo Inicial | Infraestrutura, redes, segmentação e leitura de diagramas | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação do Módulo 1](m01-security-fundamentals.md) | Fim do Módulo 1 | Propriedades, princípios, criptografia, risco e modelos | <span class="saa-status saa-status--published">Published</span> |
-| [Avaliação do Módulo 2](m02-security-architecture.md) | Fim do Módulo 2 | Verificar o raciocínio arquitetural básico | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação integradora do Módulo Inicial ao Módulo 2](fundamentals-final.md) | Ao fim do Módulo 2 | Integrar Módulo Inicial, Módulo 1 e Módulo 2 em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
+| [Avaliação do Módulo 2](m02-security-architecture.md) | Fim do Módulo 2 | Verificar o raciocínio arquitetural básico | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação integradora do Nível 1](level-1-integrative.md) | Fim do Módulo 4 | Integrar governança, riscos, controles e threat modeling (Módulos 2, 3 e 4) em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
-| Avaliações dos demais módulos | Fim de cada módulo | Verificar o módulo na profundidade de suas aulas | <span class="saa-status saa-status--planned">Planned</span> |
-| [Avaliação intermediária](level-2-intermediate.md) | Fim do Módulo 8 | Integrar rede, identidade, Zero Trust, legados e recuperação (Módulos 5 a 8), com risco e threat modeling dos Módulos 3 e 4, em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
-| Final | Após o Nível 5 | Integrar o currículo em cenários executivos | <span class="saa-status saa-status--planned">Planned</span> |
-| Advanced assessment (English) | Trilha Advanced | Raciocínio no estilo CISSP/ISSAP, sem reproduzir questões oficiais | <span class="saa-status saa-status--planned">Planned</span> |
+| [Avaliação intermediária (Níveis 1 e 2)](level-2-intermediate.md) | Fim do Módulo 8 | Integrar rede, identidade, Zero Trust, legados e recuperação (Módulos 5 a 8), com risco e threat modeling dos Módulos 3 e 4, em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
+| [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](level-3-integrative.md) | Fim do Módulo 11 | Avaliação integradora do Nível 3: AWS, Azure, Google Cloud e arquitetura híbrida (Módulos 9 a 11) em um cenário empresarial, inclusive a decisão de adotar ou não mais uma nuvem | <span class="saa-status saa-status--published">Published</span> |
+
+<!-- assessments:end -->
+
+Estão planejadas a avaliação **final**, após o Nível 5, com cenários executivos, e a **avançada em inglês**, no estilo de raciocínio do CISSP e do ISSAP, sem reproduzir questões oficiais. Os módulos sem avaliação própria são verificados pelas avaliações integradoras e pelos estudos de caso.
 
 ## Formatos de questão
 
@@ -48,6 +52,7 @@ As avaliações verificam **competências**, não memorização. Elas pedem que 
 | Diagnóstica | 70% em cada seção |
 | De módulo | 70% no total e nenhuma questão dissertativa avaliada como *Insuficiente* |
 | Intermediária e final | 70% no total |
+| Integradora do Nível 3 | 70% no total, nenhuma tarefa *Insuficiente* e nenhum erro crítico |
 | Estudos de caso e projeto final | Nenhum critério *Insuficiente* na [rubrica](rubrics.md) |
 
 O resultado não é uma nota de certificação: é um **sinal de progresso**. Quem não atinge o mínimo recebe, no gabarito, a indicação das aulas a revisar.

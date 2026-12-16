@@ -1,0 +1,34 @@
+flowchart LR
+  accTitle: Acesso da força de trabalho com IAM Identity Center
+  accDescr: O usuário autentica no provedor de identidade corporativo com MFA resistente a phishing. O provedor federa com o IAM Identity Center por SAML e sincroniza usuários e grupos por SCIM. No Identity Center, grupos recebem permission sets atribuídos a contas específicas. Ao escolher conta e permission set, o usuário recebe credenciais temporárias de um papel gerado na conta de destino. Nenhum usuário IAM com chave de longa duração é criado. Os eventos de login e de uso do papel são registrados pelo CloudTrail.
+
+  U(["Colaborador"])
+  IDP["IdP corporativo<br/><small>MFA resistente a phishing ·<br/>acesso condicional</small>"]
+  subgraph IC["IAM Identity Center (instância de organização)"]
+    GRP["Grupos sincronizados<br/><small>SCIM</small>"]
+    PS["Permission sets<br/><small>ReadOnly · AppOperator ·<br/>NetworkAdmin</small>"]
+    ASG["Atribuições<br/><small>grupo × conta × permission set</small>"]
+    GRP --> ASG
+    PS --> ASG
+  end
+  subgraph ACC["Conta de destino"]
+    ROLE["Papel gerado<br/><small>credenciais temporárias</small>"]
+    RES["Recursos"]
+    ROLE --> RES
+  end
+  CT["CloudTrail"]
+
+  U --> IDP
+  IDP -- "SAML 2.0" --> IC
+  IDP -. "SCIM" .-> GRP
+  ASG --> ROLE
+  ROLE -. "eventos" .-> CT
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b
+  class IC,ACC zone
+  class IDP,GRP,PS,ASG,ROLE identity
+  class CT control
+  class U actor

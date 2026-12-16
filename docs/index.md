@@ -43,7 +43,7 @@ hide:
 
 !!! success "Disponível agora"
 
-    A Academy é disponibilizada progressivamente, por nível. Publicado: **v0.1.1 — Fundamentals Base, v0.2.1 — Fundamentals: conclusão do Nível 1, v0.3.0 — Nível 2: Arquiteturas de Infraestrutura**. Os níveis seguintes entram no portal somente depois de concluídos e revisados.
+    A Academy é disponibilizada progressivamente, por nível. Publicado: **v0.1.1 — Fundamentals Base, v0.2.1 — Fundamentals: conclusão do Nível 1, v0.3.0 — Nível 2: Arquiteturas de Infraestrutura, v0.4.0 — Nível 3: Arquitetura Cloud e Híbrida**. Os níveis seguintes entram no portal somente depois de concluídos e revisados.
 
 [Começar pelos Fundamentals](modules/00-foundations/01-computing-os-virtualization.md){ .md-button .md-button--primary }
 [Continuar no Professional](modules/05-network-security/index.md){ .md-button }
@@ -87,7 +87,7 @@ hide:
 
 **Módulos 9 a 11.** AWS, Azure, Google Cloud e a integração segura entre ambientes.
 
-<span class="saa-status saa-status--draft">Em desenvolvimento</span> <span class="saa-meta">v0.4.0</span>
+<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.4.0</span>
 
 </div>
 

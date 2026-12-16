@@ -1,17 +1,18 @@
 # Gerado por scripts/export_release.py — não editar. Verificado por scripts/verify_release_manifest.py.
 schema_version: 1
-release: R3
-version: 0.3.0
-tag: v0.3.0
+release: R4
+version: 0.4.0
+tag: v0.4.0
 kind: initial
-candidate: v0.3.0-rc2
-title: 'Release 3 — Nível 2: Arquiteturas de Infraestrutura'
+candidate: v0.4.0-rc5
+title: 'Release 4 — Nível 3: Arquitetura Cloud e Híbrida'
 mode: final
 status: approved
 levels:
 - n0
 - n1
 - n2
+- n3
 scope:
   modules:
   - id: M00
@@ -66,6 +67,27 @@ scope:
     - M05
     - M06
     - M07
+  - id: M09
+    title: AWS Security Architecture
+    status: published
+    prerequisites:
+    - M05
+    - M06
+  - id: M10
+    title: Azure e Google Cloud
+    status: published
+    prerequisites:
+    - M05
+    - M06
+    - M09
+  - id: M11
+    title: Hybrid & Multicloud Security Architecture
+    status: published
+    prerequisites:
+    - M06
+    - M07
+    - M08
+    - M10
   lessons:
   - id: M00-L01
     title: Computação, sistemas operacionais e virtualização
@@ -268,9 +290,90 @@ scope:
   - id: M08-L07
     title: Integração com ambientes modernos e modernização gradual
     status: published
+  - id: M09-L01
+    title: Security Pillar do Well-Architected e responsabilidade compartilhada
+    status: published
+  - id: M09-L02
+    title: AWS Organizations, multi-account, landing zones e Control Tower
+    status: published
+  - id: M09-L03
+    title: IAM e IAM Identity Center
+    status: published
+  - id: M09-L04
+    title: 'Rede: VPC, Security Groups, NACLs, roteamento e endpoints'
+    status: published
+  - id: M09-L05
+    title: 'Dados e segredos: AWS KMS e Secrets Manager'
+    status: published
+  - id: M09-L06
+    title: 'Detecção e governança: CloudTrail, Config, GuardDuty, Security Hub, Inspector e Macie'
+    status: published
+  - id: M09-L07
+    title: AWS Security Reference Architecture e integração com on-premises
+    status: published
+  - id: M10-L01
+    title: Azure Well-Architected, Cloud Adoption Framework e Azure Landing Zones
+    status: published
+  - id: M10-L02
+    title: Microsoft Entra ID e identidade híbrida
+    status: published
+  - id: M10-L03
+    title: Defender for Cloud, Azure Policy e Azure Arc
+    status: published
+  - id: M10-L04
+    title: 'Google Cloud: Well-Architected Framework e hierarquia de recursos'
+    status: published
+  - id: M10-L05
+    title: Google Cloud IAM, Organization Policy e Security Command Center
+    status: published
+  - id: M10-L06
+    title: Equivalências e particularidades entre AWS, Azure e Google Cloud
+    status: published
+  - id: M10-L07
+    title: Mapeamento para o Microsoft SC-100
+    status: published
+  - id: M11-L01
+    title: 'Conectividade híbrida: VPN site-to-site, AWS Direct Connect e Azure ExpressRoute'
+    status: published
+  - id: M11-L02
+    title: Arquitetura de DNS híbrido
+    status: published
+  - id: M11-L03
+    title: Identidade e federação entre Active Directory e provedores cloud
+    status: published
+  - id: M11-L04
+    title: Logs, observabilidade, SIEM e SOC multiambiente
+    status: published
+  - id: M11-L05
+    title: Segredos, certificados, criptografia e chaves distribuídos
+    status: published
+  - id: M11-L06
+    title: 'Políticas consistentes e postura: CSPM, CNAPP, CWPP, CIEM e DSPM'
+    status: published
+  - id: M11-L07
+    title: Asset discovery e inventário corporativo
+    status: published
+  - id: M11-L08
+    title: Backup, disaster recovery e continuidade em ambientes híbridos
+    status: published
+  - id: M11-L09
+    title: Comunicação segura entre workloads
+    status: published
+  - id: M11-L10
+    title: Responsabilidade compartilhada, soberania, latência e vendor lock-in
+    status: published
+  - id: M11-L11
+    title: 'Três modelos de referência híbridos: As-Is e To-Be'
+    status: published
   case_studies:
   - id: CS-A
     title: Caso A — Datacenter tradicional (Meridiana Distribuidora)
+    status: published
+  - id: CS-B
+    title: Caso B — Migração para AWS (Ipê Educação)
+    status: published
+  - id: CS-C
+    title: Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)
     status: published
   labs:
   - id: LAB-00
@@ -304,6 +407,9 @@ scope:
   - id: AS-MID
     title: Avaliação intermediária (Níveis 1 e 2)
     status: published
+  - id: AS-N3
+    title: Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud
+    status: published
   artifacts:
   - id: ART-ADR
     title: Architecture Decision Record
@@ -326,6 +432,9 @@ scope:
   - id: ART-RR
     title: Risk Register
     status: published
+  - id: ART-HSAB
+    title: Hybrid Security Architecture Blueprint
+    status: published
 diagrams:
 - architecture-decision-flow
 - architecture-overview
@@ -336,9 +445,15 @@ diagrams:
 - as-n1-as-is
 - as-n1-dfd
 - as-n1-to-be
+- as-n3-as-is
+- as-n3-to-be
 - assessment-m02-task1
 - case-a-as-is
 - case-a-to-be
+- case-b-as-is
+- case-b-to-be
+- case-c-as-is
+- case-c-to-be
 - control-lifecycle
 - hybrid-infrastructure
 - identity-access-flow
@@ -430,21 +545,115 @@ diagrams:
 - m08-l06-protocol-migration
 - m08-l07-strangler
 - m08-module-map
+- m09-l01-shared-responsibility
+- m09-l02-multi-account
+- m09-l03-identity-center
+- m09-l03-policy-evaluation
+- m09-l04-vpc
+- m09-l05-envelope
+- m09-l06-detection
+- m09-l07-as-is
+- m09-l07-to-be
+- m09-module-map
+- m10-l01-alz-hierarchy
+- m10-l02-entra-hybrid
+- m10-l03-governance-posture
+- m10-l04-gcp-hierarchy
+- m10-l05-gcp-layers
+- m10-l06-hierarchies
+- m10-l07-sc100
+- m10-module-map
+- m11-l01-connectivity
+- m11-l02-dns
+- m11-l03-identity
+- m11-l04-soc
+- m11-l05-keys
+- m11-l06-cnapp
+- m11-l07-inventory
+- m11-l08-dr
+- m11-l09-workloads
+- m11-l10-placement
+- m11-l11-a-as-is
+- m11-l11-a-to-be
+- m11-l11-b-as-is
+- m11-l11-b-to-be
+- m11-l11-c-as-is
+- m11-l11-c-to-be
+- m11-module-map
 - network-segmentation
 - research-traceability
 - risk-management-process
 - zero-trust-flow
 references:
 - ANPD-RES-15-2024
+- ANPD-RES-19-2024
+- ANPD-RES-32-2026
 - ARC42-ISO42010-SUMMARY
+- AWS-CLOUDTRAIL-ORG-TRAIL
+- AWS-CONFIG
+- AWS-CONTROL-TOWER
+- AWS-DATA-PERIMETER
 - AWS-DR-WHITEPAPER
+- AWS-DX-ENCRYPTION
+- AWS-DX-MACSEC
+- AWS-GUARDDUTY
+- AWS-GUARDDUTY-ORG-MEMBERS
+- AWS-IAM-BEST-PRACTICES
+- AWS-IAM-DISABLE-TEMP-PERMS
+- AWS-IAM-IDENTITY-CENTER
 - AWS-IAM-OIDC-ROLE
+- AWS-IAM-PERMISSIONS-BOUNDARIES
+- AWS-IAM-POLICY-EVALUATION
+- AWS-IAM-ROLES-ANYWHERE
+- AWS-IAM-THIRD-PARTY
+- AWS-IDC-ENTRA
+- AWS-INSPECTOR
+- AWS-INTERCONNECT
+- AWS-KMS
+- AWS-KMS-XKS
+- AWS-MACIE
 - AWS-MIGRATION-7RS
+- AWS-NETWORK-FIREWALL
+- AWS-NFW-BEST-PRACTICES
+- AWS-ORG-RCP
+- AWS-ORG-SCP
+- AWS-RDS-ENGINE-UPGRADES
+- AWS-ROUTE53-RESOLVER
+- AWS-S3-CLOUDTRAIL-LOGGING
+- AWS-SECRETS-MANAGER
+- AWS-SECURITY-HUB-CSPM
+- AWS-SECURITY-HUB-GA-2025
+- AWS-SECURITY-LAKE
 - AWS-SECURITY-PILLAR
+- AWS-SG-RULES
+- AWS-SHARED-RESPONSIBILITY
+- AWS-SITE-TO-SITE-VPN
 - AWS-SRA
+- AWS-TRAINING-SECURITY
+- AWS-TRANSIT-GATEWAY
+- AWS-VPC-ENDPOINT-POLICIES
+- AWS-VPC-INFRA-SECURITY
 - AWS-WA-RELIABILITY
 - AWS-WA-SECURITY-DESIGN
+- AZURE-ARC-MANAGED-IDENTITY
+- AZURE-ARC-OVERVIEW
+- AZURE-CAF-OVERVIEW
+- AZURE-DENY-ASSIGNMENTS
+- AZURE-DNS-PRIVATE-RESOLVER
+- AZURE-ER-ENCRYPTION
+- AZURE-EXPRESSROUTE
+- AZURE-LANDING-ZONE
+- AZURE-LZ-DESIGN-AREAS
+- AZURE-LZ-MANAGEMENT-GROUPS
+- AZURE-POLICY-DENYACTION
+- AZURE-POLICY-EFFECTS
+- AZURE-PRIVATE-LINK
+- AZURE-RBAC-OVERVIEW
+- AZURE-RESOURCE-GRAPH
 - AZURE-SECURITY-ARCH-PTBR
+- AZURE-SHARED-RESPONSIBILITY
+- AZURE-STORAGE-SHAREDKEY-PREVENT
+- AZURE-WAF-PILLARS
 - AZURE-WAF-SECURITY
 - AZURE-WAF-SECURITY-CHECKLIST
 - BEYONDCORP-2014
@@ -453,14 +662,34 @@ references:
 - CABF-SC081
 - CIS-BENCHMARKS
 - CIS-CONTROLS-V8-1
+- CISA-BOD-23-01
 - CISA-MFA-GUIDANCE-2022
 - CISA-STOPRANSOMWARE-GUIDE
 - CISA-ZTMM-2
 - CSA-GUIDANCE-V5
 - FOWLER-STRANGLER-FIG
+- GCP-ARCH-CENTER
+- GCP-AUDIT-LOGS
+- GCP-CLOUD-ASSET-INVENTORY
+- GCP-CLOUD-DNS-BEST-PRACTICES
+- GCP-CLOUD-EKM
+- GCP-CONNECTIVITY-CHOOSE
 - GCP-ENTERPRISE-FOUNDATIONS
+- GCP-FEDERATION-ENTRA
+- GCP-IAM-OVERVIEW
+- GCP-INTERCONNECT-MACSEC
+- GCP-ORG-POLICY
+- GCP-PRIVATE-SERVICE-CONNECT
+- GCP-RESOURCE-HIERARCHY
+- GCP-SA-BEST-PRACTICES
+- GCP-SCC-OVERVIEW
+- GCP-SHARED-FATE
+- GCP-VPC-SC
 - GCP-WAF-SECURITY
+- GCP-WORKFORCE-IDF
 - GCP-WORKLOAD-IDENTITY-FED
+- GITHUB-ACTIONS-OIDC
+- IBM-WHAT-IS-CIEM
 - ISACA-ISO27001-TRANSITION-2024
 - ISC2-CISSP-OUTLINE
 - ISC2-ISSAP-2025
@@ -474,13 +703,25 @@ references:
 - MITRE-CAPEC
 - MPLIFY-169-SSE
 - MS-AD-FOREST-RECOVERY
+- MS-AZURE-MANDATORY-MFA
+- MS-DEFENDER-FOR-CLOUD
 - MS-ENTERPRISE-ACCESS-MODEL
+- MS-ENTRA-CLOUD-SYNC
+- MS-ENTRA-CONDITIONAL-ACCESS
+- MS-ENTRA-CROSS-TENANT-ACCESS
+- MS-ENTRA-EMERGENCY-ACCESS
 - MS-ENTRA-HYBRID-AUTHN
+- MS-ENTRA-MANAGED-IDENTITIES
+- MS-ENTRA-PIM
 - MS-ENTRA-WORKLOAD-ID-FED
 - MS-KERBEROASTING-2024
 - MS-MCRA
 - MS-PROTECTED-USERS
+- MS-SC100-GUIDE
+- MS-SC100-PATH
 - MS-TMT-STRIDE
+- MS-WHAT-IS-CNAPP
+- MS-WHAT-IS-DSPM
 - MS-WINDOWS-DEPRECATED-FEATURES
 - NIST-CSF-2
 - NIST-CSF-FAQ
@@ -512,17 +753,23 @@ references:
 - NIST-SP800-53B
 - NIST-SP800-55-V1
 - NIST-SP800-57-PT1-R5
+- NIST-SP800-61-R3
 - NIST-SP800-63-4
 - NIST-SP800-70-R5
+- NIST-SP800-92
 - NIST-SP800-94
 - NSA-NETWORK-INFRA-2022
 - NYGARD-ADR-2011
 - OASIS-SAML2-TECH-OVERVIEW
+- OCSF-UNDERSTANDING
 - OIDC-CORE-1
 - OSTERMAN-STRIDE-PER-ELEMENT-2007
 - OWASP-ASVS-5
 - OWASP-TM-PROJECT
 - PCI-DSS-401
+- PCI-SAQ-D-SP-401
+- PCI-SSC-SCOPING-2017
+- PCI-SSC-SCOPING-MODERN-2024
 - PETRI-NTLM-2026
 - RFC-1918
 - RFC-4120
@@ -548,13 +795,13 @@ technical_state: validado pela exportação (ver validações na árvore)
 approval:
   approved_by:
   - Andrews Ferreira
-  approved_on: '2026-11-05'
-  approved_source_commit: 53187e5aa5fe9d8a675da6d5379d29ad612a1145
+  approved_on: '2026-12-16'
+  approved_source_commit: fde8d28aa27d9832373138c5642f4b7804ce4118
 source:
   repository: andrewsferreira/security-architecture-academy-dev
-  commit: 001f0f726867d9f476138d4b5ab78d3bafc3de6c
+  commit: 0856e1a3d2a785f19fee971f8b7bbb51ba1e9a0a
   dirty: false
-  approved_source_commit: 53187e5aa5fe9d8a675da6d5379d29ad612a1145
+  approved_source_commit: fde8d28aa27d9832373138c5642f4b7804ce4118
 public_commit: null
 publication:
   published_on: null
@@ -581,17 +828,17 @@ files:
   .github/workflows/pages.yml: 9a5853e0415e9c97f27835f6bf6f423a973930274db7f41c16e04493d867fffd
   .gitignore: 46b75b71c6b7b438c51e8c988163efb21fa001b38d71038e25487946432c8e83
   .markdownlint-cli2.jsonc: fa0f864dc2897833ca5adedc56753984fba82496e6fe74a364ee45864c1585a4
-  CHANGELOG.md: f07ffc031edb6a66668d92d2439063405313abd5fcb61a3d1062bb099d14ddda
+  CHANGELOG.md: 9abeb70e81851dfd6aefac01638163802f7bdd6f67035d6360aabdbfa418e2eb
   CODE_OF_CONDUCT.md: 73707aaeb5f07ce4cdf6797d268a3c15ac4087ad3b34a12cd2d58730028fb1e1
   CONTRIBUTING.md: d2927de0870985a16eb5e06779cabc925140dbdd9d9642679af2f7837586c05c
-  CURRICULUM.md: 8fe64cb3ae4a6eded810deb83df793215602c29c7aed5dc2ee0ac3eab1137a82
+  CURRICULUM.md: dada50c53d1262952bc3952430eecd114efc3af2a95c68e56e62a968258cea4b
   GETTING-STARTED.md: 5f94c1bef5dd9fa84d306b529e1121fcab8f3067c0d8656f94fed9c7b1573a32
   LICENSE: d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744
   LICENSE-CODE: 083db2c29bbde280a12b804a7b46501754a8df1805710133c3bf7af4751079af
   LICENSING.md: 23b08e2a7e615ef7ce3612fe1858b2e370d635ca6d0d90f6f4782375a799786e
   Makefile: 735f10464d2ee61d51d1c823ec53a4144d1d3bc6cc72ca26fc78f0490cc1279b
-  README.md: cb457eb0d816a0f50e058dbe19b7613f99ed5aae1d0eca1713c14c52c089a43c
-  ROADMAP.md: 0d067110febe6ee7fe44281b8d1ed8776f6a1dbf41566f466a4340fe3e348706
+  README.md: 3f29a663ac4e72015f6f38e0872f92608fe24d20297abb9cb5556ffd2edf1ae5
+  ROADMAP.md: c98a7ada6cf3ee020d00d62f86385abb7ea26900273a9b0e1029c40921195164
   SECURITY.md: d48e88b7de384893a811654c2ea86ff6fb57c19ecd0f047b105158fd2c728a00
   assets/branding/apple-touch-icon.png: 8b996784fc493914660968831178fd70ce76ca4f59aa4e114493c57ff644dbac
   assets/branding/banner-dark.svg: 9caf1795287f8306efe8abfe9811852dafaffd3ed94558d3e29383382aa953a8
@@ -615,9 +862,15 @@ files:
   assets/diagrams/as-n1-as-is.mmd: d824b56e121346096576d65e34f62f9602608de2d763d5808c218bfad957bf1a
   assets/diagrams/as-n1-dfd.mmd: 029446ab1c6a10a606d558e93aad6467a2efa97b2f63b1ed6ec218aaaf4c1fd7
   assets/diagrams/as-n1-to-be.mmd: 9d2ed4d529f59f205b668ec41424c2ae73cb604f492a200b9e0810ad3a9fed4f
+  assets/diagrams/as-n3-as-is.mmd: 7724dbf0b0e7148259ad139f9a03ecc9e68f3f54414e8c0fc6ac6bcbcfe87ff7
+  assets/diagrams/as-n3-to-be.mmd: c3ba4e7200aa6594ea92cbb0e890185c9f15abf6361100976374ecee7d7e38ac
   assets/diagrams/assessment-m02-task1.mmd: 57b9f607531d7687351b0b9e3fbb053885201b88c2a254b7b2f8273da6eaa292
   assets/diagrams/case-a-as-is.mmd: d39338647de58be3577466dfcb29505b570e35ae898dc910b71eea89f68c0861
   assets/diagrams/case-a-to-be.mmd: b0f3672500068c3ed68155f8a59bae1d8376e72e581c60ceaa1bf322f5449cda
+  assets/diagrams/case-b-as-is.mmd: 7088caf9c4d598d613c5390af0c822cb785724cbbcf7a556b768e80ac2f876ee
+  assets/diagrams/case-b-to-be.mmd: cf0868fc7d216340e7d9ccb4b7a031f215da0649ec752861b832e7c033a2cfc3
+  assets/diagrams/case-c-as-is.mmd: fb25e8f9f3e40d10c808608d16d6542b16ee68c5b83bf99419fc515c3da22302
+  assets/diagrams/case-c-to-be.mmd: 7c8f321a4b69e40744c0c058beb75ceaeb8458ab2c7d1794032ff9ef6f31bb4b
   assets/diagrams/control-lifecycle.mmd: 8087664e1fd69bf17db61737a37996a7ec589c36350d30a994d1ca5fcfe69dbb
   assets/diagrams/hybrid-infrastructure.mmd: ae401e0ee053b628c542cb099af3bd8b4361f027e8e2bcac9db35fc0b6fa3a5a
   assets/diagrams/identity-access-flow.mmd: 68f45aae44e6db7a86656daeded24a7f7bf75b3cb0dd9f2f43a6567990601d6b
@@ -709,19 +962,56 @@ files:
   assets/diagrams/m08-l06-protocol-migration.mmd: 37cdc1590968a167b757d187bdd07ea4cf34b619a03a3a905ee264cd9e5e708c
   assets/diagrams/m08-l07-strangler.mmd: 5359e554d9c6e13fdd5e4835e5d5ac0637bc92e5d5e8a1d02b8c56759837c9dc
   assets/diagrams/m08-module-map.mmd: e73e4f37f64e217c916fa64ed4dc3e34d78d71b3a492a1f3a2996c1cda756d00
+  assets/diagrams/m09-l01-shared-responsibility.mmd: f0eb51a539176412fa3177ca84bdb0e21fc1ac3c8ad66dccfe1ffb5df2fca4ee
+  assets/diagrams/m09-l02-multi-account.mmd: 7dbde2700f1527562cb54da1f6e58cb40c8ce1fc926f83fb8104e2cea0515f79
+  assets/diagrams/m09-l03-identity-center.mmd: 9757fd82c992ed9502115e6ebc333c7e26f06c5d9b3b66c638cee236a6862232
+  assets/diagrams/m09-l03-policy-evaluation.mmd: d737762754a574f41aac062b4e7f9048ca2874350b53747f7eaf8981a480ec51
+  assets/diagrams/m09-l04-vpc.mmd: 2d312bcfdca7ab4bbf392e0683e5d786b7ffd404092651a53563849073d354c1
+  assets/diagrams/m09-l05-envelope.mmd: b5bac8eb85cbf6ae5f74042fb6be43b2824a13b9d9115deadff9d224f46684c6
+  assets/diagrams/m09-l06-detection.mmd: 20255c2b86a48f8606b4ce78a7a860cd4a7508755c3ca96ca4a7b2e27d381bd6
+  assets/diagrams/m09-l07-as-is.mmd: d0d297b0aabd43c0e76c557447c6cd38ef56ccba2a9761897dfd43db6f42a283
+  assets/diagrams/m09-l07-to-be.mmd: 89eb900e5992f4d9d3c6a19a471fa56b7b6798fa3d1de0cf587b9425e17eb2af
+  assets/diagrams/m09-module-map.mmd: 6b3afe3274eaeca92825fa1716c5a53d54aec633d562733f09966e3f76489261
+  assets/diagrams/m10-l01-alz-hierarchy.mmd: 489f47ea4434ca7dfbe53d245caa131c736ff6bf6f089300e7fa25e9a028b26b
+  assets/diagrams/m10-l02-entra-hybrid.mmd: 2e705fecd491d09d3c02e9d75a381754f2ddd119f47fc2ff6ee8698cfdde89a6
+  assets/diagrams/m10-l03-governance-posture.mmd: 79e7672b222657978d01d74f5fb7cd61efdd1c1480d865ae0740799020882bee
+  assets/diagrams/m10-l04-gcp-hierarchy.mmd: 2653d2cd4f2020f3fdcd457adf154f91a6443085327b5b277834829d38ce39a6
+  assets/diagrams/m10-l05-gcp-layers.mmd: 1ee1567a448d6294aee25b7becf3514e46b9a8792ec9fc5d4b549ab3a5746bdc
+  assets/diagrams/m10-l06-hierarchies.mmd: 6b72585e9ca2c0eed69a058617841ff49fdcc9ca46fa341601f2bbaf564d5fdf
+  assets/diagrams/m10-l07-sc100.mmd: 3acbf46265bb6bb1132ae4b6488264533062d64b4215d6c7a0a0ec5ff0306605
+  assets/diagrams/m10-module-map.mmd: 575e85a182dbb75b73fcb346119d19fb913b5f0a1f845134af18a9e59d4f6857
+  assets/diagrams/m11-l01-connectivity.mmd: 64fb0f227c8da76d7f445cf56f7218c028787de39351d474a6b1e07154614335
+  assets/diagrams/m11-l02-dns.mmd: bd275ef0070afd3fe16d43810923a57145b2d80cb3d316989e792227dc89cc7b
+  assets/diagrams/m11-l03-identity.mmd: dcbae7de642c8412ada6fbf6145e0a63036ef2f4c56937a3d3823c89b084bbe1
+  assets/diagrams/m11-l04-soc.mmd: 7f5cfac57abd47c80612a81b2427d8bf37bb3f93295f25c49d38cfb5f2e1f02d
+  assets/diagrams/m11-l05-keys.mmd: 86b6801a62b00b017d305f8c42eafc03365882fba3455c968c1c1ab479cf11b3
+  assets/diagrams/m11-l06-cnapp.mmd: 0e8a2a374ba976754dfbb3332b0f43c9f9a250e52294f2ebb88a04f5b9fc4a74
+  assets/diagrams/m11-l07-inventory.mmd: 1dc98f41ddd231bf0a47118603315d55f5edceefa790c9d802d70c5c748d4e33
+  assets/diagrams/m11-l08-dr.mmd: 43b67594b8e64d4c9a23f09afa4cab333f956f9d43708c1d905d1103617e4af8
+  assets/diagrams/m11-l09-workloads.mmd: 89d98bab715be6bc2c0dfa3fd76336c4444b75803bd565acc640775640bede9c
+  assets/diagrams/m11-l10-placement.mmd: 4c47380ed0eaf9575ed59fc199b9c1adad7bd2611852d6aba8bf014793617112
+  assets/diagrams/m11-l11-a-as-is.mmd: e2aaec4059a1a963f4567522ceda1129b3fe2be24f522e62e05403ada9561b48
+  assets/diagrams/m11-l11-a-to-be.mmd: a6494504fce52f4064abfd7e86a389519750c185325c571aa48e341b69f53b56
+  assets/diagrams/m11-l11-b-as-is.mmd: 13998f603a74010a9fa9a0f125608a7d0b96f6c5527be88e81d49bd5a4b15d9a
+  assets/diagrams/m11-l11-b-to-be.mmd: c752305ca225faa4d2d0911c3dda1112cc9445e60a5f34fee88d2d59f4ad8bed
+  assets/diagrams/m11-l11-c-as-is.mmd: 7b3bbd7b089a9664ce30a721906f4caf470cd61f5da1cfc696608e991af49680
+  assets/diagrams/m11-l11-c-to-be.mmd: 56f8ae4d372b3951ee1097f07220299a3285d8ca996e59f015d9fe97d75ecdb2
+  assets/diagrams/m11-module-map.mmd: 8578531536e2e99d1d7dc0a8a13ecf2fa668599ff21dace11e23d16469e902a9
   assets/diagrams/network-segmentation.mmd: 3e579144cf3a2a4ae29a6b5ba97fa07ce289e44327d37d3f60d5c80fbed69f44
   assets/diagrams/research-traceability.mmd: b066b89243de304f24ff5784dc2bafcd53838909f7cc7153d82cae86c4f84711
   assets/diagrams/risk-management-process.mmd: bdb77e32a16c3b9518457ccf5510bec77c1ee81611a73c98a7bdfc45a94ce3c3
   assets/diagrams/zero-trust-flow.mmd: 216ce2743dc0abaf71bf2801e87fa55dc51d8dfc25a833926fd77c0c7c81cf07
-  curriculum/manifest.yml: bf9ef2580713f77d1b8901042c803b2df9a8be4623197bb086ea9f1ad4461bfc
+  curriculum/manifest.yml: c4238db9aaaba386afcfa40a95eb9a9884dd52cd45500026eb0e097086413268
   curriculum/public-allowlist.yml: 8c676cb4d708b1b7ed3b2f8ba2a7b7b4d50cc708c7524c6a35e40702221890b0
+  docs/about/editorial-process.md: 0b442b284b761f095654eaffed35a7c3c2a8fbb538bbd6d68b7f74cadca92420
   docs/about/index.md: b36b799c7f35ee64eef5f57ccfc72ea971787cfd35627574c030ff0792cfc718
   docs/about/licensing.md: 89db619223cde32b4e5f7e959fc1d7ba1c45a5dc938e7ead26512b7370fe27bb
-  docs/about/references.md: cddbd3f9ccb5bee1bf68a9da395f0786fdeac100d1d777391ff355c5fdf83d79
+  docs/about/references.md: f3d26f8bcc69cb67b24cabe2d8c5bc7f52f5c16361102309234599625596472d
   docs/about/roadmap.md: 51774c658da63682892da273c845bb33828af31336d9975bc47fe423504b1061
   docs/artifacts/architecture-decision-record.md: 1d725ade788b3536053a48bf81ccf26e8d65b4067ae9680e9110a19139d5c78a
   docs/artifacts/architecture-review-checklist.md: 359cd6c175568d065588de0795dbb9a0d6f3b74a27c1188d333c86f874905829
-  docs/artifacts/index.md: ed304970e513ab9b2b8ba02f9762515eca890de9c947e184c193972caa2f284f
+  docs/artifacts/hybrid-security-architecture-blueprint.md: 40f1d896e8437c9cd0cd0299dfcd967d804ae6691b06a5d1fb3a05d0bff6f834
+  docs/artifacts/index.md: 20f7f5f21efb130d7cbd439c570c40adaaabb44e164a45f13daa356101747a55
   docs/artifacts/risk-register.md: 01e1674201f8f8ad40b3a5f5e332c9da6dd4ab3c32cfa79541c11430923d8d25
   docs/artifacts/security-architecture-assessment.md: 835aa7086dd42a5c59177acabb0dcd9619dc96fb67c0bb45e7cc4fbec7fd866d
   docs/artifacts/security-control-matrix.md: 4b2ec35c42bbd002a7b1f75b700a629dcae708c4e8ad3ea78413414009d6b27d
@@ -731,14 +1021,16 @@ files:
   docs/assessments/answers/fundamentals-final.md: 4a997ab5f4576b0585c84b1bec9b6e7acb26527d797ec30ec0e006285312c85a
   docs/assessments/answers/level-1-integrative.md: 4707681b73ecaeea0d25bd5e0d46af213893a7410283bfca22283d8d376c68e4
   docs/assessments/answers/level-2-intermediate.md: c0889810a9b85386b59e1703a736643e927f449fdc15cd63803a4b3148c26e2d
+  docs/assessments/answers/level-3-integrative.md: 3bf428872b6faaae0e538af00a272972020db4ca67ddca7db541a71742ad1150
   docs/assessments/answers/m00-foundations.md: 95da7e5e7e8babc2d218975f8466ef7ef7c3a6c38a0642178817b6bbd6401a0a
   docs/assessments/answers/m01-security-fundamentals.md: 8ff26bc4d95c8db4b0c48b6674132ba726e0069f5210694b2b793ce77396d56d
   docs/assessments/answers/m02-security-architecture.md: 2cac095bfe029eca0d3abc8d13bd403d3733e7ce2a5f5b4e916bb5be5aae36ca
   docs/assessments/diagnostic-fundamentals.md: 7fc69a71ea556a5a79800dbdbddf5225611174d0c64e3323b18d82b7cd9d7587
   docs/assessments/fundamentals-final.md: 5da98fab8e7168ba5aeaad7f5f7630c522718457e4fc968bea82078da60b6b63
-  docs/assessments/index.md: 300f3b3d2ee996bc2a58286a74a6c920dd7d3fed1542d95ddcc6cde629dae370
+  docs/assessments/index.md: 79667d705c70ae248f2f2e61cf51cd99f9850aae856e70afe5cbdddac8cba354
   docs/assessments/level-1-integrative.md: a66ed2dd5e26f61af6797e265e4cf65fb0c463dbb6e288203ccda557b60901cb
   docs/assessments/level-2-intermediate.md: 6f9e172bc4f0b81579595f31fdeb95853ab97ba2c3df7099de61de62bccd8ba0
+  docs/assessments/level-3-integrative.md: 08c2043587bfc6b40340434ee4999171ee45d88d0ef37bcc459c5f5e957b1e14
   docs/assessments/m00-foundations.md: 18b520434669f18dde44105d5a32c813dd031a6cefa7334e3a598a3b308b70af
   docs/assessments/m01-security-fundamentals.md: e2b0af6e01339f74a8bf85cc42f51aaddab611b7e3a51f1b5907c42511fc7788
   docs/assessments/m02-security-architecture.md: b26b9128f288c26ba0acdf1e40fb9305ecb25a3373d57e1c343f51d72d06814c
@@ -774,20 +1066,30 @@ files:
   docs/case-studies/case-a-meridiana/adr-003-logging.md: 0b36d86d14656389faceeedb92d25e17790eafc63faaf3dbe87fb38cca21cfb2
   docs/case-studies/case-a-meridiana/index.md: f163d26f9f61eea1caab6f15e63b0cbd3f6db0554adaf0bcb4eec0800671ab00
   docs/case-studies/case-a-meridiana/solution.md: 7f871a1cfc708d9ddff40862c74af8b00bb5f66ad3da544ca9982a9b3dd117ff
-  docs/case-studies/index.md: e67966db7cc7ff1d156cabb71fc4c0e737f6fa56230f4ce8553ed862084b1f69
+  docs/case-studies/case-b-ipe/adr-001-landing-zone.md: 164cf632f78e847b7a0b848d98003d9e21fcc72f0bfe18a06503dd9cfb6a7380
+  docs/case-studies/case-b-ipe/adr-002-pipeline-identity.md: 9cc17e13fde30463354ff252b5e2557fa44724d8a5e2a52e6ec25f0218830b24
+  docs/case-studies/case-b-ipe/adr-003-erp-integration.md: 59295ec2519e8a3004bd59e6e7e906fdc30d5c72895cae9f5845ebbb48f1ed57
+  docs/case-studies/case-b-ipe/index.md: a949356a652484de55a68d3f90b1a528dcea6ad2d5809b235505b9290557694f
+  docs/case-studies/case-b-ipe/solution.md: 515cfa0d48bb1849ce2539f194515f2090969cfef1f0b04feb5e9ee89d1e873d
+  docs/case-studies/case-c-vertice/adr-001-identity.md: 16d4b3d035a7278747ff9bddec309de6616b2acffcb34508fc6474a29bcb9a56
+  docs/case-studies/case-c-vertice/adr-002-common-policies.md: 691bb0594a9b099d312a63e306b4c29b609ecff1c0194dcb51373979b7783ff2
+  docs/case-studies/case-c-vertice/adr-003-legacy-integration.md: ed518d12c8840e63f3f791a4e778a10690466fec1496da41837ca53285fc10f7
+  docs/case-studies/case-c-vertice/index.md: e303edbeaf2f3ec4c1fd50e9c073e69d1482e5e66250f42fc0694f51e1056fc7
+  docs/case-studies/case-c-vertice/solution.md: 8bfedbea3306d64595fa18cf8929087796074501ff3c50a8cee496295c356623
+  docs/case-studies/index.md: 2ce6a58ea90be636ad6a6d7cb2c4a4ff3ac1892d42d95d7bd71a800902a7ab79
   docs/certification-mapping/index.md: 0e5591541449d1691256b4e27a360e7328d6669ab397ac8a2019df26722edaed
-  docs/curriculum/competencies.md: 3be011f9286782591f16b8464e09e4a263b7a87fe157212c179b5704350d2a49
-  docs/curriculum/coverage-matrix.md: 1183e3b492811ef0aca616960b3449f5592498bfffc109dd79c7d690bdf488bf
-  docs/curriculum/dependencies.md: b6a6f2e38f8272805ab746a9b4c91d2646a1225a7c4ebd4e7be7ad7d00e564ad
-  docs/curriculum/index.md: 729f741beff45ed11667ef4c9d641597cc5f6b87c2c196da5d1763dedb834d31
-  docs/getting-started/index.md: 784b8b1bcf8ed118a147d19308702d197442c4f1935146e101683bc3fa955d6d
-  docs/index.md: 59668fe8d4404721614e720011316d2114702304e0e8e9a7f21d9a808aa8b0af
+  docs/curriculum/competencies.md: d9edffa98106080e84e25722bdf10f75213125b92846f2a167771ef909032433
+  docs/curriculum/coverage-matrix.md: 613b226ac74b070548bcad4898ef19beea84a54d64b95a374a2f49644fc4aa3d
+  docs/curriculum/dependencies.md: edac91a0600c466f2eaec46c0c897cf31638d6a7948345b90f7dc4ccb3a4f8d4
+  docs/curriculum/index.md: f9c9d620fb423a6c380d03517608bead5ee72ccafe6de74c9c37376e50cec788
+  docs/getting-started/index.md: be94482a623a7471f340db052dec6a1fb073c335a5254f740e760c493cf02739
+  docs/index.md: 3c32e194e01ff486cd80cbb7ececef912bc0d32c4a4621fd6a197b53c26824ec
   docs/labs/index.md: 435883461758e0c358d482139b8803ac3a6241c457d45ac9819cfa153bd3d7c8
   docs/labs/lab-00-network-plan.md: b7acf17de8702cdd5904e6ed9e9ac4302bb8ee5ed0392fed2386ede19691b5ca
   docs/labs/lab-01-security-mechanisms.md: adcd22b8c35db8e3664216c1ea5611b1433f53f5d6cfd6ace65ad36dd7169a4d
   docs/labs/lab-02-architecture-modeling.md: e0b4d6767c52f16b2d4598c1ef8223aa4d886f7fc3232abfd0380fdb0b67a8b4
-  docs/learning-paths/index.md: ba31c9d1b38c3e6559c343e763cef6adf4931943af5359832290632dc934b6e2
-  docs/learning-paths/study-plan.md: ce454109661fa3d83edbe5069d86676b2b5a78674dd5aced1b89ad06b299b9f9
+  docs/learning-paths/index.md: df22ca5ee172005d42830529a16625d458bf6d8098ae68485f37eb3c4b933b94
+  docs/learning-paths/study-plan.md: e944f755e2709261f7356f18bcea888a2417c38e6c63fba7b028431d986a034c
   docs/modules/00-foundations/01-computing-os-virtualization.md: d6b6eb6e73eac45e152c2a4e61da19bd79b83a78f06a2140573d002a7dd4810b
   docs/modules/00-foundations/02-tcp-ip-networking.md: c093af87e09d4a713c49aaf76b691e040d417af5613bd5a05d06e4d0502fdcf1
   docs/modules/00-foundations/03-segmentation-connectivity.md: bc3bb59bd1e839d6f69be29502f0d59b491427ae9630c9c24ab8aa9f491466e7
@@ -862,21 +1164,49 @@ files:
   docs/modules/08-onprem-legacy/04-backup-ransomware-resilience.md: 291396214a3f86cb816ee282fc148b3a148c858f833ea5dea69b9631e60d585b
   docs/modules/08-onprem-legacy/05-unsupported-systems.md: eb57be8488365d6c60984ea9065dd3a5758a2f179a4e953c32cdd9dbc3c7507b
   docs/modules/08-onprem-legacy/06-insecure-protocols.md: 2fb8db3d9bd7f7243a1a9e234690aae3c3d3d45eba0da4ac92c2aea72529bf33
-  docs/modules/08-onprem-legacy/07-modernization.md: 04e5d5b248ceb2eab96ef70b7369aefa97981235b1c95167f7f5dd7842b65421
+  docs/modules/08-onprem-legacy/07-modernization.md: 0f998034b15ecfbd6c49baeca928be51b5080e383d305a5b12b739ffa8a87db4
   docs/modules/08-onprem-legacy/index.md: e915cdf44114721bc29fc2c9de8ed27ccd405bd0510014b1861cb63ad9cf51fa
+  docs/modules/09-aws/01-security-pillar-shared-responsibility.md: 36947efc18142b41492a7794af6f71f59399ba74d22b2a539f0cd5c5bc6a88b7
+  docs/modules/09-aws/02-organizations-landing-zones.md: e4068aab9dd8bd814e031bd791698939f876327497f52296360c66f90b7e7fb8
+  docs/modules/09-aws/03-iam-identity-center.md: 674f041ee0b16ba74d66f90117b578c4772dd1b1e72b6e88ca6654edea423c4a
+  docs/modules/09-aws/04-vpc-network-security.md: 40285cd9d93f561f2bf758db65b36c70f73a17f4125d4f44efcd69f87e291697
+  docs/modules/09-aws/05-kms-secrets-manager.md: 776f2032861c5613332f4a90eefb051137a6465d57d71518d011a4a5f4d93188
+  docs/modules/09-aws/06-detection-governance.md: f5365d335a68648fc5e588cc0b65f3acacb763253b2be577bd9081635d0e0944
+  docs/modules/09-aws/07-sra-onprem-integration.md: 3090af3351d05215043db894c86c9926e3063e3b2e5e584bf2d55e69adb09353
+  docs/modules/09-aws/index.md: 0b1a24538e99a98430c133b75389971255ed0e885e430ea59a2eede45afdff4a
+  docs/modules/10-azure-gcp/01-azure-waf-caf-landing-zones.md: 498e949049c3e4d971b33c09ac4c79492ae42e69b0c12151323ed6857024dc54
+  docs/modules/10-azure-gcp/02-entra-id-hybrid-identity.md: 24e92c50af722c8332b4ec6fabefc084ad1f4ad84d90839d88e7fe2a9d026606
+  docs/modules/10-azure-gcp/03-defender-policy-arc.md: 6e577b2ef3039597cd431fa60b50931fa2e471476310d8e55f2ff24eb4c22898
+  docs/modules/10-azure-gcp/04-gcp-framework-hierarchy.md: f8c351ca83e58c558042f5c4b4fd6409b3c521b0b4aff9bdd5f633da1ac46960
+  docs/modules/10-azure-gcp/05-gcp-iam-orgpolicy-scc.md: 864b3cead32dc2b766b9cf2d3057d742e0d6ccc2f942005795b00759dab3d609
+  docs/modules/10-azure-gcp/06-cloud-equivalences.md: f553e2b0e89f7d81c2f2b0cd74f747cd7732feedc839fb8ade4bc002fc96a45d
+  docs/modules/10-azure-gcp/07-sc100-mapping.md: 4215cdfae62af7536c061cd17f8562e3b62376f245384dea9ca4b59bd79536c6
+  docs/modules/10-azure-gcp/index.md: b47c63f95e5cba8bdb60f1d95e559aab1be8a54facb7bede91acfed737994ed4
+  docs/modules/11-hybrid-multicloud/01-hybrid-connectivity.md: 34c17b53c7d961e1d08d212960fc0e5767ad0a9bd4557692d76f9b7b46c287bf
+  docs/modules/11-hybrid-multicloud/02-hybrid-dns.md: f47458ed5880550967a7ed0842a37272aeeed5c7628a4733554f89473f43e0b3
+  docs/modules/11-hybrid-multicloud/03-identity-federation.md: 443495494506788dd73d59ca91ac11956206e5cb79126e5228e4aee00964d2d2
+  docs/modules/11-hybrid-multicloud/04-logs-siem-soc.md: 2184eca2dc71477961e3ea50cfb0143578752616f4a24b60625a0d87cdeaecd5
+  docs/modules/11-hybrid-multicloud/05-secrets-certs-keys.md: d20a3c0df3573f4acbba11d18cdc5d409d2374a72798da52ec41ce015543cb8e
+  docs/modules/11-hybrid-multicloud/06-posture-cnapp.md: 25699a116bc29f06d9a31c96b2e39030c878cb0faae9fe33209fc04febdc260c
+  docs/modules/11-hybrid-multicloud/07-asset-inventory.md: 021db0d3edbf6aa111dc2bd42bcea53cdbc11828e31fc70b96f2c28b19b45d8e
+  docs/modules/11-hybrid-multicloud/08-backup-dr.md: 3940517a7322fdea57175f855d2b511603bcbcd5ba075cea0a66dc208f1035a8
+  docs/modules/11-hybrid-multicloud/09-workload-communication.md: 1d6cb56751ec9475981236935ce040c3f65a6ac2578f967380359d5e88ab61df
+  docs/modules/11-hybrid-multicloud/10-responsibility-sovereignty-lockin.md: a44ee7682fcc2d12cf2ac3e3056b7c73100ac6ab3d227bae32f282131be868ae
+  docs/modules/11-hybrid-multicloud/11-hybrid-reference-models.md: 3bd9318dbb13dbf1193ff082b1c7622113b05a33c4b0fadf4e250e5df291ab43
+  docs/modules/11-hybrid-multicloud/index.md: a0cdd18dd070aa8a2e986e86c5ce8cd7203f935dc0bd2756c92f836c6c8ce53d
   docs/resources/books.md: af2c0403cd296e384d204574c89284ca22c55c947d3302be206dc28f77e313ab
-  docs/resources/cloud-security.md: da92f1d4153dec6c5a6d9e8c695f7d8d00f1c93840cd62d824755c38a74378a3
-  docs/resources/coverage.md: 7dccc24d4d7df6f5b5888d195ec16df959537effffc16c3ca2d947f523c05e21
-  docs/resources/index.md: dd3bc025f4b88a6662ec66636be052e84cf452a2675bed73e3ba77578ac873fc
+  docs/resources/cloud-security.md: 1eb9de9612cb3ba0f5087c04fbbe24a308a16ce6abd46e721b6a22eccb15d780
+  docs/resources/coverage.md: 44073c8bf3f68c23c094a01703255f93b1e17c41daa3d4135081c247c1ee7164
+  docs/resources/index.md: 369bfa8e34da9d0ea880399e0b1d86343d7c12a1a734d18b5e14d46ea60f2120
   docs/resources/m02-bibliographic-review.md: bc5dedc60b983c3b1470c527544ce16b8ac82ec7f0a8401e090765c08e0389c2
   docs/resources/notes/anderson-security-engineering.md: 8bff949b050319aabcb0194fc51c7a8252a46b08e3fe6d5dc68a0687cc75cbfd
   docs/resources/notes/cloud-foundations.md: d8c762251dc6af5fbdb21eb45a8e7a644de8895c76d3b2701b0e7dabd9af4464
   docs/resources/notes/google-bsrs.md: 2e3b772e9234810ba36a3614663626044c6fe3b7d04fd37428474a1ad811cf5e
   docs/resources/notes/nist-architecture-set.md: d81b85f5c2f3d17dfd611ec55a34fa26e17e4ca166c8c64a79a87edf8338fe6c
   docs/resources/notes/sabsa-white-papers.md: 86c6c4fd5236d987578521a9b0931cc5d21ad7602263fa14f31280b7c5f6db98
-  docs/resources/official-frameworks.md: 39d3b25ca8ec1f5a33f229d435f3f9432eb183ec763f34966f64d8f3fb828bac
+  docs/resources/official-frameworks.md: 131969c6acfb63d37ceb9da698c44a8db842366f7ab36a6fc8809af305aae92a
   docs/resources/reading-plan.md: 49e738fd0902f3ea97c48d3e7f3e392bc19dfba072044bb1b28b72c8063375d8
-  docs/resources/reference-matrix.md: aa5f6ae42c33c104e691c204cbd475c4ae4c59b0fae78d47bfdb02f89007231b
+  docs/resources/reference-matrix.md: a5cdb5d1278f3fbbefee097f722a7738ff415fdc0a4aed8cf1a40e1f8fd9da36
   docs/resources/research-methodology.md: 4b89245892a6a0efc2bc797359caf2cc4773d29ace3285906b676dc7380ec8c3
   examples/lab-00-network-plan/README.md: f85144efe2c945dfaeb76fef9e8ba9b706928caa87a34b199ca4c039a94f075e
   examples/lab-00-network-plan/models/meridiana-as-is.json: dc5f3ec34ea026af06e20721e11648d505212548122c8f7a7b89c7e59e6f61ea
@@ -901,8 +1231,8 @@ files:
   requirements-dev.txt: 25facd13c826b2efffe822136963bb2773a8da137344c3119667d298c1bb5ca1
   requirements.txt: fca2cbb6b147e84f9e6f8554f39875efae9943163f8c20605be26d12458e1cdc
   research/README.md: 430225e0f1d248389c8a3d7b4350581d49149ade9e41eb6c16ebc1daf402729d
-  research/bibliography.yml: d741ede17725ce087d3e0dab88a9a6f372ac2cf53ec52b012a959d85a7ea2f48
-  research/knowledge-map.yml: 5c41bf812778a8d8940dcb2cc3cf8c790c0783ca2a47ac2746162bcbc7fd4752
+  research/bibliography.yml: f85fd8ff0b6856157f41feb3e6509e7bd68776b09dc82a346f14f29c2e9558c2
+  research/knowledge-map.yml: d9633561aba000aabde4cca462f085b185034d3be9f1a8ccc86c08267dc0646d
   research/notes/BOOK-ANDERSON-SE3.md: 08aec4093ec38fdf4b46d95d62b7ce85e06266a76491e31a48585f8f279fec54
   research/notes/BOOK-GOOGLE-BSRS.md: 57803a1950c438d49eda99f47eec1400849d5eea92f1e8b620474f5eb59855cd
   research/notes/CLOUD-FOUNDATIONS.md: 18eb0dd1fdf948fdb7ed6b8041a19a9de71dfbc80db5fc960079078355c1da26
@@ -910,8 +1240,8 @@ files:
   research/notes/SABSA-WHITE-PAPERS.md: f5dff0b7338fb72ceb426cc527ff57895ae236c8a71e6708efbd5049c7fb9127
   research/reading-priorities.md: 9598f4a529c9475119e76811594914d903b5da542c74c48cfa0840b3af13207b
   research/retroactive-review-m02.md: a84c6830c8e960794eff2e20dae34c488954863d1d1e9438e1d3b5bebca09bcb
-  research/source-verification.md: 555a6aac7cde372d036b73a5795c5e84bae39c0a0462142d6e2b329a56db86d6
-  scripts/_common.py: 2febc42d55297dd087106438f1f3261fdc5fccb9673997a69c41790553f98603
+  research/source-verification.md: 7f36e80f2cbfe92b9cb4740b1db6c765864fecd859bae9f11121defad2e26fe0
+  scripts/_common.py: a783d8f2dc7f8849f4425706b223f2c6bbc2069b2d2816c58963831917ca66f5
   scripts/attribution_allowlist.yml: c7984df95612b347df1e250be14b02512e8de4f64499f0c04c2397068906e575
   scripts/build_brand.py: 2d741a3a7c1756925cab6b3ccad7a5236b38ee8ce1f895708d05ae11615d59d4
   scripts/check_assets.py: 44f57c0879ef10404236909d0614b5b54623fa3c7af3f381e65896cc430cb029
@@ -924,33 +1254,34 @@ files:
   scripts/check_status_badges.py: 65fbdf2e54b8bb0d2444fc23e7d5cfab225a6d9b9c2e319ae329a58896c84169
   scripts/check_structure.py: f78e94eba6afe5d910b72f44e0e769cfe4b9e491d6bf06b4ea6f639f56ce9adf
   scripts/create_labels.sh: 8202ff2e4d401387cd9bb99f446564ed2bc9902a873fcff32dd23e9d7db3ecac
-  scripts/export_release.py: dc662a0e31d8045556d2e9588ad6f6f52cb2ae8e999d1d5d5209a6bc0ce2fd5c
+  scripts/export_release.py: 069df2039a4bd5c33f8770527b1ee51ae72caea5bb6ab77487d4d46cadfdd8fc
   scripts/naming.py: 66f4b36a606e16476b3591202de420d11c6f3b373a8a830bf49c515e3b70b2ac
-  scripts/render_curriculum.py: 3b0387db741cd7a9adf3312ee5db6612c81810d9dd4cdffc5e1ce3f5e63b0ba6
-  scripts/smoke_test_site.py: 1ab02c580ce3726a2dca180fba04a6e9db61964f4fdd1dba8411919535cb258f
-  scripts/validate_manifest.py: d2b46a8c1781e71c40e90c74e7495ea486a244c381eca8804f2edfa5702fa036
+  scripts/render_curriculum.py: 565782fd95690ecc69348460853b941f18e6ad7fecf149ab119cbacd409feac7
+  scripts/smoke_test_site.py: 1dcb847c91e58a80a8528988b58edfbdaa81a5245c975bbd4ef394940686b326
+  scripts/validate_manifest.py: fe0bd5542527b436ef6ee87d2af88a888d9c9f50b6dab5d1fbc50b68d0952912
   scripts/validate_references.py: 58cf07624c62361fa98d5ad332f86b9f455a05aad57d3014c556b5faa7aae12c
   scripts/verify_release_manifest.py: 4f17b80b0251ad31edca4d2fe10480fea865ae498db2aedba1bc4fc2cc967f29
   tests/conftest.py: a4d66d2583ecc36d93aea8ad62526230ffb4faaa5f5b7393b411697dfa246be6
   tests/test_assessment_rubrics.py: 8546033920a139d61ce49573ca5515888215b94346f2a9aa7db2d005ee47a303
   tests/test_assessments.py: f158e73362b83ecec76ae5844bf50c8e21ee24ff5b749a9626e8dd96b0c6c762
   tests/test_attribution.py: 046f794c41ef200dce3eb5a86455858a7f9eeebfc4bdd106794e421bfbbb0187
-  tests/test_changelog.py: fb3afe193297d851fb7ed9bef77c95d4deafbb916a9783fa60a7b1e065a37104
+  tests/test_changelog.py: 19458ca0733f857f3d9605b02a6ffb0a44e73c64799f7fcd2a03986c44ee7086
   tests/test_editorial_status.py: 52059aa740f7478236f00923a66f9726acdb3e48bc10e8c68ff95ec45369afc8
   tests/test_legacy_anchors.py: 528a40b31c7a6d2f7f3332d97cab945684db3e3ac99d855c857d99334618f8a5
   tests/test_level1_matrices.py: 1846d3d9deb2084e17b94bb89108ad1ddbac84d91cb4b5cfe5489f939253fa1f
+  tests/test_level3_assessment.py: 74dd6d3dfacc39abdc1724099442781bd3072e3cadf906a3cf883f16b538a65a
   tests/test_manifest.py: 90c09a1ca70b39dced5ea115379c34132574568afb5a076d31b0e0b6cdeb4188
   tests/test_module_prerequisites.py: 8afb46b5abaefe46f8832c2ef58df15a7571116de22e0a3dec1c03f4b2f20c9b
   tests/test_naming.py: 7d09ceef68b5652c2430884cf97aa7364ab66e1e0f989f625d2f7aed4df3c0c7
   tests/test_navigation.py: 57e2936fb62bb9fe91a455ed676361f01a69ccf845c82bb37af7a433ab2f81e8
-  tests/test_professional_lessons.py: 2e843ccda2fabc654adfe481d0e394513a8ab9a47a2ccfee885c97f0c5a1d621
+  tests/test_professional_lessons.py: 39021bf926ee93792eb877111873b976b2874202e4e7663927cf1c82da39813a
   tests/test_public_links.py: 7431a35817f4b18d715bbe2d78168e79d84412400b16ec5d229e661692d1028e
-  tests/test_publication_contract.py: b0e655f706045c529a3650b9288604393bd9ee0309397ec588acf90d668b78d7
+  tests/test_publication_contract.py: 0d17f9dded091c0c17bf4d214f0028def1abb29bac6acbb2f07daced423001ad
   tests/test_references.py: b079fe1dabefeb00d37765d3fedf57f01945e5c2d8c2728348520dff1e8e8024
-  tests/test_release.py: 9ca31e8d9b2bdd0690e2accc6c106a4ddef44a07ff30fcf9e3f81cc92f8d44bd
-  tests/test_release_isolation.py: 985813e210d3132b0d29e66079a7a85b086e79ce8ff0137f55ffd93f86adfac4
-  tests/test_release_levels.py: 59ceb19b453201e0797e3b2ab86d29bda81020a3a103b5629097c3958a6fe70f
+  tests/test_release.py: 77de286816985bc71845422097422bc8ff366a4d0c1ab98bdade78045e095b7b
+  tests/test_release_isolation.py: 66bed97565930a856dae8df65b2112c2e143a61dcacf2ad391689eb6d6fff506
+  tests/test_release_levels.py: ce03e12fa77f5c70c620887a559991034e99e3b5738f6ad4219f96173d505e50
   tests/test_release_manifest_guard.py: ba765749000122c4880afb0b5596bab99ea62132e697f1a57b33ae0ebc0c010c
-  tests/test_smoke_site.py: 0c598b5d24bf5c88c76a9df05d5649bd89c45a75f78009c4ca0b9d130a9b680a
+  tests/test_smoke_site.py: 95cc1f5632364b8c21e1bfec278db4a0e36a079c6a86171efda6a3accaae2998
   tests/test_tooling.py: 1c9e22f3926475294b0176d6126f01fffafc9e578adcde9938adc667c247d0d9
-  zensical.toml: b1664e38d54bddec5586ef871bd8dddb1964ea3276ea9d6cb76b431e90cc8e6b
+  zensical.toml: 7eb4d3cc9ba690f453446410eb75f2538318e209d5de25650fddfe80d9031a0b

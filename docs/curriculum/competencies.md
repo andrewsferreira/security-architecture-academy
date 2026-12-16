@@ -52,9 +52,9 @@ As colunas indicam os níveis do currículo; as células, os módulos e avaliaç
 | C5 | — | Módulo 2 | Módulos 5 a 8 | Módulos 9 a 11 | Módulos 12 e 15 | Módulos 16 e 17 |
 | C6 | — | Módulos 2 e 4 | Módulos 5 a 8 | Módulos 9 a 11 | Módulos 12 e 13 | Módulos 16 e 17 |
 | C7 | Módulo 1 | Módulo 3 | Módulos 5 a 8 | Módulos 9 a 11 | Módulos 12 a 15 | Módulo 16 |
-| C8 | — | Módulo 2 | Módulo 7 e avaliação intermediária | Módulo 11 | Módulo 14 | Módulos 16 e 17 |
+| C8 | — | Módulo 2 | Módulo 7 e avaliação intermediária | Módulo 11 e avaliação integradora | Módulo 14 | Módulos 16 e 17 |
 | C9 | — | — | Módulos 5, 7 e 8 | Módulo 11 | Módulo 14 | Módulos 16 e 17 |
-| C10 | — | Módulo 2 | Módulos 5 a 8 e avaliação intermediária | Módulo 11 | Módulo 14 | Módulos 16 e 17 |
+| C10 | — | Módulo 2 | Módulos 5 a 8 e avaliação intermediária | Módulo 11 e avaliação integradora | Módulo 14 | Módulos 16 e 17 |
 
 ## Como as competências são verificadas
 
@@ -62,7 +62,7 @@ As colunas indicam os níveis do currículo; as células, os módulos e avaliaç
 |:---|:---|:---|
 | Avaliação diagnóstica | Base de C3, C4 e C7 | [Diagnóstico de fundamentos](../assessments/diagnostic-fundamentals.md) |
 | Questões e exercícios de decisão nas aulas | Todas, na profundidade da aula | Cada aula |
-| Avaliações de módulo, intermediária e final | Todas, com desafios baseados em competência | [Avaliações](../assessments/index.md) |
+| Avaliações de módulo, integradoras, intermediária e final | Todas, com desafios baseados em competência | [Avaliações](../assessments/index.md) |
 | Estudos de caso com rubrica | C1–C10 | [Estudos de caso](../case-studies/index.md) |
 | Laboratórios | C3, C4, C6, C7 | [Laboratórios](../labs/index.md) |
 | Projeto final | C1–C10 na profundidade Architect | Módulo 17 |

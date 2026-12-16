@@ -1,0 +1,18 @@
+flowchart LR
+  accTitle: Mapa do Módulo 9
+  accDescr: O módulo começa pelo pilar de segurança do Well-Architected e pela responsabilidade compartilhada. Em seguida trata da estrutura multi-conta com AWS Organizations, landing zones e Control Tower, e da identidade com IAM e IAM Identity Center. Sobre essa base vêm a rede com VPC, security groups, NACLs e endpoints, e a proteção de dados e segredos com KMS e Secrets Manager, que depende da identidade e das políticas de endpoint da rede. A detecção e a governança reúnem CloudTrail, Config, GuardDuty, Security Hub, Inspector e Macie. A última aula integra tudo na AWS Security Reference Architecture conectada ao ambiente on-premises e leva ao Módulo 10 — Azure e Google Cloud; o Módulo 11 retoma a integração híbrida.
+
+  L01["Aula 01 · Security Pillar e<br/>responsabilidade compartilhada"] --> L02["Aula 02 · Organizations, multi-account<br/>e Control Tower"]
+  L02 --> L03["Aula 03 · IAM e<br/>IAM Identity Center"]
+  L02 --> L04["Aula 04 · VPC, SGs, NACLs<br/>e endpoints"]
+  L03 --> L05["Aula 05 · KMS e<br/>Secrets Manager"]
+  L04 --> L05
+  L02 --> L06["Aula 06 · Detecção e governança"]
+  L03 --> L07["Aula 07 · AWS SRA e<br/>integração on-premises"]
+  L04 --> L07
+  L05 --> L07
+  L06 --> L07
+  L07 --> M10(["Módulo 10 —<br/>Azure e Google Cloud"])
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class M10 control

@@ -1,0 +1,34 @@
+flowchart LR
+  accTitle: Arquitetura As-Is da Ipê Educação
+  accDescr: No colocation ficam o ambiente virtual de aprendizagem, o portal do aluno, o banco MySQL compartilhado pelos dois, o ERP acadêmico em Oracle e o Active Directory. O Microsoft Entra ID é sincronizado com o AD e usado pelo Microsoft 365. Um piloto na AWS foi criado por desenvolvedores em três contas avulsas, fora de uma organização, com usuários IAM e chaves de acesso guardadas como segredos no GitHub; um bucket com documentos de alunos exportados está com acesso público. O piloto lê o ERP por uma VPN de túnel único com rotas para toda a rede do colocation. Os logs ficam em cada servidor e em cada conta, sem SIEM.
+
+  subgraph COLO["Colocation — contrato termina no mês 12"]
+    AVA["Ambiente virtual<br/>de aprendizagem"]
+    PORT["Portal do aluno"]
+    MYSQL[("MySQL compartilhado")]
+    ERP["ERP acadêmico<br/><small>Oracle</small>"]
+    AD["Active Directory"]
+  end
+  ENTRA["Entra ID<br/><small>Microsoft 365</small>"]
+  subgraph AWS["AWS — 3 contas avulsas"]
+    PIL["Piloto do novo AVA"]
+    S3[("Bucket de documentos<br/><small>acesso público</small>")]
+    KEYS["Usuários IAM<br/><small>chaves no GitHub</small>"]
+  end
+  VPN{{"VPN — túnel único<br/><small>rotas para toda a rede</small>"}}
+  ALU(["Alunos e professores"])
+
+  ALU --> AVA & PORT
+  AVA & PORT --> MYSQL
+  PORT --> ERP
+  AD -- "sincronização" --> ENTRA
+  PIL --> VPN --> ERP
+  KEYS -.-> PIL
+  PIL --> S3
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class COLO,AWS zone
+  class VPN,KEYS,S3 untrusted
+  class AD,ENTRA identity

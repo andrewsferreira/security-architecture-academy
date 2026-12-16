@@ -108,6 +108,15 @@ def repository_role(repository: str | None) -> str:
     return "development" if repository.strip().lower() == DEVELOPMENT_REPOSITORY else "public"
 
 
+# Descrição pública do processo de revisão, gravada pelo exportador quando ``human_review`` é essential-path.
+REVIEW_PROCESS = ("Revisão manual do mantenedor pelo percurso essencial da release, "
+                  "complementada por auditorias técnicas e validações automatizadas")
+
+# Alcance da revisão humana declarado pelo mantenedor ao aprovar a release (campo ``human_review``).
+# Sem o campo, vale o formato das releases até a R3: cada item revisado individualmente.
+HUMAN_REVIEW = ("individual", "essential-path")
+
+
 # ------------------------------------------------------- versões de correção
 PUBLICATION_FIELDS = ("version", "title", "status", "candidate", "approved_by", "approved_on",
                       "approved_source_commit", "public_commit", "published_on", "url")

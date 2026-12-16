@@ -1,0 +1,40 @@
+flowchart LR
+  accTitle: Responsabilidade compartilhada em três tipos de serviço
+  accDescr: Em três colunas, a mesma pilha de camadas. Em uma instância EC2, o cliente responde pelos dados, identidades e permissões, aplicação, sistema operacional convidado e regras de security group, e a AWS pela virtualização, hosts, rede e instalações físicas. Em um serviço gerenciado como banco de dados relacional, o cliente responde pelos dados, identidades, configuração do serviço e rede de acesso, e a AWS também pelo sistema operacional e pelo software do banco. Em um serviço abstraído como S3, o cliente responde pelos dados, classificação, cifragem escolhida e políticas de acesso; a AWS opera o resto. Em todos os casos, dados, identidades e configuração permanecem com o cliente.
+
+  subgraph IAAS["Instância EC2 (IaaS)"]
+    direction TB
+    A1["Dados · classificação · cifragem"]:::cust
+    A2["Identidades e permissões"]:::cust
+    A3["Aplicação"]:::cust
+    A4["Sistema operacional convidado<br/><small>patches · hardening</small>"]:::cust
+    A5["Security groups · rotas"]:::cust
+    A6["Virtualização · hosts · rede<br/>física · instalações"]:::aws
+    A1 ~~~ A2 ~~~ A3 ~~~ A4 ~~~ A5 ~~~ A6
+  end
+  subgraph PAAS["Banco gerenciado"]
+    direction TB
+    B1["Dados · classificação · cifragem"]:::cust
+    B2["Identidades e permissões"]:::cust
+    B3["Configuração do serviço<br/><small>versão · parâmetros · backup</small>"]:::cust
+    B4["Rede de acesso<br/><small>sub-redes · security groups</small>"]:::cust
+    B5["Software do banco · SO"]:::aws
+    B6["Virtualização · hosts · rede<br/>física · instalações"]:::aws
+    B1 ~~~ B2 ~~~ B3 ~~~ B4 ~~~ B5 ~~~ B6
+  end
+  subgraph ABS["Serviço abstraído (S3)"]
+    direction TB
+    C1["Dados · classificação · cifragem"]:::cust
+    C2["Identidades e permissões<br/><small>políticas de bucket · IAM</small>"]:::cust
+    C3["Configuração do serviço<br/><small>bloqueio de acesso público ·<br/>versionamento · logs</small>"]:::cust
+    C4["Plataforma · SO"]:::aws
+    C5["Virtualização · hosts · rede<br/>física · instalações"]:::aws
+    C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5
+  end
+
+  IAAS ~~~ PAAS ~~~ ABS
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef cust stroke:#2f74e8,stroke-width:2px
+  classDef aws stroke:#64748b,stroke-width:1px
+  class IAAS,PAAS,ABS zone

@@ -1,0 +1,28 @@
+flowchart LR
+  accTitle: Capacidades de postura e proteção em ambientes multicloud
+  accDescr: Uma camada de políticas comuns, escritas como requisitos lógicos, alimenta cinco capacidades. CSPM avalia configurações e conformidade dos recursos. CWPP protege workloads em execução — máquinas virtuais, containers e funções — com ou sem agente. CIEM avalia identidades e permissões entre nuvens e compara o concedido com o usado. DSPM descobre e classifica dados sensíveis e quem os acessa. A varredura de infraestrutura como código encontra problemas antes da implantação. CNAPP é o nome de mercado para plataformas que reúnem essas capacidades. Os achados são priorizados por exposição, enviados aos donos dos recursos com prazo e ao SIEM.
+
+  POL{{"Políticas comuns<br/><small>requisitos lógicos ·<br/>realização por nuvem</small>"}}
+  subgraph CNAPP["CNAPP (plataforma ou conjunto de ferramentas)"]
+    CSPM["CSPM<br/><small>configuração ·<br/>conformidade</small>"]
+    CWPP["CWPP<br/><small>VMs · containers ·<br/>funções</small>"]
+    CIEM["CIEM<br/><small>permissões concedidas<br/>× usadas</small>"]
+    DSPM["DSPM<br/><small>dados sensíveis ·<br/>quem acessa</small>"]
+    IAC["Varredura de IaC<br/><small>antes da implantação</small>"]
+  end
+  ENV["AWS · Azure ·<br/>Google Cloud · on-premises"]
+  PRIO["Priorização<br/><small>exposição · dado ·<br/>caminho de ataque</small>"]
+  OWN["Donos dos recursos<br/><small>prazo por severidade</small>"]
+  SIEM["SIEM"]
+
+  POL --> CNAPP
+  CNAPP -.-> ENV
+  CNAPP --> PRIO --> OWN
+  PRIO --> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CNAPP zone
+  class POL,CSPM,CWPP,DSPM,IAC,PRIO,SIEM control
+  class CIEM identity

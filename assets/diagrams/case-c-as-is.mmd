@@ -1,0 +1,34 @@
+flowchart LR
+  accTitle: Arquitetura As-Is da Vértice Seguros
+  accDescr: No datacenter da Vértice ficam o Active Directory, o sistema legado de emissão de apólices e o SIEM. O Microsoft Entra ID, sincronizado com o AD, autentica os funcionários no Microsoft 365 e no Azure, onde estão a plataforma de dados e aplicações internas, com ExpressRoute sem cifragem até o datacenter. A insurtech adquirida, Rumo, opera o aplicativo de sinistros em uma organização AWS própria, com outro provedor de identidade e outro time. O aplicativo de sinistros recebe dados de apólices por arquivos enviados todas as noites por SFTP a partir do datacenter, com credencial fixa. Cada ambiente tem suas políticas e suas ferramentas de postura; o SIEM do datacenter não recebe eventos da AWS nem do IdP da Rumo.
+
+  subgraph DC["Datacenter Vértice"]
+    AD["Active Directory"]
+    LEG["Sistema de apólices<br/><small>legado</small>"]
+    SIEM["SIEM"]
+  end
+  ENTRA["Entra ID"]
+  subgraph AZ["Azure — Vértice"]
+    DATA["Plataforma de dados"]
+    APPS["Apps internas"]
+  end
+  subgraph AWS["Organização AWS — Rumo"]
+    SIN["App de sinistros"]
+    SFTP["SFTP<br/><small>credencial fixa</small>"]
+  end
+  IDPR["IdP da Rumo"]
+  ER{{"ExpressRoute<br/><small>sem cifragem</small>"}}
+
+  AD -- "sincronização" --> ENTRA -.-> AZ
+  IDPR -.-> AWS
+  DC --- ER --- AZ
+  LEG -- "arquivos noturnos" --> SFTP --> SIN
+  AZ -. "eventos" .-> SIEM
+  AWS -. "sem integração" .- SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class DC,AZ,AWS zone
+  class ER,SFTP,IDPR untrusted
+  class AD,ENTRA identity

@@ -1,0 +1,28 @@
+flowchart LR
+  accTitle: Modelo C — Aurora, multicloud regulado (To-Be)
+  accDescr: O ambiente de dados de cartão fica concentrado na OU PCI da AWS e em uma zona isolada do datacenter para o autorizador legado, ligadas por conexão cifrada com rotas mínimas — o Azure fica fora do escopo PCI, com segmentação demonstrável. O Entra ID é o IdP único, federado com a AWS, e entra no escopo PCI como sistema que afeta a segurança do CDE. Requisitos lógicos de segurança têm realização em cada ambiente. Um SOC único recebe eventos do datacenter, da AWS e do Azure, normalizados em esquema comum. A postura é avaliada por ferramenta escolhida em ADR. As chaves seguem uma política de criptografia única com inventário central. O parceiro de antecipação assume um papel na AWS com credenciais temporárias, sem SFTP.
+
+  subgraph PCI["Escopo PCI"]
+    AUT["Zona isolada<br/>do datacenter<br/><small>autorizador legado</small>"]
+    PROC["AWS — OU PCI<br/><small>processamento</small>"]
+    AUT <-- "IPsec · rotas mínimas" --> PROC
+  end
+  subgraph CORP["Fora do escopo PCI"]
+    M365["Azure ·<br/>Microsoft 365 ·<br/>apps internas"]
+  end
+  ENTRA["Entra ID<br/><small>IdP único · no escopo PCI</small>"]
+  SOC["SOC único<br/><small>esquema comum</small>"]
+  KEYS["Política de criptografia<br/>e inventário central"]
+  PAR(["Parceiro"])
+
+  ENTRA -.-> PROC & M365
+  PCI & CORP -. "eventos" .-> SOC
+  KEYS -.-> PCI & CORP
+  PAR -- "papel entre contas ·<br/>credencial temporária" --> PROC
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class PCI,CORP zone
+  class SOC,KEYS control
+  class ENTRA identity

@@ -1,0 +1,24 @@
+flowchart TB
+  accTitle: Segredos, certificados e chaves em ambiente híbrido
+  accDescr: Uma política única de criptografia define algoritmos, tamanhos, rotação e donos. A PKI corporativa emite certificados internos e para identidades de workload, com emissão e renovação automatizadas; certificados públicos vêm de autoridade pública por protocolo automatizado, porque a validade máxima vai cair para 47 dias até 2029. Em cada nuvem, o serviço de chaves nativo protege os dados com chaves gerenciadas pelo cliente, e o cofre de segredos nativo entrega segredos em tempo de execução. Gerenciadores de chaves externos ficam reservados a requisitos que exijam chave fora do provedor, com a responsabilidade de disponibilidade transferida ao cliente. Um inventário central registra todas as chaves, certificados e segredos com dono e vencimento.
+
+  POL{{"Política de criptografia<br/><small>algoritmos · rotação · donos</small>"}}
+  subgraph PKI["Certificados"]
+    CA["PKI corporativa<br/><small>internos · workloads</small>"]
+    PUB["CA pública<br/><small>emissão automatizada</small>"]
+  end
+  subgraph CLOUD["Chaves e segredos por nuvem"]
+    K1["AWS KMS ·<br/>Secrets Manager"]
+    K2["Azure Key Vault"]
+    K3["Cloud KMS ·<br/>Secret Manager"]
+  end
+  EXT["Gerenciador externo<br/><small>só com requisito explícito</small>"]
+  INV[("Inventário central<br/><small>dono · vencimento · uso</small>")]
+
+  POL --> PKI & CLOUD & EXT
+  PKI & CLOUD & EXT -.-> INV
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class PKI,CLOUD zone
+  class POL,INV,CA,PUB,K1,K2,K3,EXT control

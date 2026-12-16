@@ -1,0 +1,31 @@
+flowchart TB
+  accTitle: Hierarquia de management groups das Azure Landing Zones
+  accDescr: Abaixo do tenant root group fica um intermediate root management group, pai de todos os demais. O grupo Platform contém Identity, com controladores de domínio ou Entra Domain Services; Management, com o workspace de logs; Connectivity, com hub de rede, firewall e DNS privado; e Security, com o SIEM. O grupo Landing zones contém Corp, para workloads conectados à rede corporativa, Online, para workloads com acesso direto à internet, e Local, para landing zones locais (híbridas). Há ainda Sandboxes, com políticas menos restritivas e isoladas, e Decommissioned, para assinaturas canceladas. Azure Policy atribuída nos management groups é herdada pelas assinaturas; ambientes de desenvolvimento, teste e produção são assinaturas dentro do mesmo grupo, não grupos separados.
+
+  ROOT["Tenant root group"]
+  INT["Intermediate root<br/><small>políticas da organização</small>"]
+  subgraph PLAT["Platform"]
+    ID["Identity<br/><small>DCs · Entra DS</small>"]
+    MGT["Management<br/><small>workspace de logs</small>"]
+    CON["Connectivity<br/><small>hub · Azure Firewall ·<br/>DNS privado</small>"]
+    SEC["Security<br/><small>SIEM</small>"]
+  end
+  subgraph LZ["Landing zones"]
+    CORP["Corp<br/><small>assinaturas prod · dev · teste</small>"]
+    ONL["Online<br/><small>assinaturas prod · dev · teste</small>"]
+    LOC["Local<br/><small>landing zones híbridas</small>"]
+  end
+  SBX["Sandboxes<br/><small>políticas menos restritivas</small>"]
+  DEC["Decommissioned"]
+  POL{{"Azure Policy por<br/>management group<br/><small>herdada pelas assinaturas</small>"}}
+
+  ROOT --> INT
+  INT --> PLAT & LZ & SBX & DEC
+  POL -.-> INT
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class PLAT,LZ zone
+  class POL,MGT,CON,SEC control
+  class ID identity

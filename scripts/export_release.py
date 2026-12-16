@@ -61,6 +61,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import posixpath
 import re
 import shutil
 import subprocess
@@ -70,7 +71,8 @@ from typing import Any
 
 import yaml
 
-from _common import DEVELOPMENT_REPOSITORY, PUBLIC_REPOSITORY, publication_target, release_publications
+from _common import (DEVELOPMENT_REPOSITORY, PUBLIC_REPOSITORY, REVIEW_PROCESS, publication_target,
+                     release_publications)
 from check_changelog import release_changelog
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -297,13 +299,17 @@ def transform_manifest(manifest: dict[str, Any], scope: dict[str, set[str]], mod
     target = publication_target(release)
     approvers = list(target.get("approved_by") or [])
     date = target.get("approved_on")
+    individual = release.get("human_review", "individual") == "individual"
 
     def publish(item: dict[str, Any]) -> None:
         first = item.get("status") != "published" or not item.get("published_on")
         item["status"] = "published"
         if first:
             item["published_on"] = date
-            item["reviewed_by"] = approvers
+            if individual:
+                item["reviewed_by"] = approvers
+            else:
+                item["approved_by"] = approvers
 
     for key in ("modules", "complements"):
         for unit in manifest.get(key) or []:
@@ -536,19 +542,29 @@ def publish_changelog(text: str, version: str, date: dt.date | None) -> str:
         raise ExportError(str(exc)) from exc
 
 
-def publish_page(text: str, approvers: list[str], date: dt.date, rel: str = "") -> str:
+def publish_page(text: str, approvers: list[str], date: dt.date, rel: str = "", human_review: str = "individual",
+                 version: str = "") -> str:
     """Marca como publicada uma página do escopo aprovado.
 
     Não altera o Handbook (``docs/internal/``), que documenta os status, nem as linhas de
     tabela em que o selo é a primeira célula: são definições de status (legendas), não o
     estado de um item.
+
+    "Revisado por <nome>" só é escrito quando a revisão humana foi individual. Nos outros casos, a
+    página registra a aprovação da release e o processo de revisão, sem afirmar leitura item a item.
     """
     if rel.startswith("docs/internal/"):
         return text
     text = STATUS_LINE_RE.sub("status: published", text, count=1)
     names = ", ".join(approvers)
-    text = REVIEWED_RE.sub(f"reviewed_by: [{names}]", text, count=1)
-    text = text.replace(REVIEW_ROW, f"| Revisão técnica | Revisado por {names} — {date.isoformat()} |")
+    if human_review == "individual":
+        text = REVIEWED_RE.sub(f"reviewed_by: [{names}]", text, count=1)
+        text = text.replace(REVIEW_ROW, f"| Revisão técnica | Revisado por {names} — {date.isoformat()} |")
+    else:
+        text = REVIEWED_RE.sub(f"reviewed_by: []\napproved_by: [{names}]", text, count=1)
+        link = posixpath.relpath("docs/about/editorial-process.md", posixpath.dirname(rel) or ".")
+        text = text.replace(REVIEW_ROW, f"| Aprovação da release | {names} — v{version}, {date.isoformat()} |\n"
+                                        f"| Processo de revisão | {REVIEW_PROCESS}. [Entenda o processo]({link}) |")
     lines = text.split("\n")
     for i, line in enumerate(lines):
         if BADGE_IN_REVIEW in line and not line.lstrip().startswith("| " + BADGE_IN_REVIEW):
@@ -620,7 +636,8 @@ def export(release_id: str, mode: str, out: Path, root: Path = ROOT) -> dict[str
         approvers = list(pub["approved_by"])
         for page in (out / "docs").rglob("*.md"):
             text = page.read_text(encoding="utf-8")
-            new = publish_page(text, approvers, pub["approved_on"], page.relative_to(out).as_posix())
+            new = publish_page(text, approvers, pub["approved_on"], page.relative_to(out).as_posix(),
+                               release.get("human_review", "individual"), str(pub["version"]))
             if new != text:
                 page.write_text(new, encoding="utf-8")
 

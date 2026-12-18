@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: Ciclo de validação de controles
+  accDescr: O modelo de ameaças e as mudanças planejadas definem o plano de testes. Os testes, como purple team, simulação automatizada, restauração e tabletop, são executados com regras de engajamento. A observação registra evento, alerta, resposta, decisão e tempo. Os achados entram no plano de ação com dono e prazo. A correção volta ao registro, à detecção, ao plano de resposta ou ao backup, e o novo teste fecha o achado.
+
+  TM["Modelo de ameaças<br/><small>e mudanças</small>"] --> PLAN["Plano de testes<br/><small>regras de engajamento</small>"]
+  PLAN --> RUN{{"Executar<br/><small>purple team · simulação ·<br/>restauração · tabletop</small>"}}
+  RUN --> OBS["Observar<br/><small>evento · alerta · resposta ·<br/>decisão · tempo</small>"]
+  OBS --> FIND["Achados<br/><small>plano de ação</small>"]
+  FIND --> FIX["Correção<br/><small>registro · detecção ·<br/>plano · backup</small>"]
+  FIX -. "novo teste" .-> RUN
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class RUN control

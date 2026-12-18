@@ -15,7 +15,7 @@ objectives:
 minutes: 75
 sources: [GCP-IAM-OVERVIEW, GCP-SA-BEST-PRACTICES, GCP-ORG-POLICY, GCP-VPC-SC, GCP-SCC-OVERVIEW, GCP-AUDIT-LOGS, NIST-SP800-53, CIS-CONTROLS-V8-1]
 further_reading: [GCP-WORKLOAD-IDENTITY-FED, GCP-ENTERPRISE-FOUNDATIONS, AWS-DATA-PERIMETER]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M10
@@ -206,7 +206,7 @@ Critérios de aceite:
 
 ## Como apresentar e justificar
 
-- **Para a diretoria:** "Mesmo que alguém com acesso legítimo tente copiar os dados de clientes para fora, o perímetro impede."
+- **Para a diretoria:** "Mesmo com credencial válida, os dados de clientes não são copiados, pelos serviços protegidos, para um projeto fora do perímetro sem uma regra de saída aprovada. O perímetro não controla o resultado que uma pessoa autorizada recebe numa consulta: para isso, o acesso ao dado sensível parte de um ambiente controlado, e a saída de resultados é aprovada."
 - **Para os times:** "Nada de chaves para guardar; cada pipeline tem a sua identidade."
 - **Para o auditor:** "Restrições de localização e de compartilhamento herdadas da organização, com registro de cada tentativa negada."
 
@@ -305,6 +305,7 @@ Critérios de aceite:
 - Google Cloud. *Best practices for using service accounts securely*. Atualizado em 26/10/2026. *(Lido; chaves, impersonação, contas padrão e restrições por padrão reconferidas em 2026-10-29.)*
 - Google Cloud. *Introduction to the Organization Policy Service*. *(Lido.)*
 - Google Cloud. *Overview of VPC Service Controls*. *(Lido.)*
+- Google Cloud. *Supported products and limitations*, linha do BigQuery: com regra de entrada, o usuário consulta e salva o resultado em arquivo local pelo console. <https://docs.cloud.google.com/vpc-service-controls/docs/supported-products> *(Parcialmente verificada: só a linha do BigQuery, em 2026-12-17. Nenhum serviço foi testado.)*
 - Google Cloud. *Security Command Center overview*. *(Lido.)*
 - Google Cloud. *Cloud Audit Logs overview*. *(Lido.)*
 - NIST. *SP 800-53 Rev. 5* (Release 5.2.0) — AC-6, AC-4, SC-7, IA-5(7), IA-9, CM-6, SI-4 e CA-7 conferidos no catálogo OSCAL.
@@ -327,4 +328,5 @@ Critérios de aceite:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — a frase para a diretoria deixa de dizer que o perímetro impede qualquer cópia por quem tem acesso; ela diz o que o perímetro barra e o que ele não controla |
+| Última atualização | 2026-12-17 |

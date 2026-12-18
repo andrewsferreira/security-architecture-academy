@@ -1,0 +1,16 @@
+flowchart LR
+  accTitle: Ciclo de vida do dado e controles por fase
+  accDescr: Na coleta, minimização e classificação na origem. No armazenamento, ambientes aprovados por nível e cifragem. No uso, acesso por necessidade, mascaramento e registro de acesso. No compartilhamento, contrato e base legal, canal cifrado e prevenção de perda de dados. No arquivamento, retenção definida pelo dono, pela lei e por contrato. Na eliminação, método adequado ao meio, verificável e registrado. O inventário de dados, com dono, classificação e retenção, acompanha todas as fases, e a descoberta automatizada o confere.
+
+  C["Coleta<br/><small>minimização ·<br/>classificação na origem</small>"] --> A["Armazenamento<br/><small>ambiente aprovado ·<br/>cifragem</small>"]
+  A --> U["Uso<br/><small>necessidade · máscara ·<br/>registro</small>"]
+  U --> S["Compartilhamento<br/><small>contrato · canal cifrado ·<br/>DLP</small>"]
+  S --> R["Arquivamento<br/><small>retenção definida</small>"]
+  R --> E["Eliminação<br/><small>método verificável ·<br/>registro</small>"]
+  INV[("Inventário<br/><small>dono · classificação ·<br/>retenção</small>")]
+  DISC["Descoberta<br/>automatizada"]
+  INV -.- A & U & S & R
+  DISC -. "concilia" .-> INV
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class INV,DISC control

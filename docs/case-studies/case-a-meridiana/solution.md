@@ -86,7 +86,7 @@ Três decisões estruturais foram analisadas com matriz de decisão. As análise
 | Decisão | Alternativas | Escolha | ADR |
 |:---|:---|:---|:---|
 | Acesso remoto | VPN com MFA e postura · acesso por aplicação (ZTNA) · desktop virtual | ZTNA, com MFA na VPN atual como transição | [ADR-001](adr-001-remote-access.md) |
-| Segmentação interna | Zonas com firewall interno · microssegmentação por agente · manter rede plana com EDR | Zonas com firewall interno | [ADR-002](adr-002-segmentation.md) |
+| Segmentação interna | Zonas com firewall interno · microsegmentação por agente · manter rede plana com EDR | Zonas com firewall interno | [ADR-002](adr-002-segmentation.md) |
 | Centralização de logs e detecção | SIEM próprio · SIEM com serviço gerenciado de detecção e resposta (MDR) · pilha open source própria | SIEM com MDR | [ADR-003](adr-003-logging.md) |
 
 O fio condutor das três escolhas é a **capacidade da equipe**: com nove pessoas e sem SOC, alternativas que exigem operação intensiva perdem, mesmo quando são tecnicamente superiores.
@@ -220,7 +220,7 @@ Valores fictícios, apenas para exercitar a priorização dentro do orçamento. 
 | Risco residual | Por que permanece | Dono proposto | Revisão |
 |:---|:---|:---|:---|
 | Servidor de etiquetas sem suporte até a substituição | Depende do fornecedor | Diretor de Operações | Mensal até a substituição |
-| Movimentação lateral dentro de uma mesma zona | A segmentação é por zonas, não por host | Gerente de TI | Avaliar microssegmentação para a zona de dados no ano 2 |
+| Movimentação lateral dentro de uma mesma zona | A segmentação é por zonas, não por host | Gerente de TI | Avaliar microsegmentação para a zona de dados no ano 2 |
 | Dependência do provedor de MDR para detecção | Não há SOC próprio | Gerente de TI | Revisão contratual anual com indicadores de resposta |
 | Janela de transição da VPN com MFA (até o ZTNA) | Acesso ainda é à rede, não por aplicação | Gerente de TI | Até a desativação da VPN |
 | Ameaça interna com credenciais legítimas | Controles reduzem, mas não eliminam | Diretoria | Anual |

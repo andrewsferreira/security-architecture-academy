@@ -1,0 +1,15 @@
+flowchart TB
+  accTitle: Hierarquia de chaves, separação de funções e estados
+  accDescr: A chave de cifragem de chaves fica no KMS ou no HSM e cifra as chaves de dados; cada chave de dados cifra um objeto ou registro e é guardada cifrada junto ao dado. Administradores da chave gerenciam a política e o ciclo de vida, sem permissão de uso; as identidades dos workloads usam a chave só nas operações necessárias. A chave passa pelos estados pré-ativação, ativa e desativada, em que só decifra dados antigos; a suspeita de comprometimento leva à troca e, conforme a chave, à recifragem; a destruição deixa ilegível só o que dependia dela.
+
+  KEK{{"KEK no KMS ou HSM<br/><small>nunca sai do serviço</small>"}}
+  KEK -- "cifra" --> DEK["Chave de dados<br/><small>uma por objeto ou registro ·<br/>guardada cifrada com o dado</small>"]
+  DEK -- "cifra" --> DATA[("Dados")]
+  ADM(["Administrador da chave<br/><small>política · ciclo de vida ·<br/>sem uso</small>"]) -. "gerencia" .-> KEK
+  WL(["Identidade do workload<br/><small>só as operações necessárias</small>"]) -. "usa" .-> KEK
+  ST["Estados: pré-ativação → ativa → desativada<br/><small>(só decifra) → destruída · comprometida → trocar</small>"] -.- KEK
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b,stroke-width:2px
+  class KEK control
+  class ADM,WL actor

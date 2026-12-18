@@ -17,7 +17,7 @@ Documentos de provedores refletem o portfólio de cada provedor; a Security Guid
 
 Página lida em 2026-10-23: criada pela conta de gerenciamento ou administrador delegado; contas-membro veem mas não alteram nem excluem; logs em bucket central organizado por conta. Reconferido em 2026-10-29: usuários das contas-membro não conseguem excluir a trilha da organização, ligar ou desligar o registro nem mudar os eventos registrados; só a conta de gerenciamento ou o administrador delegado alteram a trilha; por padrão só a conta de gerenciamento acessa o bucket.
 
-Módulos: M09, M10, M11 · Leitura: Consulta (prioridade 2).
+Módulos: M09, M10, M11, M15 · Leitura: Consulta (prioridade 2).
 
 ### What is AWS Config?
 
@@ -41,7 +41,7 @@ Módulos: M09 · Leitura: Consulta (prioridade 3).
 
 Introdução lida em 2026-10-23: o acesso só deve ser permitido se a identidade for confiável, o recurso for confiável e a rede for esperada. As seções sobre políticas e chaves de condição não foram lidas.
 
-Módulos: M09, M10 · Leitura: Aprofundada (prioridade 3).
+Módulos: M09, M10, M13 · Leitura: Aprofundada (prioridade 3).
 
 ### Disaster Recovery of Workloads on AWS: Recovery in the Cloud
 
@@ -49,7 +49,7 @@ Módulos: M09, M10 · Leitura: Aprofundada (prioridade 3).
 
 Seção 'Disaster recovery options in the cloud' lida em 2026-10-23: caracterização qualitativa de RPO e RTO das quatro estratégias; replicação contínua pode não proteger contra corrupção ou exclusão maliciosa, exigindo backups pontuais ou versionamento; a recuperação de corrupção sempre tem RPO maior que zero.
 
-Módulos: M03, M04, M06, M08, M09, M11 · Leitura: Consulta (prioridade 2).
+Módulos: M03, M04, M06, M08, M09, M11, M12, M15 · Leitura: Consulta (prioridade 2).
 
 ### What is Amazon GuardDuty?
 
@@ -57,7 +57,7 @@ Módulos: M03, M04, M06, M08, M09, M11 · Leitura: Consulta (prioridade 2).
 
 Página lida em 2026-10-23: fontes fundamentais (eventos de gerenciamento do CloudTrail, VPC flow logs, DNS); planos de proteção (AI, S3, EKS, Runtime Monitoring, Malware Protection, RDS, Lambda); gestão multi-conta via Organizations.
 
-Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11, M15 · Leitura: Consulta (prioridade 3).
 
 ### What is Amazon Inspector?
 
@@ -65,7 +65,7 @@ Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: descoberta e varredura contínua; ajuste da pontuação CVSS do NVD ao ambiente (por exemplo, sem caminho de rede para a internet).
 
-Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11, M14 · Leitura: Consulta (prioridade 3).
 
 ### About the migration strategies (7 Rs) — AWS Prescriptive Guidance, Large migration guide
 
@@ -105,7 +105,7 @@ Módulos: M09, M10, M11 · Leitura: Consulta (prioridade 3).
 
 Post lido em 2026-10-23: correlaciona GuardDuty, Inspector, Macie e Security Hub CSPM; exposições em tempo quase real; aba de caminho de ataque potencial; achados em OCSF.
 
-Módulos: M09, M10, M11 · Leitura: Consulta (prioridade 3).
+Módulos: M09, M10, M11, M14 · Leitura: Consulta (prioridade 3).
 
 ### What is Amazon Security Lake?
 
@@ -113,7 +113,7 @@ Módulos: M09, M10, M11 · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: dados ficam em buckets S3 da conta do cliente; fontes nativas (CloudTrail, EKS audit, Route 53 Resolver query logs, Security Hub CSPM, VPC Flow Logs, WAF); fontes personalizadas; regiões de consolidação (rollup) para requisitos de residência. Reconferido em 2026-12-16 na página das fontes nativas (internal-sources): a fonte é "AWS Security Hub CSPM findings", não o Security Hub.
 
-Módulos: M09, M11 · Leitura: Consulta (prioridade 3).
+Módulos: M09, M11, M15 · Leitura: Consulta (prioridade 3).
 
 ### Security Pillar — AWS Well-Architected Framework
 
@@ -234,7 +234,7 @@ Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23. Reconferido em 2026-11-04 (atualizada em 19/08/2026): linguagem baseada em KQL; últimos 14 dias de mudanças de configuração; dados não fortemente consistentes, indexados com pequena latência.
 
-Módulos: M11 · Leitura: Consulta (prioridade 3).
+Módulos: M11, M14 · Leitura: Consulta (prioridade 3).
 
 ### Arquitetura de segurança no Azure — introdução (pt-BR)
 
@@ -326,11 +326,11 @@ Módulos: M10 · Leitura: Consulta (prioridade 3).
 
 ### Cloud Audit Logs overview
 
-`GCP-AUDIT-LOGS` · Google Cloud · Atualizado em 22/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-10-23 · [abrir fonte oficial](https://docs.cloud.google.com/logging/docs/audit)
+`GCP-AUDIT-LOGS` · Google Cloud · Atualizado em 22/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-12-17 · [abrir fonte oficial](https://docs.cloud.google.com/logging/docs/audit)
 
-Página lida em 2026-10-23: Admin Activity e System Event sempre gravados, não desabilitáveis; Data Access desabilitado por padrão exceto BigQuery; Policy Denied gerado por padrão; entradas imutáveis.
+Relida em 2026-12-17: Data Access desligado por padrão, menos no BigQuery; o e-mail de quem chama não é ocultado em acesso bem-sucedido nem em escrita. Antes: Página lida em 2026-10-23: Admin Activity e System Event sempre gravados, não desabilitáveis; Data Access desabilitado por padrão exceto BigQuery; Policy Denied gerado por padrão; entradas imutáveis.
 
-Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
+Módulos: M10, M11, M15 · Leitura: Consulta (prioridade 3).
 
 ### Cloud Asset Inventory overview
 
@@ -338,7 +338,7 @@ Módulos: M10, M11 · Leitura: Consulta (prioridade 3).
 
 Página lida em 2026-10-23: não projetado para consulta em tempo real; eventualmente consistente. Reconferido em 2026-11-04 (atualizada em 26/10/2026): histórico de criação, alteração e exclusão mantido por até 35 dias; não projetado para consulta em tempo real; sincronização periódica.
 
-Módulos: M11 · Leitura: Consulta (prioridade 3).
+Módulos: M11, M14 · Leitura: Consulta (prioridade 3).
 
 ### Enterprise foundations blueprint (formerly security foundations blueprint)
 
@@ -382,15 +382,15 @@ Página lida em 2026-10-23 (revisada em 13/10/2026): sete princípios — securi
 
 Módulos: M02, M10 · Leitura: Consulta (prioridade 3).
 
-### Cloud Native Security and Kubernetes (Overview of Cloud Native Security)
+### Cloud Native Security and Kubernetes
 
-`K8S-SECURITY-OVERVIEW` · The Kubernetes Authors · Página viva — modificada em 02/05/2025 (versão em espanhol) · Leitura online gratuita · redistribuição: não verificada · Parcialmente verificada em 2026-10-23 · [abrir fonte oficial](https://kubernetes.io/docs/concepts/security/overview/)
+`K8S-SECURITY-OVERVIEW` · The Kubernetes Authors · Documentação consultada em 17/12/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-12-17 · [abrir fonte oficial](https://kubernetes.io/docs/concepts/security/cloud-native-security/)
 
-**Conceitos:** Camadas Cloud, Cluster, Container e Code.
+**Conceitos:** Fases Develop, Distribute, Deploy e Runtime.
 
-Conferida a versão em espanhol da página: segurança pensada em camadas (Cloud, Clusters, Containers, Code) e o aviso de que o modelo é uma sugestão, não um teste de política. Recomendações por camada não lidas. A documentação Kubernetes é licenciada pelos autores sob CC BY 4.0 segundo o rodapé do site — não conferido nesta revisão.
+Endereço corrigido em 2026-12-17: `/security/overview/` redireciona para o índice de segurança. Esta página e o índice foram lidos por inteiro na fonte da documentação, no repositório oficial. A página atual organiza a segurança pelas fases do ciclo de vida (Develop, Distribute, Deploy, Runtime) e **não traz mais** o modelo de camadas Cloud, Cluster, Container e Code, que as aulas M00-L01 e M00-L05 citavam; as duas foram corrigidas na v0.5.0. A M07-L05 traz a página só como leitura complementar, com o título atual. Antes: Página em inglês aberta em 2026-12-17: hoje é o índice de segurança, com Cloud Native Security, Pod Security e RBAC; o modelo em camadas não foi visto no trecho lido. Antes: Conferida a versão em espanhol da página: segurança pensada em camadas (Cloud, Clusters, Containers, Code) e o aviso de que o modelo é uma sugestão, não um teste de política. Recomendações por camada não lidas. A documentação Kubernetes é licenciada pelos autores sob CC BY 4.0 segundo o rodapé do site — não conferido nesta revisão.
 
-Módulos: M00, M07 · Leitura: Consulta (prioridade 3).
+Módulos: M00, M07, M12 · Leitura: Consulta (prioridade 3).
 
 ### What is Microsoft Defender for Cloud?
 
@@ -549,6 +549,38 @@ Módulos: M09 · Leitura: Consulta (prioridade 3).
 Página lida em 2026-11-04: por padrão o CloudTrail registra chamadas de API no nível do bucket, não requisições a objetos; eventos de dados (como PutObject) precisam ser habilitados e têm cobrança adicional. A página de diagnóstico de erros 403 do S3 (troubleshoot-403-errors.html), lida no mesmo dia, mostra as mensagens de negação por política de VPC endpoint e diz que esse contexto também aparece nos logs do CloudTrail.
 
 Módulos: M09 · Leitura: Consulta (prioridade 3).
+
+### Pod Security Standards — Kubernetes Documentation
+
+`K8S-POD-SECURITY-STANDARDS` · Kubernetes · Documentação v1.37, modificada em 16/10/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
+
+Página lida em 2026-11-04 (versões v1.35 e atual): descrição dos três perfis — Privileged sem restrições, Baseline bloqueia escalações de privilégio conhecidas, Restricted fortemente restritivo, alinhado às práticas atuais de endurecimento; navegação aponta Pod Security Admission e imposição por rótulos de namespace. As tabelas de regras de cada perfil não foram extraídas pela ferramenta de leitura. Reconferido em 2026-11-04 (revisão da R5): o menu de versões lista a v1.37 como atual e a página foi modificada em 16/10/2026. Tabelas de regras lidas em 2026-11-04 na fonte Markdown da página no repositório oficial kubernetes/website (raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/security/pod-security-standards.md): Baseline — HostProcess, Host Namespaces, Privileged Containers ("Privileged Pods disable most security mechanisms and must be disallowed"), Capabilities, HostPath Volumes, Host Ports, Host Probes / Lifecycle Hooks, AppArmor, SELinux, /proc Mount Type, Seccomp e Sysctls; Restricted — tudo do Baseline mais Volume Types, Privilege Escalation, Running as Non-root ("Containers must be required to run as non-root users"), Running as Non-root user, Seccomp e Capabilities.
+
+Módulos: M12 · Leitura: Consulta (prioridade 2).
+
+### What is Azure Key Vault Managed HSM?
+
+`AZURE-MANAGED-HSM` · Microsoft Learn · Consultado em 04/11/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview)
+
+Página lida em 2026-11-04 (versão localizada lt-lt, conteúdo em inglês): serviço de um único cliente com HSMs validados pelo FIPS 140-3 nível 3; domínio de segurança específico por cliente; RBAC local que administradores do grupo de gerenciamento, da assinatura ou do grupo de recursos não sobrepõem; mesma API do Key Vault; dados não armazenados fora da região; gerenciamento externo de chaves descrito como opção de último recurso para exigências legais ou contratuais, sem cobertura de disponibilidade de ponta a ponta no SLA.
+
+Módulos: M13 · Leitura: Consulta (prioridade 3).
+
+### AWS Backup Vault Lock
+
+`AWS-BACKUP-VAULT-LOCK` · Amazon Web Services · Documentação consultada em 17/12/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-12-17 · [abrir fonte oficial](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)
+
+Relido em 2026-12-17, para as exceções do modo conformidade: carência de no mínimo 3 dias (72 horas) e no máximo 36.500; cofre bloqueado e vazio pode ser excluído; ponto de recuperação em estado EXPIRED pode ser excluído por quem tem backup:DeleteRecoveryPoint, depois de o serviço conferir que a retenção acabou; encerrar a conta leva à exclusão do conteúdo depois de 90 dias de suspensão; retenção "Always" não expira depois da carência. Antes: Lido em 2026-11-04: modo governança gerenciável por quem tem permissão IAM; modo conformidade "cannot be altered or deleted by any user or by AWS" depois do período de carência (mínimo de 3 dias, ou 72 horas, no console e no parâmetro ChangeableForDays da API, até 36.500 dias); com o cofre bloqueado, a exclusão de backups ou a mudança do ciclo de vida é negada inclusive para o usuário root; retenção mínima e máxima por cofre; recuperação com retenção "Always" fica para sempre; ao encerrar a conta, a AWS apaga o conteúdo depois de 90 dias mesmo com o bloqueio.
+
+Módulos: M15 · Leitura: Consulta (prioridade 2).
+
+### Immutable vault for Azure Backup
+
+`AZURE-BACKUP-IMMUTABLE-VAULT` · Microsoft · Documentação consultada em 04/11/2026 · Leitura online gratuita · redistribuição: não verificada · Verificada em 2026-11-04 · [abrir fonte oficial](https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept)
+
+Lido em 2026-11-04: estados desabilitado, habilitado (reversível) e habilitado e bloqueado ("Immutability locking is irreversible"), com armazenamento WORM onde a região e a carga têm suporte — nas demais, a imutabilidade bloqueada é imposta pelo serviço de backup até a migração automática para WORM; bloqueia excluir pontos de recuperação antes da expiração e reduzir a retenção da política; imutabilidade pela política ou por duração específica. A página não trata de autorização multiusuário nem de exclusão reversível.
+
+Módulos: M15 · Leitura: Consulta (prioridade 2).
 
 ## Hybrid & Multicloud Architecture
 

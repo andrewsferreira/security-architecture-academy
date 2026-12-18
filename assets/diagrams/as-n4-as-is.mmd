@@ -1,0 +1,43 @@
+flowchart TB
+  accTitle: Sabiá Logística — arquitetura atual (cenário da avaliação integradora do Nível 4)
+  accDescr: Clientes, motoristas e embarcadores chegam à nuvem. A maior parte do tráfego passa pelo gateway de API; a versão 1 da API é alcançada diretamente no balanceador, sem gateway. Atrás deles, 38 microsserviços compartilham um namespace e uma conta de serviço no cluster. O banco, as fotos de entrega e o data lake usam uma única chave. No datacenter ficam o Active Directory, o ERP e o roteirizador, que roda em sistema sem suporte e é acessado pelo fornecedor por uma VPN permanente com conta compartilhada. A Curió Entregas, adquirida, tem confiança bidirecional com o Active Directory. O SIEM do SOC terceirizado recebe o firewall, o Active Directory e o EDR da sede, e nada da nuvem nem do gateway.
+
+  CLI(["Destinatários e<br/>motoristas"])
+  EMB(["400 embarcadores"])
+  FOR(["Fornecedor do<br/>roteirizador"])
+  REP(["Repositório público<br/><small>token e segredo HMAC</small>"])
+
+  subgraph NUV["Nuvem — conta de produção"]
+    GW["Gateway de API<br/><small>v2 · registros por 7 dias</small>"]
+    V1["API v1<br/><small>sem gateway</small>"]
+    MS["38 microsserviços<br/><small>1 namespace · 1 conta de serviço</small>"]
+    DB[("Entregas, fotos<br/>e data lake<br/><small>uma só chave</small>")]
+    BK[("Backups<br/><small>mesma conta</small>")]
+  end
+  subgraph DC["Datacenter"]
+    AD["Active Directory"]
+    ERP["ERP"]
+    ROT["Roteirizador<br/><small>sistema sem suporte</small>"]
+  end
+  CUR["Curió Entregas<br/><small>adquirida · AD próprio</small>"]
+  SIEM["SIEM do SOC terceirizado<br/><small>sem nuvem · sem gateway</small>"]
+
+  CLI --> GW
+  EMB --> GW
+  EMB -- "31 ainda usam" --> V1
+  GW --> MS
+  V1 --> MS --> DB --> BK
+  FOR -- "VPN permanente" --> ROT
+  ROT --- ERP
+  MS -- "rotas" --- ROT
+  AD -- "identidade federada" --> NUV
+  CUR -- "confiança bidirecional" --- AD
+  AD -- "registros" --> SIEM
+  REP -.-> GW
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class NUV,DC zone
+  class V1,ROT,FOR,REP,CUR untrusted
+  class AD identity

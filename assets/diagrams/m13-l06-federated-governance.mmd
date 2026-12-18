@@ -1,0 +1,16 @@
+flowchart LR
+  accTitle: Governança federada de dados com eliminação propagada
+  accDescr: Um fórum de governança com segurança, privacidade, jurídico e plataforma define políticas globais de classificação, retenção, acesso e regiões. Cada plataforma — data lake, bancos, mensageria e SaaS — aplica as políticas por mecanismo. Os produtos de dados publicam no catálogo a finalidade, a base legal, a classificação, a retenção e o dono, e a linhagem liga a origem às réplicas, aos derivados e aos terceiros. Um pedido de titular ou o fim de uma retenção vira um evento que o orquestrador envia a cada sistema da linhagem; cada um confirma, e o resultado fica registrado como evidência para o encarregado.
+
+  FORUM["Fórum de governança<br/><small>políticas globais</small>"] --> PLAT["Plataformas<br/><small>políticas aplicadas<br/>por mecanismo</small>"]
+  PROD["Produtos de dados<br/><small>donos locais</small>"] --> CAT[("Catálogo<br/><small>finalidade · base legal ·<br/>retenção · dono</small>")]
+  LIN[("Linhagem<br/><small>origem → réplicas →<br/>derivados → terceiros</small>")]
+  CAT --- LIN
+  REQ(["Pedido de titular<br/>ou fim de retenção"]) --> ORQ{{"Orquestrador<br/>de eventos"}}
+  LIN -.-> ORQ
+  ORQ --> S1["Sistema de origem"] & S2["Réplicas e<br/>data lake"] & S3["Terceiros"]
+  S1 & S2 & S3 -. "confirmação" .-> EV[("Evidência<br/><small>para o encarregado</small>")]
+  PLAT -.- PROD
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class ORQ,EV control

@@ -21,7 +21,7 @@ from test_level1_matrices import exercise, letter, matrices
 
 MANIFEST = load_manifest()
 MODULES = {m["id"]: m for m in MANIFEST["modules"]}
-REVIEWED = ["M05", "M06", "M07", "M08", "M09", "M10", "M11"]
+REVIEWED = ["M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15"]
 SECTIONS = (
     "Resumo", "Conceito", "Fundamentos técnicos", "Exemplo empresarial", "Arquitetura tradicional",
     "Controles e padrões relevantes", "Aplicabilidade", "Como especificar", "Trade-offs", "Como validar",

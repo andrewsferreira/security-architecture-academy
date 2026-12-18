@@ -1,0 +1,14 @@
+flowchart LR
+  accTitle: Caminhos de ataque e ponto de estrangulamento
+  accDescr: Três caminhos de ataque partem de pontos de entrada diferentes: um serviço exposto à internet com vulnerabilidade explorável, um usuário com credencial roubada e um fornecedor com acesso remoto. Os três chegam a servidores intermediários e convergem numa conta de serviço com privilégio excessivo, que tem acesso administrativo ao sistema de pagamentos. Corrigir essa conta, o ponto de estrangulamento, quebra os três caminhos de uma vez.
+
+  E1(["Serviço exposto<br/>com vulnerabilidade"]) --> H1["Servidor de aplicação"]
+  E2(["Credencial<br/>de usuário roubada"]) --> H2["Estação"]
+  E3(["Acesso remoto<br/>de fornecedor"]) --> H3["Servidor de salto"]
+  H1 & H2 & H3 --> CP{{"Conta de serviço<br/>com privilégio excessivo<br/><small>ponto de estrangulamento</small>"}}
+  CP --> TGT[("Sistema de pagamentos")]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CP identity
+  class TGT control

@@ -1,0 +1,16 @@
+flowchart TB
+  accTitle: Arquitetura de detecção e resposta
+  accDescr: As fontes enviam ao repositório central. O XDR correlaciona endpoint, identidade e e-mail e envia incidentes ao SIEM, que correlaciona com as demais fontes e abre casos. O SOAR enriquece, pede aprovação e executa ações no EDR, no provedor de identidade e no firewall. O analista, interno ou do serviço gerenciado, decide os casos e as ações de maior impacto.
+
+  SRC["Fontes<br/><small>endpoint · identidade · e-mail ·<br/>borda · nuvem · aplicações</small>"] --> REP[("Repositório central")]
+  SRC --> XDR{{"XDR<br/><small>endpoint · identidade · e-mail</small>"}}
+  REP --> SIEM{{"SIEM<br/><small>demais fontes · correlação</small>"}}
+  XDR -- "incidentes" --> SIEM
+  SIEM -- "casos" --> SOAR["SOAR<br/><small>enriquecer · recomendar ·<br/>conter com limite</small>"]
+  SOAR <--> AN(["Analista<br/><small>interno ou MDR</small>"])
+  SOAR --> ACT["Ações<br/><small>EDR · provedor de identidade ·<br/>firewall</small>"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef actor stroke:#64748b
+  class XDR,SIEM control
+  class AN actor

@@ -1,12 +1,12 @@
 flowchart TB
   accTitle: Decisão de onde colocar um workload ou conjunto de dados
-  accDescr: A decisão começa pela classificação dos dados e pelos requisitos legais e contratuais. Se há dados pessoais transferidos para fora do Brasil, é preciso um mecanismo válido de transferência internacional, como cláusulas-padrão da ANPD. Se há requisito de controle exclusivo de chaves, avalia-se gerenciador externo de chaves, aceitando o custo de disponibilidade. Em seguida vêm os requisitos de latência para os usuários e sistemas dependentes, que podem exigir região próxima ou permanência on-premises. Depois, o custo de saída: quais serviços são proprietários, como os dados seriam exportados e em quanto tempo. A decisão final registra o ambiente escolhido, o plano de saída e a data de revisão em um ADR.
+  accDescr: A decisão começa pela classificação dos dados e pelos requisitos legais e contratuais. Se há dados pessoais transferidos para fora do Brasil, é preciso um mecanismo válido de transferência internacional, como cláusulas-padrão da ANPD. Se há requisito de chave fora do provedor, avalia-se gerenciador externo de chaves, aceitando o custo de disponibilidade; ele não controla o dado que o serviço já decifrou. Em seguida vêm os requisitos de latência para os usuários e sistemas dependentes, que podem exigir região próxima ou permanência on-premises. Depois, o custo de saída: quais serviços são proprietários, como os dados seriam exportados e em quanto tempo. A decisão final registra o ambiente escolhido, o plano de saída e a data de revisão em um ADR.
 
   START(["Workload ou<br/>conjunto de dados"]) --> CLS["Classificação e<br/>requisitos legais e contratuais"]
   CLS --> Q1{"Dados pessoais<br/>saem do Brasil?"}
   Q1 -- "sim" --> T1["Mecanismo de transferência<br/>internacional válido"]
   Q1 -- "não" --> Q2
-  T1 --> Q2{"Controle exclusivo<br/>de chaves exigido?"}
+  T1 --> Q2{"Chave fora do<br/>provedor exigida?"}
   Q2 -- "sim" --> T2["Gerenciador externo<br/><small>aceitar custo de<br/>disponibilidade</small>"]
   Q2 -- "não" --> Q3
   T2 --> Q3{"Latência exige<br/>proximidade?"}

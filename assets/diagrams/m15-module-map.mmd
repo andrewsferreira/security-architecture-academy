@@ -1,0 +1,14 @@
+flowchart LR
+  accTitle: Mapa do Módulo 15
+  accDescr: O módulo começa pela arquitetura de logging e telemetria, que sustenta a aula de SIEM, SOAR, XDR e EDR. Dela partem a detecção em ambientes híbridos e a resposta a incidentes e gestão de crises. A resposta leva à resiliência contra ransomware e à segurança da cadeia de suprimentos. Detecção e resposta convergem na validação de controles e nos exercícios tabletop.
+
+  L01["Aula 01 · Logging<br/>e telemetria"] --> L02["Aula 02 · SIEM, SOAR,<br/>XDR e EDR"]
+  L02 --> L03["Aula 03 · Detecção<br/>híbrida"]
+  L02 --> L04["Aula 04 · Resposta<br/>e crise"]
+  L04 --> L05["Aula 05 · Resiliência<br/>contra ransomware"]
+  L03 --> L06["Aula 06 · Validação<br/>e tabletop"]
+  L04 --> L06
+  L04 --> L07["Aula 07 · Cadeia<br/>de suprimentos"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class L07 control

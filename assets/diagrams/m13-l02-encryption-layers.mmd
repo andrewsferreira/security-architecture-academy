@@ -1,0 +1,17 @@
+flowchart LR
+  accTitle: Camadas de cifragem de uma aplicação
+  accDescr: O cliente chama o gateway por TLS 1.2 ou 1.3. Entre os serviços, o tráfego usa TLS mútuo. A aplicação cifra no campo os identificadores e atributos sensíveis com uma chave do cofre antes de gravar. O banco aplica cifragem transparente aos arquivos de dados e backups. O serviço de armazenamento cifra os objetos com uma chave gerenciada pela organização. Quando dados restritos são processados em infraestrutura de terceiros, o processamento ocorre num ambiente de execução confiável atestado, que só recebe a chave depois da verificação da atestação.
+
+  CLI(["Cliente"]) -- "TLS 1.2/1.3" --> GW{{"Gateway"}}
+  GW -- "mTLS" --> APP["Aplicação<br/><small>cifragem no campo</small>"]
+  VAULT["Cofre de chaves<br/><small>chave da organização</small>"]
+  APP <-.-> VAULT
+  APP --> DB[("Banco<br/><small>cifragem transparente</small>")]
+  APP --> OBJ[("Armazenamento<br/><small>chave da organização</small>")]
+  TEE["Ambiente de execução<br/>confiável atestado<br/><small>dados em uso</small>"]
+  VAULT -. "chave liberada após<br/>verificar a atestação" .-> TEE
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class GW,TEE control
+  class VAULT identity

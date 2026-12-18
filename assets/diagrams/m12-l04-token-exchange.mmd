@@ -1,0 +1,19 @@
+sequenceDiagram
+  accTitle: Propagação de identidade com troca de token
+  accDescr: O portal do lojista obtém do servidor de autorização um token de acesso curto, restrito ao remetente por DPoP e com audiência para o serviço de pedidos. O portal chama o serviço de pedidos com o token e a prova DPoP. O serviço de pedidos valida o token, consulta a política central e, para criar o estorno, apresenta o token do lojista ao servidor de autorização, autenticando-se por mTLS; recebe um novo token com audiência só para o serviço de estornos, escopo estorno criar e o ator registrado. O serviço de estornos valida o novo token, consulta a política central sobre o limite do lojista e cria o estorno.
+  participant P as Portal do lojista
+  participant AS as Servidor de autorização
+  participant PED as Serviço de pedidos
+  participant EST as Serviço de estornos
+  participant PDP as Política central
+  P->>AS: Autenticação do lojista
+  AS-->>P: Token curto · DPoP · aud = pedidos
+  P->>PED: Requisição + token + prova DPoP
+  PED->>PDP: O lojista pode pedir estorno?
+  PDP-->>PED: Permitido
+  PED->>AS: Troca de token (mTLS) · subject = lojista
+  AS-->>PED: Token · aud = estornos · escopo estorno:criar · act = pedidos
+  PED->>EST: Criar estorno + novo token
+  EST->>PDP: Dentro do limite diário?
+  PDP-->>EST: Permitido
+  EST-->>PED: Estorno criado

@@ -401,6 +401,8 @@ Critérios de aceite:
 
     - [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](../../assessments/level-3-integrative.md)
 
+    Em seguida: [Módulo 12 — Application Security Architecture](../../modules/12-application-security/index.md).
+
 <!-- next-steps:end -->
 
 ## Referências

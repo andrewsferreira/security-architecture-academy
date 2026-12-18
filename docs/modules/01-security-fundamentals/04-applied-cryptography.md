@@ -13,9 +13,9 @@ objectives:
   - Identificar erros de uso frequentes em arquiteturas.
   - Situar a transição para algoritmos pós-quânticos e o conceito de agilidade criptográfica.
 minutes: 75
-sources: [BOOK-ANDERSON-SE3, NIST-SP800-57-PT1-R5, NIST-FIPS-203, NIST-IR-8547]
+sources: [BOOK-ANDERSON-SE3, NIST-SP800-57-PT1-R5, NIST-FIPS-203, NIST-IR-8547-FINAL, NIST-PQC-STATEMENT-2026-12, AWS-S3-SSE-KMS, GCP-STORAGE-CMEK, AZURE-STORAGE-CMK]
 further_reading: [RFC-9846]
-last_updated: 2026-10-23
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M01
 ---
@@ -96,7 +96,7 @@ A segurança depende de como as chaves são geradas, armazenadas, usadas, trocad
 
 ### Pós-quântica e agilidade criptográfica
 
-Computadores quânticos suficientemente grandes quebrariam os algoritmos assimétricos usados hoje (RSA e curvas elípticas). Em agosto de 2024, o NIST publicou os primeiros padrões pós-quânticos: **FIPS 203** (ML-KEM, para encapsulamento de chaves), **FIPS 204** (assinatura baseada em reticulados) e **FIPS 205** (assinatura baseada em hash). Em novembro de 2024, publicou o rascunho do **NIST IR 8547**, que propõe a transição dos algoritmos vulneráveis — ainda um rascunho público, não uma norma final.
+Computadores quânticos suficientemente grandes quebrariam os algoritmos assimétricos usados hoje (RSA e curvas elípticas). Em agosto de 2024, o NIST publicou os primeiros padrões pós-quânticos: **FIPS 203** (ML-KEM, para encapsulamento de chaves), **FIPS 204** (assinatura baseada em reticulados) e **FIPS 205** (assinatura baseada em hash). Em outubro de 2026, publicou a versão final do **NIST IR 8547**, com o calendário de transição: os algoritmos de assinatura e de estabelecimento de chaves vulneráveis (RSA, ECDSA, EdDSA, Diffie-Hellman e MQV) ficam **descontinuados depois de 2030** e **proibidos depois de 2035** nos padrões do NIST. Em 3 de dezembro de 2026, o NIST anunciou que publicará em breve um calendário revisado, com prazos mais curtos: trate essas datas como limite, não como meta. O calendário vale para os padrões do NIST e não cria obrigação no Brasil.
 
 Duas consequências para arquitetos:
 
@@ -193,26 +193,47 @@ Duas consequências para arquitetos:
 
 !!! question "Cenário: armazenar documentos de pacientes na Lumen"
 
-    A Lumen vai armazenar laudos em PDF em um serviço de armazenamento de objetos. Propostas: (A) cifragem padrão do serviço, com chave gerenciada pelo provedor; (B) cifragem do serviço com chave gerenciada pela Lumen no KMS, com política de acesso à chave restrita à aplicação de laudos; (C) cifragem na aplicação antes do envio, com chaves por paciente em HSM próprio.
+    A Lumen vai armazenar laudos em PDF em um serviço de armazenamento de objetos, **ainda não escolhido**. O comitê de privacidade exige que uma identidade com leitura no armazenamento, mas fora da aplicação de laudos, não consiga abrir os arquivos. Propostas: (A) cifragem padrão do serviço, com chave gerenciada pelo provedor; (B) cifragem do serviço com chave gerenciada pela Lumen no KMS, com política de acesso à chave restrita à aplicação de laudos; (C) cifragem na aplicação antes do envio, com chaves por paciente em HSM próprio; (D) cifragem na aplicação antes do envio, com chave gerenciada pela Lumen no KMS.
 
-    Critérios: separação entre acesso aos dados e acesso às chaves, operação e recuperação, e custo.
+    Critérios: separação entre acesso aos dados e acesso às chaves, operação e recuperação, e custo. Antes de pontuar B, responda: **quem pede a decifração ao KMS, o leitor ou o serviço?**
 
 ??? success "Resolução de referência"
 
-    | Critério | Peso | A — Chave do provedor | B — Chave da Lumen no KMS | C — Cifragem na aplicação com HSM |
-    |:---|:---|:---|:---|:---|
-    | Separação entre acesso aos dados e às chaves | 3 | 1 | 3 | 3 |
-    | Operação e recuperação | 2 | 3 | 2 | 1 |
-    | Custo | 1 | 3 | 2 | 1 |
-    | **Total ponderado** | | **12** | **15** | **12** |
+    **Primeiro, quem decifra.** "Chave gerenciada pela organização" descreve dois modelos diferentes:
 
-    **Recomendação: B.**
+    | Modelo | Quem precisa de permissão na chave | Exemplos | Efeito sobre quem tem leitura no armazenamento |
+    |:---|:---|:---|:---|
+    | **1 — O leitor é conferido na chave** | A identidade que lê o arquivo | Amazon S3 com SSE-KMS | Sem permissão na chave, não abre o arquivo |
+    | **2 — O serviço decifra com a própria identidade** | A identidade do serviço | Google Cloud Storage e Azure Storage com chave do cliente | Abre o arquivo, mesmo sem permissão na chave |
 
-    - **A** protege contra roubo de mídia física, mas qualquer identidade com acesso ao armazenamento lê os laudos — a separação entre "acesso ao armazenamento" e "acesso à chave" não existe.
-    - **B** cria uma segunda condição para ler os dados: ter permissão na chave, controlada pela Lumen e restrita à aplicação; permite auditar o uso da chave e revogá-la.
-    - **C** oferece o maior isolamento, mas acrescenta complexidade alta (gestão de milhões de chaves, recuperação, busca) e custo de HSM que dificilmente se justifica para o porte da Lumen.
+    **Depois, a matriz.** B aparece duas vezes, porque a nota de separação depende do modelo. Nota 3 em separação: quem tem só leitura no armazenamento não abre o arquivo, e quem administra a chave não administra o armazenamento. Nota 1: quem tem leitura no armazenamento abre o arquivo.
 
-    O ponto central: **o valor da cifragem está em separar quem tem acesso aos dados de quem tem acesso às chaves**.
+    | Critério | Peso | A — Provedor | B — Modelo 1 | B — Modelo 2 | C — HSM próprio | D — App e KMS |
+    |:---|:---|:---|:---|:---|:---|:---|
+    | Separação entre acesso aos dados e às chaves | 3 | 1 | 3 | 1 | 3 | 3 |
+    | Operação e recuperação | 2 | 3 | 2 | 2 | 1 | 1 |
+    | Custo | 1 | 3 | 2 | 2 | 1 | 2 |
+    | **Total ponderado** | | **12** | **15** | **9** | **12** | **13** |
+
+    **Filtro:** a exigência do comitê elimina A em qualquer caso e elimina B no modelo 2. As colunas ficam na tabela só para comparação.
+
+    **Recomendação, conforme o serviço escolhido:**
+
+    | Situação | Recomendação | Premissas que a sustentam |
+    |:---|:---|:---|
+    | Modelo 1, com administradores diferentes para a chave e o armazenamento | **B** (15) | O serviço nega a leitura a quem não tem permissão na chave, e isso foi testado |
+    | Modelo 1, com os mesmos administradores nos dois | Nenhuma ainda | Um único administrador abre os dois acessos. A separação de B cai para 2 e o total, para 12; a de D também cai, e o total vai a 10. Separe a administração e refaça a conta |
+    | Modelo 2 | **D** (13) | O arquivo já chega cifrado ao serviço, e só a aplicação de laudos usa a chave |
+
+    - **A** protege contra o roubo de mídia física, mas não contra quem tem leitura no armazenamento.
+    - **B** separa a guarda da chave, permite auditar o uso e cortar o acesso de todos. Só barra o **leitor** no modelo 1. No modelo 2, esses ganhos continuam, mas não atendem ao comitê.
+    - **C** barra o leitor, com complexidade alta (milhões de chaves, recuperação, busca) e custo de HSM que dificilmente se justifica para o porte da Lumen.
+    - **D** barra o leitor sem HSM próprio. O preço fica na aplicação: todo sistema que lê laudos precisa decifrar, e um erro na gestão das chaves torna os arquivos ilegíveis.
+    - **Teste que decide:** com uma identidade que tem leitura no armazenamento e **não** tem permissão na chave, tente abrir um laudo. Se abrir, o serviço segue o modelo 2 para esse leitor.
+    - **Risco residual:** em B e em D, a aplicação de laudos comprometida continua lendo tudo o que pode decifrar. O corte pela chave também não é instantâneo: depende de propagação e de cache em cada serviço.
+    - **O que mudaria a decisão:** se a única ameaça fosse o roubo de mídia, o filtro sairia, e A bastaria, com o menor custo. Se a exigência fosse só auditar o uso e poder cortar o acesso de todos, B serviria nos dois modelos.
+
+    O ponto central: **o valor da cifragem está em separar quem tem acesso aos dados de quem tem acesso às chaves**. Essa separação só alcança o leitor quando a permissão dele é conferida na chave ou quando o dado já chega cifrado ao serviço.
 
 ## Pontos-chave
 
@@ -229,7 +250,11 @@ Duas consequências para arquitetos:
 - R. Anderson. *Security Engineering*, 3ª ed. Cap. 5 *Cryptography*. <https://www.cl.cam.ac.uk/archive/rja14/book.html> *(capítulo localizado pelo sumário)*.
 - NIST. *SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management: Part 1 – General*. 2020. <https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final> — ciclo de vida e cryptoperiods de chaves. *(Página oficial conferida.)*
 - NIST. *FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard*; *FIPS 204 — Module-Lattice-Based Digital Signature Standard*; *FIPS 205 — Stateless Hash-Based Digital Signature Standard*. 13/08/2024. <https://csrc.nist.gov/pubs/fips/203/final>
-- NIST. *IR 8547 — Transition to Post-Quantum Cryptography Standards* (Initial Public Draft). 12/11/2024. <https://csrc.nist.gov/pubs/ir/8547/ipd> — proposta de transição; ainda não final.
+- NIST. *IR 8547 — Transition to Post-Quantum Cryptography Standards*. Final, 27/10/2026. <https://csrc.nist.gov/pubs/ir/8547/final> — calendário de transição (Sec. 4.1.1 e Tabela 2, assinaturas; Sec. 4.1.2 e Tabela 4, estabelecimento de chaves). *(PDF oficial conferido em 2026-12-16.)*
+- NIST. *NIST Statement on Implications of Recent Research on Cryptographic Security*. 03/12/2026. <https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security> — anúncio da revisão do calendário.
+- AWS. *Using server-side encryption with AWS KMS keys (SSE-KMS)*. <https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html> — quem baixa o objeto precisa de permissão para decifrar com a chave. *(Lido em 2026-12-16.)*
+- Google Cloud. *Customer-managed encryption keys — Cloud Storage*. <https://docs.cloud.google.com/storage/docs/encryption/customer-managed-keys> — o agente de serviço cifra e decifra. *(Reconferido em 2026-12-17.)*
+- Microsoft. *Customer-managed keys for Azure Storage encryption*. <https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview> — a permissão na chave é da identidade gerenciada da conta. *(Reconferido em 2026-12-17.)*
 
 ### Leitura complementar
 
@@ -246,4 +271,6 @@ Duas consequências para arquitetos:
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Andrews Ferreira — 2026-10-27 |
-| Última atualização | 2026-10-23 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — NIST IR 8547: de rascunho para a versão final, com o calendário de transição |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Exercício de decisão: a recomendação passa a depender de quem decifra em cada serviço; alternativa D e matriz refeitas |
+| Última atualização | 2026-12-17 |

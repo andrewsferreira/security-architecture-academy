@@ -14,7 +14,7 @@ objectives:
 minutes: 45
 sources: [MS-SC100-GUIDE, MS-MCRA, AZURE-LANDING-ZONE, MS-ENTERPRISE-ACCESS-MODEL, NIST-SP800-53, CIS-CONTROLS-V8-1]
 further_reading: [MS-SC100-PATH, AZURE-WAF-SECURITY, MS-DEFENDER-FOR-CLOUD]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M10
@@ -101,7 +101,7 @@ A Microsoft observa que versões localizadas do guia costumam ser atualizadas ce
 | Microsoft 365 e Copilot | — | Defender for Office 365, Intune, controles do Microsoft 365 Copilot |
 | IA: adoção segura, alinhamento ao MCSB e dados em workloads de IA | Complemento de segurança de IA e identidades não humanas | Segurança de serviços de IA do Azure |
 
-A tabela agrupa por tema os itens de habilidade do guia vigente. Os Módulos 12 a 17 e o complemento de IA ainda não foram publicados; aparecem conforme o planejamento do currículo.
+A tabela agrupa por tema os itens de habilidade do guia vigente. Os Módulos 12 a 15 entram no portal com a Release 5, e os Módulos 16 e 17 e o complemento de IA, com a Release 6. Até lá, aparecem conforme o planejamento do currículo.
 
 A leitura da tabela mostra o padrão do exame: o **raciocínio de arquitetura** (priorizar, separar planos, decidir com base em risco, alinhar a referências) é transferível; o **mapeamento para produtos** é específico e exige estudo dirigido.
 
@@ -311,4 +311,5 @@ Critérios de aceite do plano de estudo:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — a frase sobre os Módulos 12 a 17 passa a dizer em que release cada grupo entra |
+| Última atualização | 2026-12-17 |

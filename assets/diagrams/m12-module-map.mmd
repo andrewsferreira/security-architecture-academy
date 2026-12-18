@@ -1,0 +1,17 @@
+flowchart LR
+  accTitle: Mapa do Módulo 12
+  accDescr: O módulo começa pelo desenvolvimento seguro com o SSDF e DevSecOps, que leva à especificação de requisitos com o ASVS e à cadeia de suprimentos de software. Os requisitos sustentam a arquitetura de segurança de APIs, que leva à autenticação e à autorização distribuídas; as duas sustentam o gateway de API e a service mesh, base da segurança de microsserviços e containers. Containers e o desenvolvimento seguro levam à cadeia de suprimentos, e esta, com o desenvolvimento seguro, às verificações automatizadas e ao SBOM.
+
+  L01["Aula 01 · Secure SDLC<br/>e DevSecOps"] --> L02["Aula 02 · OWASP ASVS<br/>como requisitos"]
+  L02 --> L03["Aula 03 · Arquitetura<br/>de API Security"]
+  L03 --> L04["Aula 04 · Autenticação e<br/>autorização distribuídas"]
+  L03 --> L05["Aula 05 · Gateway, service<br/>mesh e mTLS"]
+  L04 --> L05
+  L05 --> L06["Aula 06 · Microsserviços<br/>e containers"]
+  L01 --> L07["Aula 07 · CI/CD, IaC e<br/>supply chain"]
+  L06 --> L07
+  L07 --> L08["Aula 08 · SAST, DAST, SCA,<br/>segredos e SBOM"]
+  L01 --> L08
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class L07,L08 control

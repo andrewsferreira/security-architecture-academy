@@ -19,7 +19,7 @@ Os estudos de caso colocam o estudante no papel de arquiteto diante de uma deman
 | [**Caso B — Migração para AWS (Ipê Educação)**](case-b-ipe/index.md) | Ipê Educação: saída de um colocation em doze meses, piloto em contas avulsas que expôs documentos de alunos, landing zone, identidade do pipeline, integração com o ERP e semana de provas | Módulos 9 e 11 | <span class="saa-status saa-status--published">Published</span> |
 | [**Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)**](case-c-vertice/index.md) | Vértice Seguros: AD e sistema de apólices legado no datacenter, Azure, insurtech adquirida na AWS com outro IdP, integração por SFTP com credencial fixa e uma política para todos os ambientes | Módulos 10 e 11 | <span class="saa-status saa-status--published">Published</span> |
 | **Caso D — Grupo empresarial com subsidiárias** | Holding com subsidiárias independentes, tecnologias heterogêneas e governança transversal | Módulo 16 | <span class="saa-status saa-status--planned">Planned</span> |
-| **Caso E — Programa corporativo de Vulnerability Management** | Múltiplos ambientes, baixa cobertura de ativos, responsáveis difusos e priorização insuficiente | Módulo 14 | <span class="saa-status saa-status--planned">Planned</span> |
+| [**Caso E — Programa corporativo de Vulnerability Management (Jatobá Varejo)**](case-e-jatoba/index.md) | Jatobá Varejo: datacenter, três nuvens, 140 lojas, centros de distribuição com automação de fornecedor e um marketplace adquirido; baixa cobertura de ativos, responsáveis difusos, priorização só pelo CVSS e uma invasão por VPN fora do inventário | Módulo 14 | <span class="saa-status saa-status--published">Published</span> |
 
 <!-- case-studies:end -->
 

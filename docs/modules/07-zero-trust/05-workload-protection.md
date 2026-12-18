@@ -15,7 +15,7 @@ objectives:
 minutes: 60
 sources: [NIST-SP800-207A, NIST-SP800-207, NIST-SP800-215, SPIFFE-CONCEPTS, NIST-SP800-53]
 further_reading: [NIST-SP800-204, K8S-SECURITY-OVERVIEW, GCP-WORKLOAD-IDENTITY-FED]
-last_updated: 2026-10-29
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M07
 ---
@@ -274,7 +274,7 @@ Critérios de aceite:
 ### Leitura complementar
 
 - NIST. *SP 800-204 — Security Strategies for Microservices-based Application Systems*.
-- Kubernetes. *Security overview*.
+- Kubernetes. *Cloud Native Security and Kubernetes*.
 - Google Cloud. *Workload Identity Federation*.
 
 ### Aplicação prática
@@ -287,4 +287,5 @@ Critérios de aceite:
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Revisado por Andrews Ferreira — 2026-11-05 |
-| Última atualização | 2026-10-29 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Leitura complementar: título atual da página de segurança do Kubernetes |
+| Última atualização | 2026-12-17 |

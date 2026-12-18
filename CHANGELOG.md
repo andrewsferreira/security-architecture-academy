@@ -6,6 +6,45 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-17
+
+Release 5 — Nível 4: Arquitetura de Segurança Aplicada. Acrescenta os Módulos 12 a 15 aos níveis anteriores: o portal reúne os Níveis 0 a 4 (122 aulas).
+
+As entradas comparam esta versão com a v0.4.0 publicada. O histórico das candidatas fica no repositório de desenvolvimento.
+
+### Added
+
+- **Módulo 12 — Application Security Architecture** (8 aulas), **Módulo 13 — Data Security Architecture** (7 aulas), **Módulo 14 — Vulnerability & Exposure Management Architecture** (8 aulas) e **Módulo 15 — Security Operations & Resilience Architecture** (7 aulas): 30 aulas com a seção "Controles e padrões relevantes", critérios de aceite em "Como validar" e exercício de decisão com matriz ponderada, pesos justificados, risco residual e condições que mudariam a escolha.
+- **Caso E — Programa corporativo de Vulnerability Management** (Jatobá Varejo), com enunciado, rubrica, solução de referência e três ADRs.
+- **Avaliação Integradora — Arquitetura de Segurança Aplicada** (`AS-N4`), integradora do Nível 4, com cenário fictício, oito tarefas, 100 pontos, rubrica com erros críticos, resultados de aprendizagem do Nível 4 e gabarito comentado separado.
+- Modelos **Security Maturity Assessment** (`ART-SMA`) e **Vulnerability Management Program** (`ART-VMP`), com orientação por seção, critérios de qualidade e exemplo preenchido.
+
+### Changed
+
+- Research Library: registros novos e reconferidos nas publicações originais durante a produção do Nível 4 — entre eles OWASP ASVS 5.0, NIST SP 800-40 Rev. 4, SP 800-61 Rev. 3, SP 800-88 Rev. 2, SP 800-161 Rev. 1, IR 8374 Rev. 1, IR 8547, CVSS v4.0, EPSS, BOD 26-04 e elementos mínimos de SBOM de 2026.
+- Research Library, página de segurança do Kubernetes: endereço e conteúdo atualizados. A página oficial atual não traz mais o modelo de camadas *Cloud, Cluster, Container e Code*, e as aulas do Módulo 0 que o citavam foram corrigidas (ver *Fixed*).
+- Roadmap, matriz de cobertura, mapa de dependências, Learning Paths e índices: passam a incluir o Nível 4. A trilha Professional diz com que release o Caso E entra.
+- **Módulo 11 — Aula 11:** ganha o link para o Módulo 12.
+
+### Fixed
+
+- **Módulo 0 — Aula 01** e **Módulo 0 — Aula 05:** a referência ao Kubernetes passa do modelo de camadas Cloud, Cluster, Container e Code — que a página oficial não traz mais — para as fases do ciclo de vida da carga (Develop, Distribute, Deploy, Runtime), com endereço novo. Objetivos e exercício não mudam.
+- **Módulo 7 — Aula 05:** a leitura complementar sobre o Kubernetes traz o título atual da página. Nada mais muda na aula.
+- **Módulo 1 — Aula 04:** o NIST IR 8547 deixa de ser apresentado como rascunho. A aula traz o calendário da versão final (27/10/2026) e o anúncio do NIST, de 03/12/2026, de que ele será revisado.
+- **Módulo 4 — Aula 04:** a limpeza de logs do exercício passa da técnica T1070 para a T1685 (subtécnicas .005 e .006), como no ATT&CK v20.
+- **Módulo 10 — Aula 07:** a frase sobre os Módulos 12 a 17 passa a dizer com que release cada grupo entra no portal, e deixa de depender da data em que é lida.
+- **Módulo 1 — Aula 04:** no exercício de decisão, a chave gerenciada pela organização deixa de contar sempre como barreira contra quem lê o armazenamento. A resolução separa os serviços que conferem o leitor na chave dos que decifram com a própria identidade, traz a alternativa D (cifragem na aplicação com chave no KMS) e recomenda B ou D conforme o modelo.
+- **Modelo `ART-HSAB`:** o critério de aceite de chaves deixa de ser "leitura sem permissão na chave é negada" para todos os serviços. O modelo e o exemplo da Lumen distinguem corte geral, autorização individual e cifragem na aplicação, no campo ou na coluna, e registram quem decifra, o tempo de propagação, a recuperação e o que o cenário não define.
+- **Módulo 1 — Aula 02:** em *defense in depth*, o texto, a legenda, a descrição acessível e um rótulo da figura deixam de apresentar a cifragem do banco como barreira contra quem comprometeu a aplicação. Uma tabela diz contra quem cada camada vale.
+- **Módulo 9 — Aula 05:** a aula separa a autorização de leitura, a política da chave, o efeito da *Bucket Key* no S3, a propagação e a chave desativada no Amazon RDS. O corte de um parceiro começa pela permissão no recurso e deixa de ser descrito como imediato. Matriz e recomendação não mudam.
+- **Módulo 10 — Aula 06:** KMS, Key Vault e Cloud KMS têm a mesma função, e não a mesma autorização. Uma tabela mostra quem é conferido na chave em cinco serviços e configurações, com diferenças dentro do mesmo provedor.
+- **Módulo 11 — Aula 05:** no BigQuery, quem usa a chave é a conta de serviço, e não quem consulta. A aula diz até onde os registros identificam a pessoa quando há contas de serviço no meio. Matriz e recomendação não mudam.
+- **Módulo 11 — Aula 10:** controle de chaves separado em custódia, autorização de uso, capacidade de negar sem o provedor e acesso ao dado já decifrado. A chave do cliente no KMS deixa de constar como resposta a "o provedor não pode usar sozinho", e o gerenciador externo deixa de ser descrito como controle exclusivo. O rótulo da figura acompanha.
+- **Módulo 10 — Aula 05:** a frase para a diretoria deixa de dizer que o perímetro do VPC Service Controls impede qualquer cópia por quem tem acesso legítimo. Ela diz que o perímetro barra a cópia pelos serviços protegidos para fora dele, e que não controla o resultado que uma pessoa autorizada recebe numa consulta. Exercício e matriz não mudam.
+- **Modelo `ART-HSAB`, requisito HREQ-03:** o exemplo da Lumen deixa de dizer que os dados de pesquisa "não saem do perímetro". O requisito passa a cobrir a cópia pelos serviços protegidos, e o resultado das consultas entra entre os riscos residuais.
+- As páginas corrigidas ganham a linha "Correção posterior", com versão, data no horário de Brasília e resumo. Enquanto a versão não é publicada, ela aparece como prevista. O registro da revisão ou da aprovação original não muda.
+- **Caso A:** grafia de "microsegmentação" uniformizada na solução e no ADR-002.
+
 ## [0.4.0] — 2026-12-16
 
 Release 4 — Nível 3: Arquitetura Cloud e Híbrida. Acrescenta os Módulos 9 a 11 aos níveis anteriores: o portal reúne os Níveis 0 a 3 (92 aulas).

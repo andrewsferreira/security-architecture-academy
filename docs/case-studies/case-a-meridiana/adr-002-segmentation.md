@@ -12,7 +12,7 @@ reviewed_by: [Andrews Ferreira]
 
 ## Contexto
 
-A rede interna da Meridiana é plana: estações, servidores, controladores de domínio, ERP, servidor de arquivos, NAS de backup, o servidor de etiquetas sem suporte e os três CDs estão no mesmo segmento. Um atacante que comprometa qualquer estação alcança todos os ativos críticos. Os CDs operam 24x7 e só admitem mudanças aos domingos, das 2h às 6h. A equipe de infraestrutura tem quatro pessoas e experiência com o NGFW de borda, mas nenhuma com ferramentas de microssegmentação. Não há inventário completo de fluxos entre sistemas.
+A rede interna da Meridiana é plana: estações, servidores, controladores de domínio, ERP, servidor de arquivos, NAS de backup, o servidor de etiquetas sem suporte e os três CDs estão no mesmo segmento. Um atacante que comprometa qualquer estação alcança todos os ativos críticos. Os CDs operam 24x7 e só admitem mudanças aos domingos, das 2h às 6h. A equipe de infraestrutura tem quatro pessoas e experiência com o NGFW de borda, mas nenhuma com ferramentas de microsegmentação. Não há inventário completo de fluxos entre sistemas.
 
 ## Requisitos e riscos relacionados
 
@@ -35,7 +35,7 @@ A rede interna da Meridiana é plana: estações, servidores, controladores de d
 | Custo no ano 1 | 1 | 2 | 1 | 3 |
 | **Total ponderado** | | **26** | **17** | **23** |
 
-A microssegmentação (B) oferece a melhor contenção, mas exige agentes que não rodam nos coletores dos CDs, no NAS e possivelmente no servidor legado — justamente ativos críticos —, além de conhecimento de fluxos que a empresa ainda não tem. Manter a rede plana (C) deixa o risco principal sem tratamento preventivo; detecção sozinha não impede a propagação de um ransomware em minutos.
+A microsegmentação (B) oferece a melhor contenção, mas exige agentes que não rodam nos coletores dos CDs, no NAS e possivelmente no servidor legado — justamente ativos críticos —, além de conhecimento de fluxos que a empresa ainda não tem. Manter a rede plana (C) deixa o risco principal sem tratamento preventivo; detecção sozinha não impede a propagação de um ransomware em minutos.
 
 ## Decisão
 
@@ -49,7 +49,7 @@ Vamos segmentar a rede interna em **seis zonas de confiança** — usuários, ap
 
 ## Risco residual
 
-Movimentação lateral **dentro** de uma mesma zona, em especial na zona de dados. **Dono do risco:** gerente de TI. Avaliar microssegmentação apenas para a zona de dados no ano 2, quando os fluxos estiverem documentados.
+Movimentação lateral **dentro** de uma mesma zona, em especial na zona de dados. **Dono do risco:** gerente de TI. Avaliar microsegmentação apenas para a zona de dados no ano 2, quando os fluxos estiverem documentados.
 
 ## Verificação
 

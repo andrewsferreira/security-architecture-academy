@@ -13,9 +13,9 @@ objectives:
   - Escrever requisitos agnósticos de provedor e suas realizações por nuvem.
   - Decidir a abordagem de postura e detecção em ambientes com mais de uma nuvem.
 minutes: 60
-sources: [AWS-ORG-SCP, AWS-IAM-POLICY-EVALUATION, AWS-KMS, AWS-CLOUDTRAIL-ORG-TRAIL, AZURE-RBAC-OVERVIEW, AZURE-DENY-ASSIGNMENTS, AZURE-LZ-MANAGEMENT-GROUPS, AZURE-POLICY-EFFECTS, AZURE-POLICY-DENYACTION, GCP-IAM-OVERVIEW, GCP-RESOURCE-HIERARCHY, GCP-AUDIT-LOGS, NIST-SP800-53, CIS-CONTROLS-V8-1]
+sources: [AWS-ORG-SCP, AWS-IAM-POLICY-EVALUATION, AWS-KMS, AWS-CLOUDTRAIL-ORG-TRAIL, AZURE-RBAC-OVERVIEW, AZURE-DENY-ASSIGNMENTS, AZURE-LZ-MANAGEMENT-GROUPS, AZURE-POLICY-EFFECTS, AZURE-POLICY-DENYACTION, GCP-IAM-OVERVIEW, GCP-RESOURCE-HIERARCHY, GCP-AUDIT-LOGS, NIST-SP800-53, CIS-CONTROLS-V8-1, AWS-S3-SSE-KMS, AWS-RDS-ENCRYPTION, GCP-STORAGE-CMEK, GCP-BQ-CMEK, GCP-BQ-COLUMN-ENCRYPTION, AZURE-STORAGE-CMK]
 further_reading: [MS-DEFENDER-FOR-CLOUD, GCP-SCC-OVERVIEW, AWS-SECURITY-HUB-GA-2025, CSA-GUIDANCE-V5]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M10
@@ -82,7 +82,7 @@ module: M10
 |:---|:---|
 | **AWS:** SCPs não afetam a conta de gerenciamento nem service-linked roles | A conta de gerenciamento precisa de proteção própria; não hospede workloads nela |
 | **AWS:** na mesma conta, identidade e recurso formam **união**; entre contas, as **duas** precisam permitir | Uma política de bucket ampla concede acesso mesmo sem política de identidade |
-| **AWS:** política de chave KMS é o controle principal; IAM só vale se ela permitir | Revisar acesso a dados cifrados exige ler a política de chave |
+| **AWS:** política de chave KMS é o controle principal da chave; IAM só vale se ela permitir | Revisar quem usa a chave exige ler a política de chave; quem lê o dado depende do serviço (tabela abaixo) |
 | **Azure:** RBAC é **aditivo** e herda pela mesma hierarquia das políticas | Um Contributor em management group alcança todas as assinaturas abaixo; Reader abaixo não restringe |
 | **Azure:** deny assignments bloqueiam ações mesmo com papel concedido, mas o cliente **não os cria diretamente** — são criados e gerenciados pelo Azure, e o caminho disponível são as configurações de negação de deployment stacks | Na prática, não há no Azure um equivalente geral da política de negação do Google Cloud ou da negação explícita da AWS à disposição do cliente: o limite vem do escopo mínimo das atribuições, de PIM e, para configuração, do Azure Policy |
 | **Azure:** Azure Policy controla configuração, não acesso | Uma política `deny` não impede leitura de dados por quem tem papel; e `denyAction` só bloqueia **exclusão** (`DELETE`), não alteração |
@@ -90,6 +90,22 @@ module: M10
 | **Google Cloud:** papéis básicos são muito amplos | Writer — ou o legado Editor — equivale, na prática, a acesso de escrita amplo ao projeto |
 | **Google Cloud:** Data Access desabilitado por padrão (exceto BigQuery) | Sem habilitar, não há registro de leitura de dados na maioria dos serviços |
 | **Todas:** guardrails de **configuração** normalmente não corrigem o que já existe; guardrails de **permissão** (SCPs e RCPs, políticas de negação) valem para toda requisição a partir da aplicação, mas também não alteram recursos | Recursos existentes precisam de inventário e correção; guardrails de permissão precisam de teste antes, porque podem interromper o que já funciona |
+
+### Chaves: mesma função, autorização diferente
+
+KMS, Key Vault e Cloud KMS ocupam a mesma linha do mapa porque **cumprem a mesma função**: guardar chaves e controlar o uso delas. Isso não diz **quem é conferido na chave** quando alguém lê um dado. A resposta muda por serviço, inclusive dentro do mesmo provedor:
+
+| Serviço e configuração | Quem usa a chave | Quem só tem permissão no dado consegue ler? |
+|:---|:---|:---|
+| Amazon S3 com SSE-KMS | Quem baixa o objeto precisa de `kms:Decrypt` | Não |
+| Amazon RDS com chave do cliente | O serviço, de forma transparente | Sim, com um usuário do banco |
+| Cloud Storage e BigQuery com CMEK | A conta de serviço do produto | Sim |
+| BigQuery com cifragem de coluna e chave no Cloud KMS | Quem consulta precisa de permissão na chave | Não: vê o texto cifrado |
+| Azure Storage com chave do cliente | A identidade gerenciada da conta de armazenamento | Sim |
+
+- **A tabela não vale para o provedor inteiro.** Ela cobre só esses serviços e configurações. Para qualquer outro, procure na documentação quem recebe a permissão na chave.
+- **Desativar a chave também difere:** no Azure Storage, as leituras passam a falhar para todos; no RDS, a instância para. Compare o efeito antes de usar a chave como corte.
+- **Requisito agnóstico:** "leitura de dado Restrito exige autorização do leitor na chave" só pode ser realizado onde a tabela diz "Não", ou cifrando na aplicação.
 
 ### Requisitos agnósticos, realizações por provedor
 
@@ -160,6 +176,7 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 - **Trade-off:** requisitos lógicos dão consistência e exigem esforço de tradução e teste por provedor.
 - **Limitação:** as nuvens evoluem; o mapa precisa de revisão periódica e datas de verificação.
 - **Antipadrão — "é igual à AWS"** aplicado ao RBAC do Azure ou ao IAM do Google Cloud.
+- **Antipadrão — copiar o critério de aceite da chave** de um serviço para outro, sem conferir quem decifra.
 - **Antipadrão — ferramenta multicloud que ninguém opera.**
 - **Antipadrão — menor denominador comum** que ignora controles fortes de uma nuvem só porque a outra não tem.
 
@@ -167,6 +184,7 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 
 - Escolher três requisitos lógicos e executar o teste em cada nuvem.
 - Verificar herança de acesso a partir do topo de cada hierarquia (organização, management group, organização Google).
+- Com uma identidade que lê o dado e não tem permissão na chave, tentar a leitura em cada serviço e registrar o resultado.
 - Conferir se o registro de acesso a dados está habilitado onde a classificação exige, em cada nuvem.
 
 Critérios de aceite:
@@ -252,7 +270,7 @@ Critérios de aceite:
 ## Pontos-chave
 
 - As três nuvens têm as mesmas camadas com mecanismos diferentes.
-- Particularidades — SCPs e conta de gerenciamento, RBAC aditivo, herança por união — mudam o comportamento.
+- Particularidades — SCPs e conta de gerenciamento, RBAC aditivo, herança por união, quem decifra em cada serviço — mudam o comportamento.
 - Escreva requisitos lógicos e documente realização e teste por provedor.
 - A abordagem de postura multicloud é decidida pelo uso real do SOC.
 - O mapa envelhece: revise com datas de verificação.
@@ -265,6 +283,7 @@ Critérios de aceite:
 - Microsoft. *What is Azure RBAC?*; *Management groups design area*; *Azure Policy effect basics*. *(Lidos.)* *Understand Azure deny assignments* e *Azure Policy definitions denyAction effect*. *(Lidos em 2026-10-29.)*
 - AWS. *Creating a trail for an organization* — permissões das contas-membro. *(Reconferido em 2026-10-29.)*
 - Google Cloud. *IAM overview*; *Resource hierarchy*; *Cloud Audit Logs overview*. *(Lidos.)*
+- AWS. *Using server-side encryption with AWS KMS keys (SSE-KMS)* e *Encrypting Amazon RDS resources*; Google Cloud. *Customer-managed encryption keys* (Cloud Storage e BigQuery) e *Column-level encryption with Cloud KMS keys*; Microsoft. *Customer-managed keys for Azure Storage encryption*. *(Lidos em 2026-12-16 e 2026-12-17. A verificação foi documental: nenhum serviço foi testado.)*
 - NIST. *SP 800-53 Rev. 5* (Release 5.2.0) — PL-8, SA-8, CA-2, CA-7 e AU-9 conferidos no catálogo OSCAL.
 - CIS. *CIS Critical Security Controls v8.1* — Controles 4 e 8.
 
@@ -286,4 +305,5 @@ Critérios de aceite:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Chaves: serviços com a mesma função diferem em quem é conferido na chave, inclusive dentro do mesmo provedor |
+| Última atualização | 2026-12-17 |

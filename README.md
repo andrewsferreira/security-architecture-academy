@@ -146,7 +146,7 @@ Ele oferece busca, modo claro e escuro e navegação por níveis e domínios.
 | 2 — Conclusão do Nível 1 | Módulos 3 e 4 e avaliação integradora do Nível 1 | v0.2.0 |
 | 3 — Nível 2 | Módulos 5 a 8 e avaliação intermediária | v0.3.0 |
 | 4 — Nível 3 | Módulos 9 a 11, Casos B e C e avaliação integradora do Nível 3 | v0.4.0 |
-| 5 — Nível 4 | Módulos 12 a 15, Caso E | v0.5.0 |
+| 5 — Nível 4 | Módulos 12 a 15, Caso E e avaliação integradora do Nível 4 | v0.5.0 |
 | 6 — Nível 5 | Módulos 16 e 17, complemento de IA, Caso D, avaliações final e avançada | v0.6.0 |
 
 O estado de cada release e o que vem a seguir estão no [ROADMAP.md](ROADMAP.md); as mudanças publicadas, no [CHANGELOG.md](CHANGELOG.md).

@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: Do ASVS ao perfil e ao critério de aceite
+  accDescr: A classificação da aplicação define o nível do ASVS. O nível e os capítulos aplicáveis formam o perfil, com exclusões registradas e requisitos próprios acrescentados. Cada requisito do perfil é ligado a uma ameaça do modelo da aplicação e a um método de verificação, que gera evidência contra um critério de aceite. Ameaça sem requisito é lacuna; requisito sem ameaça pede revisão do modelo de ameaças, que pode estar incompleto, e não a retirada do requisito.
+
+  CLS["Classificação<br/><small>dados · exposição · impacto</small>"] --> LVL{{"Nível<br/><small>L1 · L2 · L3</small>"}}
+  LVL --> PRF["Perfil<br/><small>capítulos aplicáveis ·<br/>exclusões · requisitos próprios ·<br/>versão fixada</small>"]
+  TM["Modelo de ameaças"] --> PRF
+  PRF --> VER{{"Verificação<br/><small>teste · pipeline ·<br/>revisão · manual</small>"}}
+  VER --> ACC(["Critério de aceite<br/>e evidência"])
+  TM -. "ameaça sem requisito:<br/>lacuna" .-> PRF
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class LVL,VER control

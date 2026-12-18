@@ -15,7 +15,7 @@ objectives:
 minutes: 60
 sources: [BOOK-ANDERSON-SE3, NIST-SP800-125, NIST-SP800-190]
 further_reading: [K8S-SECURITY-OVERVIEW]
-last_updated: 2026-10-23
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M00
 ---
@@ -255,7 +255,7 @@ Requisitos de isolamento devem ser **verificáveis**. Exemplos:
 ### Leitura complementar
 
 - NIST. *SP 800-190 — Application Container Security Guide*. 2017. <https://csrc.nist.gov/pubs/sp/800/190/final> — riscos específicos de containers, imagens e orquestradores; retomado na Aula 05.
-- Kubernetes. *Overview of Cloud Native Security*. <https://kubernetes.io/docs/concepts/security/overview/> — segurança em camadas para workloads em containers.
+- Kubernetes. *Cloud Native Security and Kubernetes*. <https://kubernetes.io/docs/concepts/security/cloud-native-security/> — segurança de workloads pelo ciclo de vida: desenvolvimento, distribuição, implantação e execução.
 
 ### Aplicação prática
 
@@ -267,4 +267,5 @@ Requisitos de isolamento devem ser **verificáveis**. Exemplos:
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Andrews Ferreira — 2026-10-27 |
-| Última atualização | 2026-10-23 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Kubernetes: a página oficial trocou o modelo de camadas Cloud, Cluster, Container e Code pelas fases do ciclo de vida (Develop, Distribute, Deploy, Runtime); texto e referência atualizados |
+| Última atualização | 2026-12-17 |

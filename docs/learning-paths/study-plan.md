@@ -11,7 +11,7 @@ Dois horizontes, conforme o objetivo: a **trilha essencial** de 16 semanas para 
 
 !!! info "Disponibilidade do conteúdo"
 
-    O plano descreve o percurso completo. Hoje o portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10 e Módulo 11, 92 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0), com as atividades associadas. As demais semanas passam a valer à medida que os níveis seguintes forem publicados.
+    O plano descreve o percurso completo. Hoje o portal traz **Níveis 0, 1, 2, 3 e 4 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14 e Módulo 15, 122 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0, v0.5.0), com as atividades associadas. As demais semanas passam a valer à medida que os níveis seguintes forem publicados.
 
 <!-- availability:end -->
 

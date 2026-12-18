@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from _common import HUMAN_REVIEW, ROOT, STATUSES, Report, exit_with, load_config, load_manifest, nav_files, read_front_matter
+from _common import HUMAN_REVIEW, HUMAN_REVIEW_PENDING, ROOT, STATUSES, Report, exit_with, load_config, load_manifest, nav_files, read_front_matter
 
 MODULE_ID_RE = re.compile(r"^M(\d{2})$")
 COMPLEMENT_ID_RE = re.compile(r"^C(\d{2})$")
@@ -96,10 +96,20 @@ class Validator:
             self.err(f"{where}: docs/{rel} contém marcadores de rascunho (TODO/TBD/{{{{…}}}})")
 
     def check_human_review(self) -> None:
-        """Alcance da revisão humana: ausente (formato até a R3) ou um dos valores conhecidos."""
+        """Alcance da revisão humana: um dos valores conhecidos; ``pending`` só antes da aprovação.
+
+        Sem o campo, uma release não pode estar aprovada. As publicadas até a R3 são anteriores a ele.
+        """
         for rel in self.m.get("releases") or []:
-            if rel.get("human_review", HUMAN_REVIEW[0]) not in HUMAN_REVIEW:
-                self.err(f"release {rel.get('id')}: human_review deve ser um de {', '.join(HUMAN_REVIEW)}")
+            value, status, rid = rel.get("human_review"), rel.get("status"), rel.get("id")
+            if value is None:
+                if status == "approved":
+                    self.err(f"release {rid}: human_review ausente numa release aprovada")
+            elif value == HUMAN_REVIEW_PENDING:
+                if status in {"approved", "published"}:
+                    self.err(f"release {rid}: human_review {value!r} numa release {status}")
+            elif value not in HUMAN_REVIEW:
+                self.err(f"release {rid}: human_review deve ser um de {', '.join((*HUMAN_REVIEW, HUMAN_REVIEW_PENDING))}")
 
     def check_published_meta(self, where: str, item: dict[str, Any]) -> None:
         if item.get("status") != "published":

@@ -209,8 +209,9 @@ Cada módulo tem ao menos um **exercício de tomada de decisão** com matriz de 
 | Caso B — Migração para AWS | CS-B | <span class="saa-status saa-status--published">Published</span> |
 | Caso C — Arquitetura híbrida | CS-C | <span class="saa-status saa-status--published">Published</span> |
 | Caso D — Grupo empresarial | CS-D | <span class="saa-status saa-status--planned">Planned</span> |
-| Caso E — Programa de Vulnerability Management | CS-E | <span class="saa-status saa-status--planned">Planned</span> |
+| Caso E — Programa de Vulnerability Management | CS-E | <span class="saa-status saa-status--published">Published</span> |
 | Laboratório de desenho arquitetural | LAB-02 | <span class="saa-status saa-status--published">Published</span> |
 | 13 modelos de artefatos | 8 produzidos, 5 planejados | ver [Modelos](../artifacts/index.md) |
 | Avaliações diagnóstica, intermediária, final e avançada em inglês | 2 produzidas, 3 planejadas | ver [Avaliações](../assessments/index.md) |
 | Avaliação integradora do Nível 3 | AS-N3 | <span class="saa-status saa-status--published">Published</span> |
+| Avaliação integradora do Nível 4 | AS-N4 | <span class="saa-status saa-status--published">Published</span> |

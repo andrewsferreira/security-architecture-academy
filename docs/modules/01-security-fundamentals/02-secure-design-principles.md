@@ -13,9 +13,9 @@ objectives:
   - Identificar quando princípios entram em conflito e como decidir.
   - Reconhecer violações de princípios em diagramas e configurações.
 minutes: 75
-sources: [BOOK-ANDERSON-SE3, NIST-SP800-160-V1R1, SALTZER-SCHROEDER-1975]
+sources: [BOOK-ANDERSON-SE3, NIST-SP800-160-V1R1, SALTZER-SCHROEDER-1975, AWS-RDS-ENCRYPTION]
 further_reading: [NIST-SP800-207, BOOK-GOOGLE-BSRS]
-last_updated: 2026-10-23
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M01
 ---
@@ -82,10 +82,20 @@ Defense in depth não é "mais controles": é **controles independentes**, de mo
 --8<-- "assets/diagrams/m01-l02-defense-in-depth.mmd"
 ```
 
-<figcaption>Figura 1 — Camadas independentes no acesso a um sistema de pagamentos.</figcaption>
+<figcaption>Figura 1 — Camadas no acesso a um sistema de pagamentos. As quatro primeiras ficam no caminho da requisição; a cifragem protege outro caminho, o de quem copia o disco ou o backup do banco, e não barra a aplicação, que já pode decifrar.</figcaption>
 </figure>
 
-Na figura, um atacante que contorne o WAF ainda precisa de uma identidade válida com MFA; com ela, ainda esbarra na autorização por objeto; e, se explorar a aplicação, encontra a segmentação e os dados cifrados com chave fora do servidor. A detecção atravessa todas as camadas, porque **algumas falhas só são percebidas pela correlação entre elas**.
+Na figura, um atacante que contorne o WAF ainda precisa de uma identidade válida com MFA; com ela, ainda esbarra na autorização por objeto. Se explorar a aplicação, a segmentação limita o que mais ele alcança na rede. **A cifragem, porém, não o detém:** ele passa a agir com a identidade da aplicação, e o que ela pode ler e decifrar fica ao alcance dele.
+
+A cifragem dos dados no banco continua sendo uma camada, mas contra **outro** atacante: quem copia o disco ou o backup sem ter acesso à chave. Por isso, ao listar camadas, diga sempre **contra quem** cada uma vale e **de que identidade** ela depende.
+
+| Quem ataca | O que ainda o detém | O que não o detém |
+|:---|:---|:---|
+| De fora, sem credencial | WAF, identidade e autorização por objeto | — |
+| Com a aplicação comprometida | Segmentação, privilégio mínimo da aplicação no banco e detecção | Cifragem do banco: a aplicação já recebe o dado em claro |
+| Com uma cópia do disco ou do backup | Cifragem, se a chave não foi copiada junto | WAF, identidade e autorização: ele não passa pela aplicação |
+
+A detecção acompanha as quatro camadas do caminho, porque **algumas falhas só são percebidas pela correlação entre elas**.
 
 ### Quando princípios conflitam
 
@@ -135,7 +145,7 @@ Os princípios são independentes de ambiente. Em cloud, ganham mecanismos poder
 ## Trade-offs, limitações e antipadrões
 
 - **Antipadrão — princípio-slogan:** citado sem consequência prática.
-- **Antipadrão — camadas dependentes chamadas de defense in depth.**
+- **Antipadrão — camadas dependentes chamadas de defense in depth.** Vale também para a cifragem: se a aplicação invadida pode decifrar, a chave não é uma camada contra quem a invadiu.
 - **Limitação:** princípios não dizem quanto investir — isso vem do risco (Aula 06) e do negócio.
 
 ## Como validar
@@ -203,7 +213,7 @@ Os princípios são independentes de ambiente. Em cloud, ganham mecanismos poder
 
 - Princípios são heurísticas de decisão, não slogans; cada um deve mudar alguma escolha.
 - Os princípios de Saltzer e Schroeder (1975) e o Apêndice E da SP 800-160 são as referências principais.
-- Defense in depth exige camadas **independentes**.
+- Defense in depth exige camadas **independentes**, e cada uma vale contra um atacante determinado.
 - Fail secure significa o estado mais seguro **aceitável**, decidido antes do incidente.
 - Princípios conflitam; as decisões e seus trade-offs devem ser registrados.
 
@@ -214,6 +224,7 @@ Os princípios são independentes de ambiente. Em cloud, ganham mecanismos poder
 - J. Saltzer e M. Schroeder. *The Protection of Information in Computer Systems*. Proceedings of the IEEE, 63(9):1278–1308, 1975 — lista original dos princípios. *(Dados e lista de princípios conferidos em fonte secundária; o artigo original não foi aberto.)*
 - NIST. *SP 800-160 Vol. 1 Rev. 1*. 2022. Apêndice E, *Principles for Trustworthy Secure Design* (E.1–E.30, p. 82). <https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final> *(nomes e numeração conferidos no sumário; definições não acessíveis ao ambiente de verificação)*.
 - R. Anderson. *Security Engineering*, 3ª ed. Cap. 6, §6.4 *What goes wrong* e §6.4.4 *Remedies* (pp. 231–238) — falhas de controle de acesso e o papel de *least privilege*; Cap. 12, §12.2.4 (p. 411) — separação de funções e dupla custódia.
+- AWS. *Encrypting Amazon RDS resources*. <https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html> *(Lido em 2026-12-17 como exemplo: o serviço decifra de forma transparente, sem mudança na aplicação cliente.)*
 
 ### Leitura complementar
 
@@ -230,4 +241,5 @@ Os princípios são independentes de ambiente. Em cloud, ganham mecanismos poder
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Andrews Ferreira — 2026-10-27 |
-| Última atualização | 2026-10-23 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — *Defense in depth*: texto e figura dizem contra quem a cifragem vale; ela não barra quem comprometeu a aplicação |
+| Última atualização | 2026-12-17 |

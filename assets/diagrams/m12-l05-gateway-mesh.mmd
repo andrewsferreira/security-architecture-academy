@@ -1,0 +1,31 @@
+flowchart LR
+  accTitle: Gateway de API e service mesh
+  accDescr: Clientes externos chegam ao gateway de API, que valida tokens, aplica cotas e publica só os endpoints do contrato. O gateway entrega o tráfego à malha. Dentro da malha, cada serviço tem um proxy ao lado; os proxies estabelecem TLS mútuo com certificados de vida curta emitidos pelo plano de controle, cuja autoridade certificadora é subordinada à PKI da empresa, e aplicam políticas de quem pode chamar quem. A saída para destinos fora da malha é negada por padrão e passa por um proxy de egress com lista de destinos. Os proxies enviam telemetria ao SIEM.
+
+  CLI(["Clientes externos"])
+  GW{{"Gateway de API<br/><small>token · cotas · contrato</small>"}}
+  subgraph MESH["Service mesh"]
+    PA["Proxy"] --- SA["Serviço de pedidos"]
+    PB["Proxy"] --- SB["Serviço de estornos"]
+    PC["Proxy"] --- SC["Serviço de relatórios"]
+    EG{{"Proxy de egress<br/><small>lista de destinos</small>"}}
+  end
+  CP["Plano de controle<br/><small>políticas · certificados curtos</small>"]
+  PKI["PKI da empresa<br/><small>CA raiz</small>"]
+  EXT["Bandeiras e antifraude"]
+  SIEM["SIEM"]
+
+  CLI --> GW --> PA
+  PA -- "mTLS · política permite" --> PB
+  PC -. "negado pela política" .-x PB
+  PA --> EG --> EXT
+  PKI -. "CA subordinada" .-> CP
+  CP -.-> PA & PB & PC
+  MESH -. "telemetria" .-> SIEM
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class MESH zone
+  class GW,EG,SIEM control
+  class CP,PKI identity

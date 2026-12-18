@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: Arquitetura de descoberta e cobertura
+  accDescr: Fontes internas — CMDB, agentes, diretório, DHCP e NAC —, fontes de nuvem — APIs de inventário das contas e projetos da organização — e fontes externas — DNS, certificados e faixas registradas — alimentam a reconciliação. Ativos sem dono ou sem verificação viram tarefas. A verificação combina agentes, varredura autenticada a partir de scanners por segmento e varredura externa. Os indicadores medem amplitude, profundidade e frequência por grupo de manutenção.
+
+  INT["Fontes internas<br/><small>CMDB · agentes ·<br/>diretório · DHCP · NAC</small>"] --> REC{{"Reconciliação"}}
+  CLD["Fontes de nuvem<br/><small>APIs de inventário</small>"] --> REC
+  EXT["Fontes externas<br/><small>DNS · certificados ·<br/>faixas registradas</small>"] --> REC
+  REC --> TASK["Ativos sem dono<br/>ou sem verificação<br/><small>tarefa com prazo</small>"]
+  REC --> VER["Verificação<br/><small>agente · autenticada ·<br/>externa</small>"]
+  VER --> KPI["Indicadores de cobertura<br/><small>amplitude · profundidade ·<br/>frequência por grupo</small>"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class REC,KPI control

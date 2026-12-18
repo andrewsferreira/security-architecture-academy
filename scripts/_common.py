@@ -22,13 +22,34 @@ STATUSES = ("planned", "draft", "in-review", "published", "deprecated")
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 
 
+class UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader que recusa chave repetida: o PyYAML ficaria com a última, sem avisar."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        seen = set()
+        for key_node, _ in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                continue
+            key = self.construct_object(key_node, deep=True)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    "ao ler um mapeamento", node.start_mark, f"chave repetida: {key!r}", key_node.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
+def load_yaml(text: str) -> Any:
+    """YAML sem chaves repetidas, para os registros de aprovação e publicação."""
+    return yaml.load(text, Loader=UniqueKeyLoader)  # noqa: S506 — deriva do SafeLoader
+
+
 def read_front_matter(path: Path) -> tuple[dict[str, Any], str]:
     """Retorna (front matter, corpo) de um arquivo Markdown."""
     text = path.read_text(encoding="utf-8")
     match = FRONT_MATTER_RE.match(text)
     if not match:
         return {}, text
-    data = yaml.safe_load(match.group(1)) or {}
+    data = load_yaml(match.group(1)) or {}
     if not isinstance(data, dict):
         raise ValueError(f"{path}: front matter não é um mapeamento YAML")
     return data, text[match.end():]
@@ -58,8 +79,7 @@ def nav_files(config: dict[str, Any] | None = None) -> set[str]:
 
 
 def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
-    with path.open(encoding="utf-8") as fh:
-        return yaml.safe_load(fh)
+    return load_yaml(path.read_text(encoding="utf-8"))
 
 
 class Report:
@@ -113,8 +133,10 @@ REVIEW_PROCESS = ("Revisão manual do mantenedor pelo percurso essencial da rele
                   "complementada por auditorias técnicas e validações automatizadas")
 
 # Alcance da revisão humana declarado pelo mantenedor ao aprovar a release (campo ``human_review``).
-# Sem o campo, vale o formato das releases até a R3: cada item revisado individualmente.
+# As releases publicadas até a R3 não têm o campo: cada item foi revisado individualmente. Toda release nova
+# precisa dele na exportação final; ``pending`` diz que a revisão ainda não foi feita e bloqueia essa exportação.
 HUMAN_REVIEW = ("individual", "essential-path")
+HUMAN_REVIEW_PENDING = "pending"
 
 
 # ------------------------------------------------------- versões de correção

@@ -43,7 +43,7 @@ As trilhas atravessam os módulos agrupando aulas pela profundidade. Elas permit
 
     **Objetivo:** aplicar arquitetura em organizações reais.
 
-    - Aulas de profundidade *Professional* (cerca de 82 horas), laboratórios e os estudos de caso A, B e E.
+    - Aulas de profundidade *Professional* (cerca de 82 horas), laboratórios e os estudos de caso A, B e E (o Caso E entra com a Release 5; veja a [disponibilidade](#disponibilidade)).
     - Exige domínio dos fundamentos: diagnóstico aprovado ou trilha Fundamentals concluída.
     - Conclui com a avaliação intermediária e ao menos dois estudos de caso avaliados como *Adequado* ou melhor na rubrica.
 
@@ -80,7 +80,7 @@ O conteúdo chega ao portal em releases cumulativas, uma por nível — a Releas
 | **2 — Fundamentals: conclusão do Nível 1** | Nível 1 | Módulos 3 e 4 | Disponível (v0.2.1) |
 | **3 — Nível 2: Arquiteturas de Infraestrutura** | Nível 2 | Módulos 5 a 8 | Disponível (v0.3.0) |
 | **4 — Nível 3: Arquitetura Cloud e Híbrida** | Nível 3 | Módulos 9 a 11 | Disponível (v0.4.0) |
-| **5 — Nível 4: Arquitetura de Segurança Aplicada** | Nível 4 | Módulos 12 a 15 | Planejado (v0.5.0) |
+| **5 — Nível 4: Arquitetura de Segurança Aplicada** | Nível 4 | Módulos 12 a 15 | Disponível (v0.5.0) |
 | **6 — Nível 5: Arquitetura Corporativa Avançada** | Nível 5 | Módulos 16 e 17 e complemento de IA | Planejado (v0.6.0) |
 
 <!-- release-table:end -->

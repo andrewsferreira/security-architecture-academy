@@ -71,8 +71,8 @@ from typing import Any
 
 import yaml
 
-from _common import (DEVELOPMENT_REPOSITORY, PUBLIC_REPOSITORY, REVIEW_PROCESS, publication_target,
-                     release_publications)
+from _common import (DEVELOPMENT_REPOSITORY, FRONT_MATTER_RE, HUMAN_REVIEW, PUBLIC_REPOSITORY, REVIEW_PROCESS, load_yaml,
+                     publication_target, release_publications)
 from check_changelog import release_changelog
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +83,9 @@ EMPTY_GROUP_RE = re.compile(r'^[ \t]*\{ "[^"]+" = \[\n[ \t]*\] \},\n', re.MULTIL
 DIAGRAM_MODULE_RE = re.compile(r"^m(\d{2})-")
 STATUS_LINE_RE = re.compile(r"^status: in-review$", re.MULTILINE)
 REVIEWED_RE = re.compile(r"^reviewed_by: \[\]$", re.MULTILINE)
+APPROVED_RE = re.compile(r"^approved_by:", re.MULTILINE)
+# Registro de publicação de um item: sai inteiro quando o item está fora do escopo da release exportada.
+RECORD_FIELDS = ("published_on", "reviewed_by", "approved_by")
 REVIEW_ROW = "| Revisão técnica | Pendente — aguardando revisão do mantenedor |"
 BADGE_IN_REVIEW = '<span class="saa-status saa-status--in-review">In Review</span>'
 BADGE_PUBLISHED = '<span class="saa-status saa-status--published">Published</span>'
@@ -95,6 +98,7 @@ GENERATED = {
     "docs/resources/index.md", "docs/resources/books.md", "docs/resources/official-frameworks.md",
     "docs/resources/cloud-security.md", "docs/resources/reference-matrix.md", "docs/resources/coverage.md",
 }
+ON_PUBLICATION = "curriculum/on-publication"
 CHANGEABLE_AFTER_APPROVAL = GENERATED | {"curriculum/manifest.yml"}
 PRIVATE_REPOSITORY = DEVELOPMENT_REPOSITORY
 PUBLIC_TREE = PUBLIC_REPOSITORY  # a árvore exportada é verificada com as regras do repositório público
@@ -125,6 +129,14 @@ def git(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
+def git_raw(root: Path, *args: str) -> str:
+    """Como ``git``, mas devolve a saída sem cortar os espaços do fim: serve para comparar conteúdo de arquivo."""
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8")
+    if result.returncode != 0:
+        raise ExportError(f"git {' '.join(args)}: {result.stderr.strip()}")
+    return result.stdout
+
+
 def check_approved_commit(root: Path, release: dict[str, Any], exported: list[str]) -> str:
     """Garante que a árvore final corresponde ao commit revisado pelo mantenedor."""
     approved = str(release.get("approved_source_commit") or "")
@@ -133,6 +145,13 @@ def check_approved_commit(root: Path, release: dict[str, Any], exported: list[st
     git(root, "cat-file", "-e", f"{approved}^{{commit}}")
     changed = set(filter(None, git(root, "diff", "--name-only", approved, "HEAD").splitlines()))
     unexpected = sorted((changed & set(exported)) - CHANGEABLE_AFTER_APPROVAL)
+    version = str(release.get("version") or "")
+    if version:
+        # O registro da aprovação tira a marca "(prevista)" das correções desta versão, como a exportação faria.
+        # Só essa troca é aceita: qualquer outra diferença continua a invalidar a aprovação.
+        unexpected = [rel for rel in unexpected
+                      if confirm_corrections(git_raw(root, "show", f"{approved}:{rel}"), version)
+                      != (root / rel).read_text(encoding="utf-8")]
     if unexpected:
         raise ExportError("arquivos exportados mudaram depois do commit aprovado: " + ", ".join(unexpected[:10]))
     dirty_paths = set(filter(None, git(root, "diff", "--name-only", "HEAD").splitlines()))
@@ -228,7 +247,7 @@ def _iso(value: Any) -> Any:
 
 # ----------------------------------------------------------------- escopo
 def load_manifest(root: Path = ROOT) -> dict[str, Any]:
-    return yaml.safe_load((root / "curriculum" / "manifest.yml").read_text(encoding="utf-8"))
+    return load_yaml((root / "curriculum" / "manifest.yml").read_text(encoding="utf-8"))
 
 
 def cumulative_scope(manifest: dict[str, Any], release_id: str) -> dict[str, set[str]]:
@@ -316,11 +335,11 @@ def transform_manifest(manifest: dict[str, Any], scope: dict[str, set[str]], mod
             inside = str(unit["id"]) in scope[key]
             if not inside:
                 unit["status"] = "planned"
-                for field in ("path", "published_on", "reviewed_by"):
+                for field in ("path", *RECORD_FIELDS):
                     unit.pop(field, None)
                 for lesson in unit.get("lessons") or []:
                     lesson["status"] = "planned"
-                    for field in ("file", "published_on", "reviewed_by"):
+                    for field in ("file", *RECORD_FIELDS):
                         lesson.pop(field, None)
             elif mode == "final":
                 for item in [unit] + list(unit.get("lessons") or []):
@@ -330,7 +349,7 @@ def transform_manifest(manifest: dict[str, Any], scope: dict[str, set[str]], mod
         for item in manifest.get(key) or []:
             if str(item["id"]) not in scope[key]:
                 item["status"] = "planned"
-                for field in ("path", "answers", "tested", "published_on", "reviewed_by"):
+                for field in ("path", "answers", "tested", *RECORD_FIELDS):
                     item.pop(field, None)
             elif mode == "final" and item.get("status") in {"in-review", "published"}:
                 publish(item)
@@ -544,7 +563,11 @@ def publish_changelog(text: str, version: str, date: dt.date | None) -> str:
 
 def publish_page(text: str, approvers: list[str], date: dt.date, rel: str = "", human_review: str = "individual",
                  version: str = "") -> str:
-    """Marca como publicada uma página do escopo aprovado.
+    """Marca como publicada uma página do escopo aprovado que estava em revisão.
+
+    A aprovação vale só para o que esta release publica. Página já publicada conserva o registro da
+    release que a publicou: aqui, só os selos de itens do escopo podem mudar nela. Página em revisão que
+    já traz ``approved_by`` interrompe a exportação, porque haveria duas aprovações para o mesmo texto.
 
     Não altera o Handbook (``docs/internal/``), que documenta os status, nem as linhas de
     tabela em que o selo é a primeira célula: são definições de status (legendas), não o
@@ -555,21 +578,73 @@ def publish_page(text: str, approvers: list[str], date: dt.date, rel: str = "", 
     """
     if rel.startswith("docs/internal/"):
         return text
-    text = STATUS_LINE_RE.sub("status: published", text, count=1)
-    names = ", ".join(approvers)
-    if human_review == "individual":
-        text = REVIEWED_RE.sub(f"reviewed_by: [{names}]", text, count=1)
-        text = text.replace(REVIEW_ROW, f"| Revisão técnica | Revisado por {names} — {date.isoformat()} |")
-    else:
-        text = REVIEWED_RE.sub(f"reviewed_by: []\napproved_by: [{names}]", text, count=1)
-        link = posixpath.relpath("docs/about/editorial-process.md", posixpath.dirname(rel) or ".")
-        text = text.replace(REVIEW_ROW, f"| Aprovação da release | {names} — v{version}, {date.isoformat()} |\n"
-                                        f"| Processo de revisão | {REVIEW_PROCESS}. [Entenda o processo]({link}) |")
-    lines = text.split("\n")
+    match = FRONT_MATTER_RE.match(text)
+    front, body = (text[:match.end()], text[match.end():]) if match else ("", text)
+    if STATUS_LINE_RE.search(front):
+        if APPROVED_RE.search(front):
+            raise ExportError(f"{rel or 'página'}: em revisão, mas já tem aprovação registrada (approved_by) — "
+                              "retire o registro antigo antes de aprovar o texto novo")
+        names = ", ".join(approvers)
+        front = STATUS_LINE_RE.sub("status: published", front, count=1)
+        if human_review == "individual":
+            front = REVIEWED_RE.sub(f"reviewed_by: [{names}]", front, count=1)
+            row = f"| Revisão técnica | Revisado por {names} — {date.isoformat()} |"
+        else:
+            front = REVIEWED_RE.sub(f"reviewed_by: []\napproved_by: [{names}]", front, count=1)
+            link = posixpath.relpath("docs/about/editorial-process.md", posixpath.dirname(rel) or ".")
+            row = (f"| Aprovação da release | {names} — v{version}, {date.isoformat()} |\n"
+                   f"| Processo de revisão | {REVIEW_PROCESS}. [Entenda o processo]({link}) |")
+        body = body.replace(REVIEW_ROW, row)
+    lines = (front + body).split("\n")
     for i, line in enumerate(lines):
         if BADGE_IN_REVIEW in line and not line.lstrip().startswith("| " + BADGE_IN_REVIEW):
             lines[i] = line.replace(BADGE_IN_REVIEW, BADGE_PUBLISHED)
     return "\n".join(lines)
+
+
+def check_human_review(release: dict[str, Any], label: str) -> None:
+    """O alcance da revisão humana é obrigatório para publicar uma release.
+
+    Sem ele, o exportador suporia revisão individual e escreveria "Revisado por" em cada página. Só a release
+    que já estava publicada sem o campo (até a R3) pode ser reexportada assim: as páginas dela não mudam.
+    """
+    value = release.get("human_review")
+    if value is None and release.get("published_on"):
+        return
+    if value not in HUMAN_REVIEW:
+        raise ExportError(f"{label}: human_review é obrigatório no modo final (atual: {value!r}) — o mantenedor "
+                          f"registra o alcance realizado: {' ou '.join(HUMAN_REVIEW)}")
+
+
+def confirm_corrections(text: str, version: str) -> str:
+    """Tira a marca "(prevista)" das correções desta versão: a partir da publicação, ela está no ar."""
+    return re.sub(rf"^(\| Correção posterior \| v{re.escape(version)}) \(prevista\),", r"\1,", text, flags=re.MULTILINE)
+
+
+def apply_publication_edits(out: Path, release_id: str, root: Path = ROOT) -> list[str]:
+    """Aplica as trocas de ``curriculum/on-publication/<release>.yml``, que só valem com a release no ar.
+
+    Cada trecho precisa aparecer uma única vez. Trecho já trocado na origem é aceito; qualquer outro caso para
+    a exportação, porque a página mudou e a troca precisa ser refeita por alguém.
+    """
+    path = root / ON_PUBLICATION / f"{release_id}.yml"
+    if not path.is_file():
+        return []
+    changed = []
+    for edit in (load_yaml(path.read_text(encoding="utf-8")) or {}).get("edits") or []:
+        page = out / edit["path"]
+        if not page.is_file():
+            raise ExportError(f"{path.name}: {edit['path']} não está na árvore exportada")
+        text = page.read_text(encoding="utf-8")
+        for pair in edit["replace"]:
+            old, new = pair["from"], pair["to"]
+            if text.count(old) == 1:
+                text = text.replace(old, new)
+            elif text.count(old) or text.count(new) != 1:
+                raise ExportError(f"{path.name}: trecho não encontrado uma única vez em {edit['path']}: {old[:60]!r}")
+        page.write_text(text, encoding="utf-8")
+        changed.append(edit["path"])
+    return changed
 
 
 # ---------------------------------------------------------------- execução
@@ -587,6 +662,7 @@ def export(release_id: str, mode: str, out: Path, root: Path = ROOT) -> dict[str
                               "a aprovação é registrada pelo mantenedor no manifesto")
         if not pub.get("approved_by") or not isinstance(pub.get("approved_on"), dt.date):
             raise ExportError(f"{label}: approved_by e approved_on precisam estar preenchidos pelo mantenedor")
+        check_human_review(release, label)
     if out.exists() and any(out.iterdir()):
         raise ExportError(f"{out} não está vazio — escolha um diretório novo")
 
@@ -638,8 +714,11 @@ def export(release_id: str, mode: str, out: Path, root: Path = ROOT) -> dict[str
             text = page.read_text(encoding="utf-8")
             new = publish_page(text, approvers, pub["approved_on"], page.relative_to(out).as_posix(),
                                release.get("human_review", "individual"), str(pub["version"]))
+            if not page.relative_to(out).as_posix().startswith("docs/internal/"):
+                new = confirm_corrections(new, str(pub["version"]))
             if new != text:
                 page.write_text(new, encoding="utf-8")
+        apply_publication_edits(out, release_id, root)
 
     changelog = out / "CHANGELOG.md"
     changelog.write_text(publish_changelog(changelog.read_text(encoding="utf-8"), str(pub["version"]),

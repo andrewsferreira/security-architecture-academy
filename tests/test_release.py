@@ -266,3 +266,31 @@ def test_patch_rules_in_manifest_validator(manifest):
                                                     approved_source_commit="b" * 40, published_on=dt.date(2026, 11, 2)))
     assert any("maior que a anterior" in e for e in errors(version="0.1.0"))
     assert any("0.1.N" in e for e in errors(version="0.2.1"))
+
+
+def test_approval_record_may_only_confirm_the_planned_corrections(tmp_path):
+    """Registrar a aprovação tira "(prevista)" das correções da versão; nenhuma outra troca é aceita."""
+    def git(*args):
+        return subprocess.run(["git", "-c", "user.name=P", "-c", "user.email=p@example.com", *args], cwd=tmp_path,
+                              check=True, capture_output=True, text=True).stdout.strip()
+    git("init", "-q")
+    (tmp_path / "docs").mkdir()
+    page = tmp_path / "docs" / "aula.md"
+    row = "| Correção posterior | v0.5.0 (prevista), 2026-12-17 (horário de Brasília) — resumo da correção |\n"
+    page.write_text("texto\n" + row, encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "candidata")
+    approved = git("rev-parse", "HEAD")
+    rel = {"approved_source_commit": approved, "version": "0.5.0"}
+    page.write_text("texto\n" + row.replace(" (prevista),", ","), encoding="utf-8")
+    git("commit", "-q", "-am", "registro da aprovação")
+    assert ex.check_approved_commit(tmp_path, rel, ["docs/aula.md"]) == approved
+    page.write_text("texto alterado\n" + row.replace(" (prevista),", ","), encoding="utf-8")
+    git("commit", "-q", "-am", "mudança de conteúdo")
+    with pytest.raises(ex.ExportError, match="mudaram depois do commit aprovado"):
+        ex.check_approved_commit(tmp_path, rel, ["docs/aula.md"])
+    other = {"approved_source_commit": approved, "version": "0.6.0"}
+    page.write_text("texto\n" + row.replace(" (prevista),", ","), encoding="utf-8")
+    git("commit", "-q", "-am", "volta ao texto aprovado")
+    with pytest.raises(ex.ExportError, match="mudaram depois do commit aprovado"):
+        ex.check_approved_commit(tmp_path, other, ["docs/aula.md"])

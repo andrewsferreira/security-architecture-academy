@@ -1,0 +1,16 @@
+flowchart LR
+  accTitle: Fluxo de um programa corporativo de gestão de vulnerabilidades
+  accDescr: Fontes de descoberta — varredura de infraestrutura, agentes, análise de aplicações, postura de nuvem e testes — alimentam uma plataforma de consolidação, que deduplica os achados e os cruza com o inventário de ativos e donos. A priorização usa contexto de exploração e de negócio. Cada achado vai para a fila do dono, com prazo. O dono corrige, mitiga, pede exceção ou remove o ativo, e a resposta é registrada. Uma nova verificação valida o resultado. Os indicadores vão à governança, que ajusta prazos, critérios e exceções.
+
+  SRC["Fontes de descoberta<br/><small>varredura · agentes · aplicações ·<br/>nuvem · testes</small>"] --> CON{{"Consolidação<br/><small>deduplicação</small>"}}
+  INV[("Inventário<br/><small>ativos · donos · grupos</small>")] --> CON
+  CON --> PRI["Priorização<br/><small>exploração · exposição ·<br/>negócio</small>"]
+  PRI --> OWN["Fila do dono<br/><small>prazo</small>"]
+  OWN --> RESP["Resposta<br/><small>corrigir · mitigar ·<br/>aceitar · remover</small>"]
+  RESP --> VAL{{"Validação<br/><small>nova verificação</small>"}}
+  VAL --> KPI["Indicadores"]
+  KPI --> GOV["Governança<br/><small>prazos · critérios · exceções</small>"]
+  GOV -. "ajusta" .-> PRI
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class CON,VAL,GOV control

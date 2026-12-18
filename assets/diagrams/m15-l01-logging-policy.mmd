@@ -1,0 +1,14 @@
+flowchart LR
+  accTitle: Da ameaça ao evento registrado
+  accDescr: O modelo de ameaças define as técnicas relevantes. Cada técnica pede eventos com conteúdo mínimo. Os eventos nascem em fontes de identidade, endpoint, borda, nuvem, aplicações e sensores de OT. A coleta preserva o tempo e a integridade até o repositório central. O SIEM ou XDR consome o que tem valor de detecção. A monitoração da saúde das fontes volta à política quando uma fonte silencia ou um campo some.
+
+  TM["Modelo de ameaças<br/><small>técnicas relevantes</small>"] --> EV["Eventos exigidos<br/><small>conteúdo mínimo</small>"]
+  EV --> SRC["Fontes<br/><small>identidade · endpoint · borda ·<br/>nuvem · aplicações · OT</small>"]
+  SRC --> COL{{"Coleta<br/><small>UTC · TLS · integridade</small>"}}
+  COL --> REP[("Repositório central<br/><small>segmentado · WORM</small>")]
+  REP --> SIEM["SIEM ou XDR"]
+  REP -. "silêncio ou campo ausente" .-> HEALTH{{"Saúde das fontes"}}
+  HEALTH -. "corrige" .-> EV
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class COL,HEALTH control

@@ -2,7 +2,7 @@
 
 <!-- Arquivo gerado por scripts/render_curriculum.py a partir de curriculum/manifest.yml. Não edite à mão. -->
 
-Visão completa da formação. Versão navegável: [Curriculum Roadmap](https://andrewsferreira.github.io/security-architecture-academy/curriculum/). Manifesto atualizado em 2026-10-23.
+Visão completa da formação. Versão navegável: [Curriculum Roadmap](https://andrewsferreira.github.io/security-architecture-academy/curriculum/). Manifesto atualizado em 2026-12-17.
 
 **Legenda de status:** Planned (planejado) · Draft (em escrita) · In Review (em revisão) · Published (publicado) · Deprecated (descontinuado).
 
@@ -189,53 +189,53 @@ Aplicações, dados, gestão de vulnerabilidades e exposição, operações e re
 
 ### Módulo 12 — Application Security Architecture
 
-ID técnico: `M12` · Status: **Planned** · Fase 3 · Pré-requisitos: Módulo 4, Módulo 6
+ID técnico: `M12` · Status: **Published** · Fase 3 · Pré-requisitos: Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8
 
-- **Aula 01** — Secure SDLC e DevSecOps — `M12-L01` · Fundamental, 60 min — Planned
-- **Aula 02** — OWASP ASVS como especificação de requisitos — `M12-L02` · Professional, 60 min — Planned
-- **Aula 03** — Arquitetura de API Security — `M12-L03` · Professional, 75 min — Planned
-- **Aula 04** — Autenticação e autorização distribuídas — `M12-L04` · Professional, 75 min — Planned
-- **Aula 05** — API Gateway, service mesh e mTLS — `M12-L05` · Professional, 60 min — Planned
-- **Aula 06** — Segurança de microsserviços e containers — `M12-L06` · Professional, 75 min — Planned
-- **Aula 07** — CI/CD, IaC e software supply chain — `M12-L07` · Architect, 75 min — Planned
-- **Aula 08** — SAST, DAST, SCA, secrets scanning e SBOM na arquitetura — `M12-L08` · Professional, 60 min — Planned
+- **Aula 01** — [Secure SDLC e DevSecOps](docs/modules/12-application-security/01-secure-sdlc-devsecops.md) — `M12-L01` · Fundamental, 60 min — Published
+- **Aula 02** — [OWASP ASVS como especificação de requisitos](docs/modules/12-application-security/02-owasp-asvs-requirements.md) — `M12-L02` · Professional, 60 min — Published
+- **Aula 03** — [Arquitetura de API Security](docs/modules/12-application-security/03-api-security-architecture.md) — `M12-L03` · Professional, 75 min — Published
+- **Aula 04** — [Autenticação e autorização distribuídas](docs/modules/12-application-security/04-distributed-authn-authz.md) — `M12-L04` · Professional, 75 min — Published
+- **Aula 05** — [API Gateway, service mesh e mTLS](docs/modules/12-application-security/05-gateway-mesh-mtls.md) — `M12-L05` · Professional, 60 min — Published
+- **Aula 06** — [Segurança de microsserviços e containers](docs/modules/12-application-security/06-microservices-containers.md) — `M12-L06` · Professional, 75 min — Published
+- **Aula 07** — [CI/CD, IaC e software supply chain](docs/modules/12-application-security/07-cicd-iac-supply-chain.md) — `M12-L07` · Architect, 75 min — Published
+- **Aula 08** — [SAST, DAST, SCA, secrets scanning e SBOM na arquitetura](docs/modules/12-application-security/08-sast-dast-sca-sbom.md) — `M12-L08` · Professional, 60 min — Published
 
 ### Módulo 13 — Data Security Architecture
 
-ID técnico: `M13` · Status: **Planned** · Fase 3 · Pré-requisitos: Módulo 1, Módulo 3
+ID técnico: `M13` · Status: **Published** · Fase 3 · Pré-requisitos: Módulo 1, Módulo 3, Módulo 6, Módulo 7, Módulo 9
 
-- **Aula 01** — Classificação e ciclo de vida de dados — `M13-L01` · Fundamental, 60 min — Planned
-- **Aula 02** — Criptografia at rest, in transit e in use — `M13-L02` · Professional, 75 min — Planned
-- **Aula 03** — Tokenização, hashing e mascaramento — `M13-L03` · Professional, 60 min — Planned
-- **Aula 04** — KMS, HSM e rotação de chaves — `M13-L04` · Professional, 75 min — Planned
-- **Aula 05** — Data Loss Prevention e segurança de bancos de dados — `M13-L05` · Professional, 75 min — Planned
-- **Aula 06** — Governança de dados distribuídos, privacidade, retenção e LGPD — `M13-L06` · Architect, 75 min — Planned
-- **Aula 07** — Zero Trust aplicado a dados — `M13-L07` · Architect, 60 min — Planned
+- **Aula 01** — [Classificação e ciclo de vida de dados](docs/modules/13-data-security/01-data-classification-lifecycle.md) — `M13-L01` · Fundamental, 60 min — Published
+- **Aula 02** — [Criptografia at rest, in transit e in use](docs/modules/13-data-security/02-encryption-rest-transit-use.md) — `M13-L02` · Professional, 75 min — Published
+- **Aula 03** — [Tokenização, hashing e mascaramento](docs/modules/13-data-security/03-tokenization-hashing-masking.md) — `M13-L03` · Professional, 60 min — Published
+- **Aula 04** — [KMS, HSM e rotação de chaves](docs/modules/13-data-security/04-kms-hsm-key-rotation.md) — `M13-L04` · Professional, 75 min — Published
+- **Aula 05** — [Data Loss Prevention e segurança de bancos de dados](docs/modules/13-data-security/05-dlp-database-security.md) — `M13-L05` · Professional, 75 min — Published
+- **Aula 06** — [Governança de dados distribuídos, privacidade, retenção e LGPD](docs/modules/13-data-security/06-distributed-data-governance-lgpd.md) — `M13-L06` · Architect, 75 min — Published
+- **Aula 07** — [Zero Trust aplicado a dados](docs/modules/13-data-security/07-zero-trust-data.md) — `M13-L07` · Architect, 60 min — Published
 
 ### Módulo 14 — Vulnerability & Exposure Management Architecture
 
-ID técnico: `M14` · Status: **Planned** · Fase 3 · Pré-requisitos: Módulo 3
+ID técnico: `M14` · Status: **Published** · Fase 3 · Pré-requisitos: Módulo 3, Módulo 11, Módulo 12
 
-- **Aula 01** — Arquitetura de um programa corporativo de gestão de vulnerabilidades — `M14-L01` · Professional, 75 min — Planned
-- **Aula 02** — Descoberta e cobertura de ativos — `M14-L02` · Professional, 60 min — Planned
-- **Aula 03** — Cobertura por superfície: infraestrutura, web, APIs, cloud, AD e containers — `M14-L03` · Professional, 75 min — Planned
-- **Aula 04** — Vulnerability Management versus Exposure Management — `M14-L04` · Professional, 60 min — Planned
-- **Aula 05** — Priorização: CVSS, EPSS, CISA KEV e contexto de negócio — `M14-L05` · Architect, 75 min — Planned
-- **Aula 06** — Ownership, SLA, remediação e exceções — `M14-L06` · Professional, 60 min — Planned
-- **Aula 07** — Automação, integrações, KPIs, KRIs e dashboards — `M14-L07` · Professional, 60 min — Planned
-- **Aula 08** — Programa centralizado para múltiplas organizações — `M14-L08` · Architect, 75 min — Planned
+- **Aula 01** — [Arquitetura de um programa corporativo de gestão de vulnerabilidades](docs/modules/14-vulnerability-management/01-vm-program-architecture.md) — `M14-L01` · Professional, 75 min — Published
+- **Aula 02** — [Descoberta e cobertura de ativos](docs/modules/14-vulnerability-management/02-asset-discovery-coverage.md) — `M14-L02` · Professional, 60 min — Published
+- **Aula 03** — [Cobertura por superfície: infraestrutura, web, APIs, cloud, AD e containers](docs/modules/14-vulnerability-management/03-coverage-by-surface.md) — `M14-L03` · Professional, 75 min — Published
+- **Aula 04** — [Vulnerability Management versus Exposure Management](docs/modules/14-vulnerability-management/04-vm-vs-exposure-management.md) — `M14-L04` · Professional, 60 min — Published
+- **Aula 05** — [Priorização: CVSS, EPSS, CISA KEV e contexto de negócio](docs/modules/14-vulnerability-management/05-prioritization-cvss-epss-kev.md) — `M14-L05` · Architect, 75 min — Published
+- **Aula 06** — [Ownership, SLA, remediação e exceções](docs/modules/14-vulnerability-management/06-ownership-sla-exceptions.md) — `M14-L06` · Professional, 60 min — Published
+- **Aula 07** — [Automação, integrações, KPIs, KRIs e dashboards](docs/modules/14-vulnerability-management/07-automation-kpis-dashboards.md) — `M14-L07` · Professional, 60 min — Published
+- **Aula 08** — [Programa centralizado para múltiplas organizações](docs/modules/14-vulnerability-management/08-multi-organization-program.md) — `M14-L08` · Architect, 75 min — Published
 
 ### Módulo 15 — Security Operations & Resilience Architecture
 
-ID técnico: `M15` · Status: **Planned** · Fase 3 · Pré-requisitos: Módulo 5, Módulo 6
+ID técnico: `M15` · Status: **Published** · Fase 3 · Pré-requisitos: Módulo 5, Módulo 6, Módulo 8, Módulo 11, Módulo 12
 
-- **Aula 01** — Arquitetura de logging e telemetria — `M15-L01` · Professional, 75 min — Planned
-- **Aula 02** — SIEM, SOAR, XDR e EDR — `M15-L02` · Professional, 75 min — Planned
-- **Aula 03** — Detecção em ambientes híbridos — `M15-L03` · Architect, 60 min — Planned
-- **Aula 04** — Incident response e gestão de crises — `M15-L04` · Professional, 75 min — Planned
-- **Aula 05** — Resiliência contra ransomware, backup imutável e disaster recovery — `M15-L05` · Architect, 75 min — Planned
-- **Aula 06** — Validação de controles e exercícios tabletop — `M15-L06` · Professional, 60 min — Planned
-- **Aula 07** — Segurança da cadeia de suprimentos — `M15-L07` · Architect, 60 min — Planned
+- **Aula 01** — [Arquitetura de logging e telemetria](docs/modules/15-security-operations/01-logging-telemetry-architecture.md) — `M15-L01` · Professional, 75 min — Published
+- **Aula 02** — [SIEM, SOAR, XDR e EDR](docs/modules/15-security-operations/02-siem-soar-xdr-edr.md) — `M15-L02` · Professional, 75 min — Published
+- **Aula 03** — [Detecção em ambientes híbridos](docs/modules/15-security-operations/03-hybrid-detection.md) — `M15-L03` · Architect, 60 min — Published
+- **Aula 04** — [Incident response e gestão de crises](docs/modules/15-security-operations/04-incident-response-crisis.md) — `M15-L04` · Professional, 75 min — Published
+- **Aula 05** — [Resiliência contra ransomware, backup imutável e disaster recovery](docs/modules/15-security-operations/05-ransomware-resilience.md) — `M15-L05` · Architect, 75 min — Published
+- **Aula 06** — [Validação de controles e exercícios tabletop](docs/modules/15-security-operations/06-control-validation-tabletop.md) — `M15-L06` · Professional, 60 min — Published
+- **Aula 07** — [Segurança da cadeia de suprimentos](docs/modules/15-security-operations/07-supply-chain-security.md) — `M15-L07` · Architect, 60 min — Published
 
 ## Nível 5 — Arquitetura Corporativa Avançada
 
@@ -281,7 +281,7 @@ Status: **Planned** · Fase 3
 - `CS-B` [Caso B — Migração para AWS (Ipê Educação)](docs/case-studies/case-b-ipe/index.md) — Published
 - `CS-C` [Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)](docs/case-studies/case-c-vertice/index.md) — Published
 - `CS-D` Caso D — Grupo empresarial com subsidiárias — Planned
-- `CS-E` Caso E — Programa corporativo de Vulnerability Management — Planned
+- `CS-E` [Caso E — Programa corporativo de Vulnerability Management (Jatobá Varejo)](docs/case-studies/case-e-jatoba/index.md) — Published
 
 ### Laboratórios
 
@@ -299,6 +299,7 @@ Status: **Planned** · Fase 3
 - `AS-N1` [Avaliação integradora do Nível 1](docs/assessments/level-1-integrative.md) — Published
 - `AS-MID` [Avaliação intermediária (Níveis 1 e 2)](docs/assessments/level-2-intermediate.md) — Published
 - `AS-N3` [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](docs/assessments/level-3-integrative.md) — Published
+- `AS-N4` [Avaliação Integradora — Arquitetura de Segurança Aplicada](docs/assessments/level-4-integrative.md) — Published
 - `AS-FINAL` Avaliação final — Planned
 - `AS-ADV-EN` Advanced assessment (English, CISSP/ISSAP reasoning style) — Planned
 
@@ -312,8 +313,8 @@ Status: **Planned** · Fase 3
 - `ART-SCM` [Security Control Matrix](docs/artifacts/security-control-matrix.md) — Published
 - `ART-RR` [Risk Register](docs/artifacts/risk-register.md) — Published
 - `ART-HSAB` [Hybrid Security Architecture Blueprint](docs/artifacts/hybrid-security-architecture-blueprint.md) — Published
-- `ART-SMA` Security Maturity Assessment — Planned
-- `ART-VMP` Vulnerability Management Program — Planned
+- `ART-SMA` [Security Maturity Assessment](docs/artifacts/security-maturity-assessment.md) — Published
+- `ART-VMP` [Vulnerability Management Program](docs/artifacts/vulnerability-management-program.md) — Published
 - `ART-ROAD` Security Architecture Roadmap — Planned
 - `ART-EXEC` Executive Architecture Summary — Planned
 - `ART-RACI` Matriz RACI — Planned

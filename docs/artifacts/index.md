@@ -23,8 +23,8 @@ Modelos editáveis para os artefatos que um arquiteto de segurança produz. Cada
 | [Security Control Matrix](security-control-matrix.md) | Mapear controles a requisitos, riscos e frameworks | [Meridiana — RSK-007](security-control-matrix.md#exemplo-preenchido) | <span class="saa-status saa-status--published">Published</span> |
 | [Risk Register](risk-register.md) | Registrar riscos, tratamento e donos | [Meridiana — RSK-007](risk-register.md#exemplo-preenchido) | <span class="saa-status saa-status--published">Published</span> |
 | [Hybrid Security Architecture Blueprint](hybrid-security-architecture-blueprint.md) | Descrever o contrato de segurança entre ambientes | [Lumen Saúde — Modelo B](hybrid-security-architecture-blueprint.md#exemplo-preenchido) | <span class="saa-status saa-status--published">Published</span> |
-| Security Maturity Assessment | Avaliar maturidade de capacidades de segurança | — | <span class="saa-status saa-status--planned">Planned</span> |
-| Vulnerability Management Program | Estruturar um programa corporativo de VM | — | <span class="saa-status saa-status--planned">Planned</span> |
+| [Security Maturity Assessment](security-maturity-assessment.md) | Avaliar maturidade de capacidades de segurança | [Grupo Horizonte — serviços financeiros](security-maturity-assessment.md#exemplo-preenchido) | <span class="saa-status saa-status--published">Published</span> |
+| [Vulnerability Management Program](vulnerability-management-program.md) | Estruturar um programa corporativo de VM | [Meridiana Distribuidora](vulnerability-management-program.md#exemplo-preenchido) | <span class="saa-status saa-status--published">Published</span> |
 | Security Architecture Roadmap | Planejar a evolução em 90 dias, 6 e 12 meses | — | <span class="saa-status saa-status--planned">Planned</span> |
 | Executive Architecture Summary | Apresentar uma proposta para CISO e executivos | — | <span class="saa-status saa-status--planned">Planned</span> |
 | Matriz RACI | Definir responsabilidades por atividade | — | <span class="saa-status saa-status--planned">Planned</span> |

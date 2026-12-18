@@ -1,0 +1,20 @@
+flowchart TB
+  accTitle: Modelo de decisão para priorização
+  accDescr: O achado entra no modelo. Se há exploração confirmada, pelo catálogo KEV ou por inteligência própria, e o ativo está exposto à internet, a categoria é Agir, com prazo de dias e verificação de comprometimento; se houver indício, abre-se um incidente, que segue o plano de resposta. Sem exploração confirmada, uma exploração automatizável com controle total do ativo exposto também leva a Agir. Se há exploração confirmada em ativo interno, se o ativo é exposto e a falha é automatizável ou dá controle total, mas não os dois, ou se a probabilidade de exploração passa do limiar da organização em ativo de serviço crítico, a categoria é Atender. Sem esses sinais, um CVSS-BTE alto em ativo crítico leva a Acompanhar de perto; o restante vai a Acompanhar, no ciclo de rotina, com teto de 60 dias se o ativo é exposto ou a exploração é automatizável, e de 90 nos demais casos. A validação pode mover o achado de categoria.
+
+  F(["Achado"]) --> Q1{"Exploração confirmada?<br/><small>KEV ou inteligência própria</small>"}
+  Q1 -- "sim" --> Q2{"Ativo exposto<br/>à internet?"}
+  Q2 -- "sim" --> ACT["Agir<br/><small>dias · verificar<br/>comprometimento</small>"]
+  Q2 -- "não" --> ATT["Atender"]
+  Q1 -- "não" --> Q5{"Exploração automatizável<br/>com controle total<br/>em ativo exposto?"}
+  Q5 -- "sim" --> ACT
+  Q5 -- "não" --> Q3{"Só um dos dois em<br/>ativo exposto, ou EPSS<br/>acima do limiar<br/>em ativo crítico?"}
+  Q3 -- "sim" --> ATT
+  Q3 -- "não" --> Q4{"CVSS-BTE alto<br/>em ativo crítico?"}
+  Q4 -- "sim" --> TRS["Acompanhar de perto"]
+  Q4 -- "não" --> TR["Acompanhar<br/><small>ciclo de rotina · teto de 60 dias<br/>se exposto ou automatizável</small>"]
+  ACT -. "indício" .-> INC(["Incidente<br/><small>plano de resposta</small>"])
+  VAL["Validação"] -. "pode mover" .-> ATT
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class ACT,ATT control

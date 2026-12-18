@@ -78,12 +78,23 @@ flowchart TB
   M08 --> M11
   M10 --> M11
   M04 --> M12
+  M05 --> M12
   M06 --> M12
+  M07 --> M12
+  M08 --> M12
   M01 --> M13
   M03 --> M13
+  M06 --> M13
+  M07 --> M13
+  M09 --> M13
   M03 --> M14
+  M11 --> M14
+  M12 --> M14
   M05 --> M15
   M06 --> M15
+  M08 --> M15
+  M11 --> M15
+  M12 --> M15
   M03 --> M16
   M11 --> M16
   M16 --> M17
@@ -93,7 +104,7 @@ flowchart TB
   classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
   classDef active stroke:#0e9fb8,stroke-width:3px
   class N0,N1,N2,N3,N4,N5 zone
-  class M00,M01,M02,M03,M04,M05,M06,M07,M08,M09,M10,M11 active
+  class M00,M01,M02,M03,M04,M05,M06,M07,M08,M09,M10,M11,M12,M13,M14,M15 active
 ```
 
 <!-- dependencies:end -->

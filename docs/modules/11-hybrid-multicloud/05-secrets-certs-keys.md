@@ -13,9 +13,9 @@ objectives:
   - Preparar a gestão de certificados para validades cada vez mais curtas.
   - Inventariar chaves, segredos e certificados com dono, uso e vencimento.
 minutes: 75
-sources: [AWS-KMS, AWS-KMS-XKS, GCP-CLOUD-EKM, AZURE-ER-ENCRYPTION, CABF-SC081, NIST-SP800-57-PT1-R5, NIST-SP800-53, CIS-CONTROLS-V8-1]
+sources: [AWS-KMS, AWS-KMS-XKS, GCP-CLOUD-EKM, AZURE-ER-ENCRYPTION, CABF-SC081, NIST-SP800-57-PT1-R5, NIST-SP800-53, CIS-CONTROLS-V8-1, GCP-BQ-CMEK, GCP-BQ-AUDIT-LOGS, GCP-AUDIT-LOGS, GCP-SA-AUDIT-EXAMPLES, GCP-KAJ]
 further_reading: [AWS-SECRETS-MANAGER, MS-DEFENDER-FOR-CLOUD, GCP-ENTERPRISE-FOUNDATIONS, SPIFFE-CONCEPTS]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M11
@@ -61,8 +61,8 @@ A política de criptografia define, de forma agnóstica: algoritmos e tamanhos a
 
 Alguns requisitos pedem que a chave **nunca** esteja com o provedor. As opções existem, e a documentação é franca sobre o custo:
 
-- **AWS KMS external key store:** a chave fica em um gerenciador externo do cliente, acessado por um proxy; a cifragem é dupla, de modo que nem o KMS nem o dono da chave externa decifram sozinhos. O cliente passa a responder por **disponibilidade, durabilidade e latência** das operações; revogar o acesso torna o texto cifrado irrecuperável enquanto durar a revogação — permanentemente, se definitiva. A AWS afirma que, para a maioria dos clientes, **o risco maior de disponibilidade e latência supera o benefício percebido**, e recomenda latência de ida e volta de até 35 ms.
-- **Google Cloud EKM:** a chave fica no sistema externo e **nunca é enviada ao Google**; perdido o acesso à chave, os dados não podem ser recuperados; para melhor disponibilidade, o Google sugere Cloud EKM via VPC ou chaves do Cloud HSM; com **Key Access Justifications**, cada pedido ao parceiro traz um campo com o motivo, e o parceiro pode permitir ou negar conforme esse código.
+- **AWS KMS external key store:** a chave fica em um gerenciador externo do cliente, acessado por um proxy; a cifragem é dupla, de modo que nem o KMS nem o dono da chave externa decifram sozinhos. O cliente passa a responder por **disponibilidade, durabilidade e latência** das operações; revogar o acesso torna o texto cifrado irrecuperável enquanto durar a revogação — permanentemente, se definitiva. A AWS afirma que, para a maioria dos clientes, **o risco maior de disponibilidade e latência supera o benefício percebido**, e recomenda latência de ida e volta de até 35 ms. Revogar também não apaga o que já foi aberto: serviços que guardam a chave de dados por um tempo continuam a usá-la até ela expirar.
+- **Google Cloud EKM:** a chave fica no sistema externo e **nunca é enviada ao Google**; perdido o acesso à chave, os dados não podem ser recuperados; para melhor disponibilidade, o Google sugere Cloud EKM via VPC ou chaves do Cloud HSM; com **Key Access Justifications**, cada pedido ao parceiro traz um campo com o motivo, e o parceiro pode permitir ou negar conforme esse código. O recurso depende do Assured Workloads.
 
 A pergunta de arquitetura é: **o requisito exige isso, ou chaves gerenciadas pelo cliente com política de chave bem desenhada e registro de uso atendem?**
 
@@ -98,6 +98,24 @@ O CA/Browser Forum aprovou em abril de 2025 (*Ballot* SC-081v3) a redução grad
 - **Preferir identidade a segredo:** workloads entre ambientes usam federação de workload, Roles Anywhere ou certificados de curta duração (Aula 09), não senhas compartilhadas.
 - **Um cofre por ambiente, uma política:** replicar segredos entre cofres multiplica a exposição; quando necessário, a replicação é automatizada e registrada.
 - **Detecção de vazamento:** varredura de segredos em repositórios e pipelines (Módulo 12) e alerta para uso de segredo fora do ambiente esperado.
+
+### Quem usa a chave e quem lê o dado
+
+São duas identidades, e cada uma aparece em um registro diferente. No BigQuery com chave gerenciada pelo cliente:
+
+| Pergunta | Identidade | Onde aparece |
+|:---|:---|:---|
+| Quem usa a chave? | A conta de serviço de cifragem do BigQuery. Quem consulta não precisa de permissão na chave | Registro de acesso a dados do Cloud KMS, que precisa ser ligado: mostra a conta de serviço, e não a pessoa |
+| Quem consulta os dados? | O usuário ou a conta de serviço que faz a consulta | Registro de acesso a dados do BigQuery, ligado por padrão |
+
+**O registro do BigQuery nem sempre chega à pessoa.** Ele mostra a identidade que se autenticou:
+
+- **Usuário com a própria conta:** o registro traz o usuário.
+- **Conta de serviço com credencial de curta duração, pedida por alguém:** em geral, aparecem as duas identidades, a conta e quem a assumiu. Alguns serviços não registram a segunda.
+- **Painel, notebook ou pipeline com conta de serviço própria:** aparece a conta. Quem estava do outro lado da tela só existe no registro da ferramenta.
+- **Chave de conta de serviço compartilhada:** aparece a conta e, em geral, qual chave foi usada. Ninguém sabe quem a usou.
+
+Se cada leitura precisa ser atribuída a uma pessoa, exija consulta com identidade individual ou correlacione com o registro da ferramenta. Política e registro da chave não resolvem isso.
 
 ### Inventário criptográfico
 
@@ -144,7 +162,7 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 ## Aplicabilidade: on-premises, cloud e híbrido
 
 - **On-premises:** a PKI corporativa costuma ser o elo mais frágil — CA raiz offline, CAs emissoras protegidas como ativos do plano de controle (Módulo 8 — Aula 03).
-- **Cloud:** serviços nativos simplificam a operação; o controle está nas políticas de chave e no registro de uso.
+- **Cloud:** serviços nativos simplificam a operação; o controle está nas políticas de chave, nas permissões sobre o dado e nos dois registros, o da chave e o do acesso.
 - **Híbrido:** acesso a chaves entre ambientes usa identidades de workload; chaves externas exigem conectividade de baixa latência e alta disponibilidade até o gerenciador.
 
 ## Como especificar e implementar
@@ -157,7 +175,8 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 
 ## Trade-offs, limitações e antipadrões
 
-- **Trade-off:** chaves externas dão controle exclusivo e transferem ao cliente disponibilidade e latência — para a maioria dos workloads, segundo a própria AWS, o risco supera o benefício.
+- **Trade-off:** chaves externas dão à organização a guarda da chave e o poder de negar o uso dela, e transferem ao cliente disponibilidade e latência — para a maioria dos workloads, segundo a própria AWS, o risco supera o benefício.
+- **Limitação:** o registro de uso da chave mostra quem a usou, e muitas vezes é o serviço. Para saber quem leu, use o registro do serviço de dados, com os limites das contas de serviço.
 - **Limitação:** serviços diferentes têm modelos de política diferentes; a "mesma" separação de funções é implementada de formas distintas.
 - **Antipadrão — renovação manual de certificados** em um mundo de 47 dias.
 - **Antipadrão — chave externa por "soberania" sem requisito escrito.**
@@ -168,6 +187,7 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 - Consultar o inventário por certificados que vencem em 30 dias e por algoritmos abaixo da política.
 - Forçar a renovação de um certificado de teste e conferir a substituição sem intervenção.
 - Para chaves externas, simular indisponibilidade do gerenciador e medir o impacto.
+- Fazer uma consulta com usuário próprio e outra por uma ferramenta com conta de serviço, e conferir que identidade aparece em cada registro.
 - Procurar segredos idênticos em cofres de ambientes diferentes.
 
 Critérios de aceite:
@@ -178,6 +198,7 @@ Critérios de aceite:
 | Renovação automática funciona sem intervenção | Teste com certificado de laboratório substituído no prazo |
 | Nenhum algoritmo abaixo da política em uso | Consulta do inventário por algoritmo e tamanho de chave |
 | Indisponibilidade do gerenciador externo tem impacto conhecido e aceito | Teste de indisponibilidade com o impacto medido e registrado em ADR |
+| Leituras de dados classificados atribuíveis a uma pessoa, ou lacuna registrada | Registros das duas consultas de teste e lista das contas de serviço intermediárias |
 | Nenhum segredo repetido entre ambientes sem exceção registrada | Varredura de cofres comparada ao registro de exceções |
 
 ## Como apresentar e justificar
@@ -243,10 +264,10 @@ Critérios de aceite:
     - **Pesos:** perder o acesso à chave externa torna os dados irrecuperáveis (peso 3); o controle da Lumen e o pedido do parceiro pesam 2, porque o pedido ainda não tem fundamento escrito; o esforço pesa 1.
     - **Recomendação: A**, enquanto o requisito não for confirmado. A margem é de 1 ponto e não é robusta: com o risco de disponibilidade em peso 2, B passa à frente (15 a 14); com o pedido do parceiro em peso 3, também (19 a 18). A decisão depende menos da soma do que da próxima pergunta: existe requisito escrito? Se existir, ele funciona como filtro e elimina A e C antes de qualquer soma.
     - **Esclarecer o requisito:** pedir ao parceiro o fundamento (política interna, exigência de financiador) e registrá-lo. Sem requisito escrito, não há base para aceitar o custo de disponibilidade.
-    - **Padrão proposto:** chaves gerenciadas pelo cliente no Cloud KMS, em projeto de chaves separado, com política de acesso restrita, registro de uso (Audit Logs) e VPC Service Controls no projeto de dados.
-    - **Se o requisito for confirmado:** Cloud EKM com parceiro suportado, via VPC, Key Access Justifications habilitado, plano de disponibilidade do gerenciador e teste de indisponibilidade; documentar em ADR que a perda de acesso à chave pode tornar os dados irrecuperáveis.
+    - **Padrão proposto:** chaves gerenciadas pelo cliente no Cloud KMS, em projeto de chaves separado, com política de acesso restrita, registro de uso da chave ligado e VPC Service Controls no projeto de dados. Quem lê é controlado nas permissões do dataset e aparece nos registros de acesso do BigQuery.
+    - **Se o requisito for confirmado:** Cloud EKM com parceiro suportado, via VPC, Key Access Justifications habilitado — o que exige conferir antes se o projeto pode usar o Assured Workloads —, plano de disponibilidade do gerenciador e teste de indisponibilidade; documentar em ADR que a perda de acesso à chave pode tornar os dados irrecuperáveis.
     - **Comunicar ao parceiro** o trade-off: mais controle, mais risco operacional.
-    - **Trade-off aceito e risco residual:** com A, o material da chave fica no serviço do provedor; o controle da Lumen está na política de acesso à chave, no registro de uso e na possibilidade de desabilitá-la. O residual é aceito enquanto não houver requisito que exija controle exclusivo, e reavaliado a cada renovação do acordo com o parceiro.
+    - **Trade-off aceito e risco residual:** com A, o material da chave fica no serviço do provedor; o controle da Lumen sobre a chave está na política de acesso, no registro de uso e na possibilidade de desabilitá-la. Essa política governa a **conta de serviço do BigQuery**, e não cada pesquisador: quem tem leitura no dataset lê sem permissão na chave. Desabilitar a chave interrompe a pesquisa inteira, e em até cerca de uma hora. Se a pesquisa usa notebooks com conta de serviço, o registro mostra a conta, e a atribuição por pessoa precisa de credencial individual. O residual é aceito enquanto não houver requisito que exija controle exclusivo, e reavaliado a cada renovação do acordo com o parceiro.
     - **O que mudaria a decisão:** um requisito escrito do financiador ou do contrato que exija que o provedor não tenha acesso à chave levaria a B, com plano de disponibilidade do gerenciador e teste de indisponibilidade; se os dados deixassem de ser anonimizados, a análise de risco teria de ser refeita antes de qualquer escolha.
 
     **Erros comuns:**
@@ -254,11 +275,13 @@ Critérios de aceite:
     - Tratar o pedido como obrigação legal sem pedir o fundamento.
     - Adotar chave externa sem plano para a indisponibilidade do gerenciador.
     - Confundir chave gerenciada pelo cliente com chave fora do alcance do provedor.
+    - Procurar no registro da chave quem leu a tabela.
 
 ## Pontos-chave
 
 - Uma política de criptografia, realizações por ambiente.
 - Chaves gerenciadas pelo cliente são o padrão para dados classificados.
+- Quem usa a chave e quem lê o dado são identidades diferentes, em registros diferentes.
 - Chave externa só com requisito — ela transfere a disponibilidade para você.
 - Validade de 47 dias até 2029: automatize certificados.
 - Inventário criptográfico central responde o que vence, o que é fraco e o que depende de cada chave.
@@ -272,6 +295,7 @@ Critérios de aceite:
 - AWS. *AWS KMS Developer Guide* — políticas de chave e rotação. *(Lido.)*
 - CA/Browser Forum. *Ballot SC-081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods*. 2025. *(Página oficial lida; etapas intermediárias conferidas nos Baseline Requirements, versão 2.2.6, em 2026-12-16.)*
 - Microsoft. *About encryption for Azure ExpressRoute* — MACsec com chave do cliente no Key Vault. *(Lido.)*
+- Google Cloud. *Customer-managed Cloud KMS keys* (BigQuery), *BigQuery audit logs overview*, *Cloud Audit Logs overview*, *Example logs for service accounts* e *Overview of Key Access Justifications*. *(Lidos em 2026-12-17. A verificação foi documental: nenhum serviço foi testado.)*
 - NIST. *SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management*. *(Página oficial conferida; conteúdo interno não lido nesta revisão.)*
 - NIST. *SP 800-53 Rev. 5* (Release 5.2.0) — SC-12, SC-12(1), SC-13, SC-17, IA-5(2), CM-8 e IA-5(7) conferidos no catálogo OSCAL.
 - CIS. *CIS Critical Security Controls v8.1* — Controle 3.
@@ -294,4 +318,5 @@ Critérios de aceite:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — BigQuery: separa quem usa a chave de quem consulta os dados e diz até onde os registros identificam a pessoa |
+| Última atualização | 2026-12-17 |

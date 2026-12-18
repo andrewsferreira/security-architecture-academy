@@ -1,0 +1,18 @@
+flowchart LR
+  accTitle: Práticas do SSDF ao longo de um ciclo de desenvolvimento iterativo
+  accDescr: O ciclo começa no planejamento, com requisitos de segurança e modelagem de ameaças (PO.1 e PW.1), segue para o projeto, com revisão contra os requisitos (PW.2), para a codificação, com padrões seguros, reutilização de componentes aprovados e análise de código e de segredos (PW.4, PW.5 e PW.7), para o build, com plataforma controlada, análise de dependências, proveniência e assinatura (PS.1, PS.2 e PW.6), para os testes de segurança (PW.8) e para a liberação, com configuração segura por padrão e versão arquivada (PW.9 e PS.3). Em operação, vulnerabilidades são identificadas, priorizadas e corrigidas, com análise de causa raiz (RV.1 a RV.3), e o aprendizado volta aos requisitos. Sob todas as fases, a preparação da organização — papéis, ferramentas, critérios e ambientes seguros (PO.2 a PO.5).
+
+  P["Planejamento<br/><small>requisitos · ameaças<br/>PO.1 · PW.1</small>"] --> D["Projeto<br/><small>revisão · ADR<br/>PW.2</small>"]
+  D --> C["Codificação<br/><small>padrões · análise<br/>PW.4 · PW.5 · PW.7</small>"]
+  C --> B["Build<br/><small>proveniência · assinatura<br/>PS.1 · PS.2 · PW.6</small>"]
+  B --> T["Teste<br/><small>PW.8</small>"]
+  T --> R["Liberação<br/><small>padrão seguro · arquivo<br/>PW.9 · PS.3</small>"]
+  R --> O["Operação<br/><small>resposta a<br/>vulnerabilidades<br/>RV.1–RV.3</small>"]
+  O -. "causa raiz e<br/>aprendizado" .-> P
+  ORG["Preparação da organização<br/><small>papéis · ferramentas · critérios · ambientes — PO.2 a PO.5</small>"]
+  ORG -.- C
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class B,R control
+  class ORG identity

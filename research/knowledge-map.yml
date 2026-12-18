@@ -1,4 +1,4 @@
-# Mapa de conhecimento público gerado por scripts/export_release.py — escopo até R4.
+# Mapa de conhecimento público gerado por scripts/export_release.py — escopo até R5.
 schema_version: 1
 updated: 2026-10-23
 concepts:
@@ -81,6 +81,7 @@ concepts:
   modules:
   - M02
   - M08
+  - M14
   lessons:
   - M02-L04
   diagrams:
@@ -98,6 +99,7 @@ concepts:
   modules:
   - M02
   - M03
+  - M14
   lessons:
   - M02-L02
   tier: architect
@@ -113,6 +115,7 @@ concepts:
   modules:
   - M01
   - M05
+  - M13
   lessons:
   - M01-L03
   - M01-L07
@@ -149,6 +152,7 @@ concepts:
   consulted: true
   modules:
   - M04
+  - M12
   lessons:
   - M01-L06
   tier: professional
@@ -162,6 +166,7 @@ concepts:
   consulted: true
   modules:
   - M02
+  - M12
   tier: professional
   learning_type: método
   application: Posicionar a revisão de arquitetura em ciclos ágeis sem transformá-la em gargalo.
@@ -174,6 +179,7 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M14
   lessons:
   - M02-L06
   tier: architect
@@ -424,6 +430,17 @@ concepts:
   application: Usar os domínios como checklist neutro de provedor antes de ir à documentação específica.
   limitations: Download sujeito a login; conteúdo dos domínios não lido nesta revisão.
   examples: Matriz de cobertura dos módulos de cloud.
+- concept: Requisitos verificáveis de segurança de aplicações
+  ref: OWASP-ASVS-5
+  locator: ASVS 5.0.0 — capítulos a mapear
+  consulted: false
+  modules:
+  - M12
+  tier: professional
+  learning_type: catálogo
+  application: Derivar requisitos de aplicação verificáveis e níveis de verificação por criticidade.
+  limitations: Estrutura de capítulos da 5.0.0 não conferida nesta revisão.
+  examples: Requisitos do serviço de pedidos (avaliação do M02, tarefa 3).
 - id: KC-R1-20
   concept: Segurança e confiabilidade como propriedades conjuntas
   ref: BOOK-GOOGLE-BSRS
@@ -431,6 +448,7 @@ concepts:
   consulted: false
   modules:
   - M01
+  - M15
   lessons:
   - M00-L04
   - M01-L02
@@ -453,6 +471,17 @@ concepts:
   application: Projetar acesso administrativo com privilégio mínimo, proxies e aprovações.
   limitations: Sumário conferido; capítulo não lido nesta revisão.
   examples: Acesso administrativo da Aurora Pagamentos (M02-L03).
+- concept: Design for resilience and recovery
+  ref: BOOK-GOOGLE-BSRS
+  locator: Cap. 8 Design for Resilience; Cap. 9 Design for Recovery
+  consulted: false
+  modules:
+  - M15
+  tier: professional
+  learning_type: conceito
+  application: Projetar degradação controlada e recuperação após comprometimento.
+  limitations: Sumário conferido; capítulos não lidos nesta revisão.
+  examples: Backup isolado e imutável do Caso A.
 - id: KC-M00-01
   concept: Fronteiras de isolamento — kernel, hipervisor e containers
   ref: BOOK-ANDERSON-SE3
@@ -514,6 +543,7 @@ concepts:
   modules:
   - M00
   - M01
+  - M13
   lessons:
   - M00-L03
   tier: fundamental
@@ -530,6 +560,7 @@ concepts:
   - M00
   - M03
   - M08
+  - M15
   lessons:
   - M00-L04
   diagrams:
@@ -547,6 +578,7 @@ concepts:
   modules:
   - M00
   - M09
+  - M15
   lessons:
   - M00-L04
   tier: fundamental
@@ -561,6 +593,7 @@ concepts:
   consulted: true
   modules:
   - M00
+  - M12
   lessons:
   - M00-L05
   diagrams:
@@ -614,6 +647,7 @@ concepts:
   consulted: true
   modules:
   - M01
+  - M13
   lessons:
   - M01-L01
   diagrams:
@@ -674,12 +708,13 @@ concepts:
   limitations: Conceito; a forma de produzir evidência é tratada nos apêndices não lidos.
   examples: Integração com laboratório parceiro da Lumen.
 - id: KC-M01-05
-  concept: Criptografia pós-quântica — FIPS 203, 204 e 205 e transição proposta
+  concept: Criptografia pós-quântica — FIPS 203, 204 e 205 e calendário de transição
   ref: NIST-FIPS-203
   locator: Páginas oficiais dos FIPS 203, 204 e 205 (13/08/2024)
   consulted: true
   modules:
   - M01
+  - M13
   lessons:
   - M01-L04
   - M01-L05
@@ -688,7 +723,7 @@ concepts:
   tier: fundamental
   learning_type: conceito
   application: Priorizar inventário criptográfico e agilidade, começando por dados com confidencialidade de longo prazo.
-  limitations: A transição (NIST IR 8547) ainda é um rascunho público.
+  limitations: O calendário do NIST IR 8547 (final em outubro de 2026) será revisado, segundo anúncio do NIST de 03/12/2026.
   examples: Arquivo de conciliação da Aurora.
 - id: KC-M01-06
   concept: Redução da validade máxima de certificados TLS públicos para 47 dias
@@ -697,6 +732,7 @@ concepts:
   consulted: true
   modules:
   - M01
+  - M13
   lessons:
   - M01-L05
   diagrams:
@@ -730,6 +766,7 @@ concepts:
   modules:
   - M01
   - M03
+  - M14
   lessons:
   - M01-L06
   - M03-L06
@@ -779,6 +816,7 @@ concepts:
   modules:
   - M01
   - M06
+  - M13
   lessons:
   - M01-L07
   - M01-L01
@@ -919,6 +957,7 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M13
   lessons:
   - M03-L04
   diagrams:
@@ -949,6 +988,7 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M12
   lessons:
   - M03-L05
   diagrams:
@@ -966,6 +1006,7 @@ concepts:
   modules:
   - M03
   - M09
+  - M12
   lessons:
   - M03-L05
   tier: professional
@@ -1012,6 +1053,7 @@ concepts:
   consulted: true
   modules:
   - M03
+  - M14
   lessons:
   - M03-L08
   diagrams:
@@ -1028,6 +1070,7 @@ concepts:
   consulted: true
   modules:
   - M04
+  - M12
   lessons:
   - M04-L01
   - M04-L06
@@ -1093,6 +1136,7 @@ concepts:
   consulted: true
   modules:
   - M04
+  - M12
   lessons:
   - M04-L03
   - M04-L06
@@ -1108,6 +1152,8 @@ concepts:
   consulted: true
   modules:
   - M04
+  - M14
+  - M15
   lessons:
   - M04-L04
   diagrams:
@@ -1125,6 +1171,7 @@ concepts:
   modules:
   - M04
   - M05
+  - M12
   lessons:
   - M04-L05
   diagrams:
@@ -1156,6 +1203,7 @@ concepts:
   consulted: false
   modules:
   - M04
+  - M12
   lessons:
   - M04-L06
   diagrams:
@@ -1409,6 +1457,7 @@ concepts:
   consulted: true
   modules:
   - M06
+  - M12
   lessons:
   - M06-L04
   diagrams:
@@ -1493,6 +1542,7 @@ concepts:
   consulted: false
   modules:
   - M06
+  - M13
   lessons:
   - M06-L08
   diagrams:
@@ -1510,6 +1560,7 @@ concepts:
   modules:
   - M06
   - M08
+  - M15
   lessons:
   - M06-L09
   diagrams:
@@ -1590,6 +1641,7 @@ concepts:
   consulted: false
   modules:
   - M07
+  - M12
   lessons:
   - M07-L05
   diagrams:
@@ -1671,6 +1723,7 @@ concepts:
   consulted: true
   modules:
   - M08
+  - M14
   lessons:
   - M08-L02
   diagrams:
@@ -1701,6 +1754,7 @@ concepts:
   consulted: true
   modules:
   - M08
+  - M15
   lessons:
   - M08-L04
   - M08-L03
@@ -1915,6 +1969,7 @@ concepts:
   consulted: true
   modules:
   - M09
+  - M13
   lessons:
   - M09-L05
   diagrams:
@@ -1948,6 +2003,7 @@ concepts:
   consulted: true
   modules:
   - M09
+  - M15
   lessons:
   - M09-L06
   diagrams:
@@ -1964,6 +2020,7 @@ concepts:
   consulted: true
   modules:
   - M09
+  - M15
   lessons:
   - M09-L06
   diagrams:
@@ -1980,6 +2037,7 @@ concepts:
   consulted: true
   modules:
   - M09
+  - M14
   lessons:
   - M09-L06
   diagrams:
@@ -2248,6 +2306,7 @@ concepts:
   consulted: true
   modules:
   - M10
+  - M13
   lessons:
   - M10-L05
   diagrams:

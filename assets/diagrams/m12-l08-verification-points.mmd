@@ -1,0 +1,15 @@
+flowchart LR
+  accTitle: Pontos de verificação de aplicações no ciclo de desenvolvimento
+  accDescr: Antes do push, a proteção de segredos bloqueia credenciais. No pull request, rodam análise estática, análise de composição e análise de infraestrutura como código. No build, a imagem é analisada, o SBOM do artefato final é gerado e guardado com a proveniência. Em homologação, rodam a análise dinâmica e os testes de autorização. Em produção, os componentes são monitorados continuamente contra novas vulnerabilidades usando os SBOMs. Todos os achados convergem para um fluxo único de triagem, deduplicação e tratamento com dono e prazo.
+
+  PUSH["Antes do push<br/><small>segredos</small>"] --> PR["Pull request<br/><small>SAST · SCA · IaC</small>"]
+  PR --> BUILD["Build<br/><small>imagem · SBOM ·<br/>proveniência</small>"]
+  BUILD --> STG["Homologação<br/><small>DAST · testes de<br/>autorização</small>"]
+  STG --> PROD["Produção<br/><small>monitoração de<br/>componentes</small>"]
+  SBOM[("SBOMs e<br/>proveniência")]
+  BUILD -.-> SBOM -.-> PROD
+  TRI{{"Fluxo único<br/><small>triagem · deduplicação<br/>dono · prazo</small>"}}
+  PR & BUILD & STG & PROD -.-> TRI
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class TRI,SBOM control

@@ -1,0 +1,18 @@
+flowchart LR
+  accTitle: Fluxo de correção, escalonamento e exceção
+  accDescr: O achado priorizado é encaminhado ao dono da correção pela regra de tipo e pelo inventário. O dono corrige, mitiga ou pede exceção. A exceção vai ao dono do risco na alçada correspondente e exige compensação validada e data de término. Se o prazo vence sem correção nem exceção, o escalonamento sobe no mesmo dia ao dono do ativo e ao dono do risco. A validação fecha o achado corrigido. Indício de comprometimento abre um incidente ligado ao achado, conduzido pela equipe de resposta. Uma mudança de categoria, como a entrada no catálogo KEV, reabre a exceção.
+
+  F(["Achado priorizado"]) --> R{{"Encaminhamento<br/><small>tipo · inventário</small>"}}
+  R --> OWN["Dono da correção<br/><small>prazo</small>"]
+  OWN -- "corrige ou mitiga" --> VAL{{"Validação"}}
+  OWN -- "pede exceção" --> EXC["Dono do risco<br/><small>alçada · compensação ·<br/>validade</small>"]
+  OWN -. "prazo vencido" .-> ESC["Escalonamento<br/><small>dono do ativo e<br/>dono do risco</small>"]
+  ESC -.-> EXC
+  KEV["Mudança de categoria<br/><small>entrada no KEV</small>"] -. "reabre" .-> EXC
+  VAL --> CLOSE(["Achado fechado"])
+  F -. "indício de<br/>comprometimento" .-> INC(["Incidente<br/><small>equipe de resposta</small>"])
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class R,VAL control
+  class EXC identity

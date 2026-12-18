@@ -1,0 +1,14 @@
+flowchart TB
+  accTitle: Controles proporcionais à classe do fornecedor
+  accDescr: A política de nível 1 define os critérios. Cada fornecedor é classificado por criticidade e acesso. Os críticos recebem diligência com evidência, cláusulas de notificação e de subcontratação, acesso por PAM sob demanda, monitoração contínua e plano de contingência. Os relevantes recebem diligência simplificada e cláusulas padrão. Os de baixo risco recebem só os requisitos gerais. A revisão periódica e os incidentes reclassificam os fornecedores.
+
+  POL["Política de nível 1<br/><small>critérios de criticidade e acesso</small>"] --> CLS{{"Classificação<br/><small>criticidade × acesso</small>"}}
+  CLS --> CRIT["Crítico<br/><small>evidência · cláusulas ·<br/>PAM sob demanda ·<br/>monitoração · contingência</small>"]
+  CLS --> REL["Relevante<br/><small>questionário ·<br/>cláusulas padrão</small>"]
+  CLS --> LOW["Baixo<br/><small>requisitos gerais</small>"]
+  CRIT & REL & LOW -. "revisão e incidentes" .-> CLS
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CLS control
+  class CRIT identity

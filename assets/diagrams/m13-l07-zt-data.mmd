@@ -1,0 +1,17 @@
+flowchart LR
+  accTitle: Decisão de acesso a dados em Zero Trust
+  accDescr: Um usuário ou workload pede acesso a um recurso de dados. O ponto de imposição junto do recurso consulta o motor de política, que avalia a identidade e o papel, a postura do dispositivo, o contexto e o rótulo de classificação do dado. Se permitido, a sessão é curta. Duas camadas reforçam a primeira decisão: o perímetro de dados, que verifica identidade, recurso e rede esperados, e a chave, que só barra o leitor quando a decifração depende da identidade dele. O uso é registrado e analisado, e a análise realimenta a política.
+
+  REQ(["Usuário ou workload"]) --> PEP{{"Ponto de imposição<br/><small>junto do recurso</small>"}}
+  PE["Motor de política<br/><small>identidade · dispositivo ·<br/>contexto · rótulo do dado</small>"]
+  PEP <-.-> PE
+  PEP -- "sessão curta" --> DATA[("Recurso de dados<br/><small>rótulo de classificação</small>")]
+  PER{{"Perímetro de dados<br/><small>identidade · recurso ·<br/>rede esperados</small>"}} -.- DATA
+  KEY["Política da chave"] -.- DATA
+  DATA -. "uso" .-> AN["Registro e análise<br/>do uso"]
+  AN -. "realimenta" .-> PE
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class PEP,PER,AN control
+  class PE,KEY identity

@@ -21,6 +21,7 @@ As avaliações verificam **competências**, não memorização. Elas pedem que 
 | [Avaliação integradora do Nível 1](level-1-integrative.md) | Fim do Módulo 4 | Integrar governança, riscos, controles e threat modeling (Módulos 2, 3 e 4) em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação intermediária (Níveis 1 e 2)](level-2-intermediate.md) | Fim do Módulo 8 | Integrar rede, identidade, Zero Trust, legados e recuperação (Módulos 5 a 8), com risco e threat modeling dos Módulos 3 e 4, em um cenário empresarial | <span class="saa-status saa-status--published">Published</span> |
 | [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](level-3-integrative.md) | Fim do Módulo 11 | Avaliação integradora do Nível 3: AWS, Azure, Google Cloud e arquitetura híbrida (Módulos 9 a 11) em um cenário empresarial, inclusive a decisão de adotar ou não mais uma nuvem | <span class="saa-status saa-status--published">Published</span> |
+| [Avaliação Integradora — Arquitetura de Segurança Aplicada](level-4-integrative.md) | Fim do Módulo 15 | Avaliação integradora do Nível 4: aplicações, dados, vulnerabilidades e operações (Módulos 12 a 15) em um cenário empresarial, inclusive o que é caso de correção e o que é incidente | <span class="saa-status saa-status--published">Published</span> |
 
 <!-- assessments:end -->
 
@@ -52,7 +53,7 @@ Estão planejadas a avaliação **final**, após o Nível 5, com cenários execu
 | Diagnóstica | 70% em cada seção |
 | De módulo | 70% no total e nenhuma questão dissertativa avaliada como *Insuficiente* |
 | Intermediária e final | 70% no total |
-| Integradora do Nível 3 | 70% no total, nenhuma tarefa *Insuficiente* e nenhum erro crítico |
+| Integradoras dos Níveis 3 e 4 | 70% no total, nenhuma tarefa *Insuficiente* e nenhum erro crítico |
 | Estudos de caso e projeto final | Nenhum critério *Insuficiente* na [rubrica](rubrics.md) |
 
 O resultado não é uma nota de certificação: é um **sinal de progresso**. Quem não atinge o mínimo recebe, no gabarito, a indicação das aulas a revisar.

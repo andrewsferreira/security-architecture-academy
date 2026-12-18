@@ -1,0 +1,16 @@
+flowchart LR
+  accTitle: DLP e segurança de banco de dados num desenho único
+  accDescr: O banco com dados restritos fica atrás de um endpoint privado. A aplicação acessa com uma conta de serviço mínima. Administradores acessam por bastion, com acesso sob demanda e sessão registrada. O banco registra o acesso a colunas sensíveis e envia ao SIEM, que alerta para volumes fora do padrão. Na saída, políticas de DLP inspecionam e-mail, dispositivos e tráfego web pelo SSE, usando os rótulos de classificação; o tráfego dos servidores passa por egress controlado. A descoberta de dados confere os armazenamentos em nuvem.
+
+  APP["Aplicação<br/><small>conta de serviço mínima</small>"] --> PE{{"Endpoint privado"}}
+  ADM(["Administradores"]) --> BAS{{"Bastion · acesso<br/>sob demanda"}} --> PE
+  PE --> DB[("Banco<br/><small>segurança por coluna ·<br/>auditoria</small>")]
+  DB -. "acesso a dados<br/>sensíveis" .-> SIEM["SIEM<br/><small>alertas de volume</small>"]
+  USR(["Usuários"]) --> DLP{{"DLP<br/><small>e-mail · dispositivos · SSE<br/>rótulos de classificação</small>"}} --> OUT["Destinos externos"]
+  APP --> EGR{{"Egress controlado"}} --> OUT
+  DISC["Descoberta de dados<br/><small>armazenamentos em nuvem</small>"] -.-> SIEM
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class PE,BAS,DLP,EGR,SIEM control
+  class APP identity

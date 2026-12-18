@@ -9,7 +9,7 @@ description: Como a Security Architecture Academy está organizada, por onde com
 
 <!-- available:start -->
 
-O portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10 e Módulo 11, 92 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0), com laboratórios, estudos de caso, avaliações e modelos.
+O portal traz **Níveis 0, 1, 2, 3 e 4 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14 e Módulo 15, 122 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0, v0.5.0), com laboratórios, estudos de caso, avaliações e modelos.
 
 <div class="grid cards" markdown>
 
@@ -85,6 +85,30 @@ O portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, 
 
     Onze aulas: conectividade, DNS, identidade, logs e SOC, chaves e certificados, postura, inventário, recuperação, comunicação entre workloads, soberania e três modelos de referência.
 
+-   :lucide-code:{ .lg .saa-card-icon } **[Módulo 12 — Application Security Architecture](../modules/12-application-security/index.md)**
+
+    ---
+
+    Oito aulas: SDLC seguro, requisitos com o OWASP ASVS, APIs, autenticação e autorização distribuídas, gateway e service mesh, containers, cadeia de suprimentos de software e verificação no pipeline.
+
+-   :lucide-database:{ .lg .saa-card-icon } **[Módulo 13 — Data Security Architecture](../modules/13-data-security/index.md)**
+
+    ---
+
+    Sete aulas: classificação e ciclo de vida, criptografia, tokenização e mascaramento, KMS e HSM, DLP e bancos de dados, governança e LGPD e Zero Trust aplicado a dados.
+
+-   :lucide-bug:{ .lg .saa-card-icon } **[Módulo 14 — Vulnerability & Exposure Management Architecture](../modules/14-vulnerability-management/index.md)**
+
+    ---
+
+    Oito aulas: arquitetura do programa, descoberta de ativos, cobertura por superfície, gestão de exposição, priorização, donos e prazos, indicadores e programas para várias organizações.
+
+-   :lucide-radar:{ .lg .saa-card-icon } **[Módulo 15 — Security Operations & Resilience Architecture](../modules/15-security-operations/index.md)**
+
+    ---
+
+    Sete aulas: telemetria, SIEM, SOAR, XDR e EDR, detecção híbrida, resposta a incidentes e crises, resiliência contra ransomware, validação de controles e cadeia de suprimentos.
+
 -   :lucide-flask-conical:{ .lg .saa-card-icon } **[Laboratórios 00, 01 e 02](../labs/index.md)**
 
     ---
@@ -109,11 +133,17 @@ O portal traz **Níveis 0, 1, 2 e 3 completos** — Módulo Inicial, Módulo 1, 
 
     Uma seguradora com legado no datacenter, dados no Azure e uma empresa adquirida na AWS. As-Is, To-Be e ADRs.
 
+-   :lucide-building-2:{ .lg .saa-card-icon } **[Caso E — Jatobá Varejo](../case-studies/case-e-jatoba/index.md)**
+
+    ---
+
+    Uma rede varejista invadida por um equipamento fora do inventário desenha o seu programa de gestão de vulnerabilidades. As-Is, To-Be e ADRs.
+
 -   :lucide-clipboard-check:{ .lg .saa-card-icon } **[Avaliações](../assessments/index.md)**
 
     ---
 
-    Diagnóstica, avaliações próprias do Módulo Inicial, do Módulo 1 e do Módulo 2, a avaliação integradora do Módulo Inicial ao Módulo 2, a avaliação integradora do Nível 1, a avaliação intermediária dos Níveis 1 e 2 e a avaliação integradora do Nível 3, com gabaritos comentados.
+    Diagnóstica, avaliações próprias do Módulo Inicial, do Módulo 1 e do Módulo 2, a avaliação integradora do Módulo Inicial ao Módulo 2, a avaliação integradora do Nível 1, a avaliação intermediária dos Níveis 1 e 2, a avaliação integradora do Nível 3 e a avaliação integradora do Nível 4, com gabaritos comentados.
 
 </div>
 

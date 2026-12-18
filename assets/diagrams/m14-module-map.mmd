@@ -1,0 +1,22 @@
+flowchart TB
+  accTitle: Mapa do Módulo 14
+  accDescr: O módulo tem duas partes. A primeira, cobertura, vai da arquitetura do programa corporativo de gestão de vulnerabilidades à descoberta e cobertura de ativos, à cobertura por superfície e à comparação entre gestão de vulnerabilidades e gestão de exposição. A segunda, decisão e operação, vai da priorização com CVSS, EPSS, KEV e contexto de negócio a dono, prazo e exceções, à automação com indicadores e painéis e, por fim, ao programa centralizado para múltiplas organizações.
+
+  subgraph P1["Cobertura"]
+    direction LR
+    L01["Aula 01 · Arquitetura<br/>do programa"] --> L02["Aula 02 · Descoberta<br/>e cobertura"]
+    L02 --> L03["Aula 03 · Cobertura<br/>por superfície"]
+    L03 --> L04["Aula 04 · VM versus<br/>Exposure Management"]
+  end
+  subgraph P2["Decisão e operação"]
+    direction LR
+    L05["Aula 05 · Priorização<br/>CVSS · EPSS · KEV"] --> L06["Aula 06 · Dono, prazo<br/>e exceções"]
+    L06 --> L07["Aula 07 · Automação,<br/>KPIs e KRIs"]
+    L07 --> L08["Aula 08 · Programa para<br/>várias organizações"]
+  end
+  P1 --> P2
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class P1,P2 zone
+  class L08 control

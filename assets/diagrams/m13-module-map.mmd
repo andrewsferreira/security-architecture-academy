@@ -1,0 +1,18 @@
+flowchart LR
+  accTitle: Mapa do Módulo 13
+  accDescr: O módulo começa pela classificação e pelo ciclo de vida dos dados, que levam à criptografia em repouso, em trânsito e em uso. As duas aulas sustentam a de tokenização, hashing e mascaramento; a criptografia leva também à gestão de chaves com KMS e HSM. Classificação e tokenização sustentam a aula de DLP e segurança de bancos de dados, que, com a classificação, leva à governança de dados distribuídos com a LGPD. Criptografia, chaves e governança convergem na última aula, Zero Trust aplicado a dados.
+
+  L01["Aula 01 · Classificação<br/>e ciclo de vida"] --> L02["Aula 02 · Criptografia<br/>rest · transit · use"]
+  L01 --> L03["Aula 03 · Tokenização,<br/>hashing e mascaramento"]
+  L02 --> L03
+  L02 --> L04["Aula 04 · KMS, HSM<br/>e rotação de chaves"]
+  L01 --> L05["Aula 05 · DLP e<br/>bancos de dados"]
+  L03 --> L05
+  L01 --> L06["Aula 06 · Governança<br/>distribuída e LGPD"]
+  L05 --> L06
+  L02 --> L07["Aula 07 · Zero Trust<br/>aplicado a dados"]
+  L04 --> L07
+  L06 --> L07
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class L07 control

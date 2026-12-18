@@ -1,0 +1,28 @@
+flowchart TB
+  accTitle: Arquitetura As-Is da Jatobá Varejo e cobertura de verificação
+  accDescr: O datacenter, com ERP, sistema central de PDV e AD, é varrido mensalmente sem credenciais. O EDR cobre 72 por cento de estações e servidores. O e-commerce na AWS tem postura configurada pelo próprio time, com alertas não acompanhados. O Azure, o Google Cloud do Prumo, as 140 lojas e os três centros de distribuição não têm verificação. Os centros têm VPN própria do fornecedor. A superfície externa não é descoberta, e 37 serviços expostos estavam fora do inventário.
+
+  subgraph DC["Datacenter"]
+    ERP["ERP · PDV central · AD<br/><small>varredura mensal sem credenciais</small>"]
+  end
+  subgraph CLOUD["Nuvens"]
+    AWS["AWS · e-commerce<br/><small>postura sem acompanhamento</small>"]
+    AZ["Azure · dados e M365<br/><small>sem verificação</small>"]
+    GCP["Google Cloud · Prumo<br/><small>sem verificação</small>"]
+  end
+  subgraph EDGE["Borda"]
+    LOJ["140 lojas<br/><small>PDV · servidor de loja<br/>sem verificação</small>"]
+    CD["3 centros de distribuição<br/><small>WMS e automação do fornecedor<br/>VPN própria</small>"]
+  end
+  EXT(["Internet<br/><small>37 serviços fora do inventário</small>"]) -.-> AWS
+  EXT -.-> GCP
+  EXT -. "VPN explorada" .-> CD
+  EDR{{"EDR em 72%<br/>de estações e servidores"}} -.-> ERP
+  EDR -.-> CD
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef untrusted stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class DC,CLOUD,EDGE zone
+  class EXT untrusted
+  class EDR control

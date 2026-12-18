@@ -1,0 +1,26 @@
+flowchart LR
+  accTitle: Camadas de defesa de uma API
+  accDescr: Clientes, lojistas e parceiros chamam a API pela borda, com CDN, WAF e proteção contra volume. O gateway de API valida o token, aplica cotas por cliente, valida o contrato e só roteia endpoints que constam do inventário. O serviço decide a autorização de função, de objeto e de propriedade, consultando uma política central, e acessa os dados. Chamadas de saída para URLs externas e APIs de terceiros passam por um egress controlado com lista de destinos. O inventário de APIs, com contrato, dono e versões, alimenta o gateway, e os registros do gateway e do serviço vão ao SIEM.
+
+  CLI(["Lojistas, clientes<br/>e parceiros"])
+  EDGE{{"Borda<br/><small>CDN · WAF · volume</small>"}}
+  GW{{"Gateway de API<br/><small>token · cotas · esquema<br/>só endpoints inventariados</small>"}}
+  SVC["Serviço<br/><small>autorização de função,<br/>objeto e propriedade</small>"]
+  PDP["Política central<br/><small>decisão de autorização</small>"]
+  DB[("Dados")]
+  EGR{{"Egress controlado<br/><small>lista de destinos</small>"}}
+  EXT["APIs de terceiros<br/>e webhooks"]
+  INV["Inventário de APIs<br/><small>contrato · dono · versões</small>"]
+  SIEM["SIEM"]
+
+  CLI --> EDGE --> GW --> SVC --> DB
+  SVC <-.-> PDP
+  SVC --> EGR --> EXT
+  INV -.-> GW
+  GW -.-> SIEM
+  SVC -.-> SIEM
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class EDGE,GW,EGR,SIEM control
+  class PDP,SVC identity

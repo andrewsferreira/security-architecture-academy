@@ -13,9 +13,9 @@ objectives:
   - Tratar latência como requisito de colocação, inclusive para serviços de chaves e para a recuperação.
   - Medir o custo de saída de uma escolha e registrá-lo, com plano de saída, em ADR.
 minutes: 75
-sources: [AWS-SHARED-RESPONSIBILITY, AZURE-SHARED-RESPONSIBILITY, GCP-SHARED-FATE, LGPD-L13709, ANPD-RES-19-2024, ANPD-RES-32-2026, AWS-KMS-XKS, GCP-CLOUD-EKM, AWS-SECURITY-LAKE, AWS-MIGRATION-7RS, NIST-SP800-53, CIS-CONTROLS-V8-1]
+sources: [AWS-SHARED-RESPONSIBILITY, AZURE-SHARED-RESPONSIBILITY, GCP-SHARED-FATE, LGPD-L13709, ANPD-RES-19-2024, ANPD-RES-32-2026, AWS-KMS-XKS, GCP-CLOUD-EKM, AWS-SECURITY-LAKE, AWS-MIGRATION-7RS, NIST-SP800-53, CIS-CONTROLS-V8-1, GCP-KAJ]
 further_reading: [NIST-SP800-145, CSA-GUIDANCE-V5, AWS-DR-WHITEPAPER]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M11
@@ -66,10 +66,28 @@ Com vários provedores, a responsabilidade do cliente não se divide: **soma-se*
 |:---|:---|:---|
 | **Residência** — onde os dados ficam armazenados e são processados? | "Dados de pacientes armazenados no Brasil" | Escolha de região; restrições de localização (Organization Policy, Azure Policy, SCP); regiões de consolidação de logs, como no Security Lake |
 | **Transferência internacional** — os dados são transmitidos, compartilhados ou disponibilizados a um agente no exterior? | "Uso de um serviço de análise operado por empresa estrangeira" | Mecanismos da LGPD e do regulamento da ANPD (abaixo) |
-| **Controle de chaves** — quem pode decifrar? | "Chave que o provedor não possa usar sozinho" | Chave gerenciada pelo cliente; gerenciador externo (AWS KMS XKS, Cloud EKM), com o custo de disponibilidade da Aula 05 |
-| **Acesso do provedor** — quem do provedor pode acessar, e com que registro? | "Todo acesso administrativo do provedor justificado e registrado" | Recursos como Key Access Justifications no Cloud EKM; controles soberanos e cargas restritas oferecidos por cada provedor, a avaliar contrato a contrato |
+| **Controle de chaves** — quem guarda a chave, quem autoriza o uso e quem consegue negar? | "Chave que o provedor não possa usar sozinho" | Gerenciador externo (AWS KMS XKS, Cloud EKM), com o custo de disponibilidade da Aula 05. A chave gerenciada pelo cliente no KMS do provedor dá política, registro e corte, mas **não atende** a esse requisito |
+| **Acesso do provedor** — quem do provedor pode acessar, e com que registro? | "Todo acesso administrativo do provedor justificado e registrado" | Recursos como Key Access Justifications no Cloud EKM, com o motivo informado a cada pedido de chave; controles soberanos e cargas restritas oferecidos por cada provedor, a avaliar contrato a contrato |
 
 Responder "sim" a uma delas não responde às outras. Dados armazenados em São Paulo podem ser disponibilizados a uma equipe de suporte no exterior; uma chave externa não muda onde os dados ficam.
+
+### Controle de chaves: quatro dimensões
+
+"Temos o controle da chave" pode querer dizer quatro coisas. Peça cada uma pelo nome:
+
+| Dimensão | Chave do cliente no KMS do provedor | Gerenciador externo |
+|:---|:---|:---|
+| **Custódia** — onde está o material da chave? | No serviço do provedor | No sistema do cliente ou de um parceiro dele. No XKS e no Cloud EKM, há também uma chave do provedor: nenhum dos dois lados decifra sozinho |
+| **Autorização de uso** — quem decide quem usa? | O cliente, na política da chave, que o serviço do provedor aplica | O cliente, nos dois lugares: na política do provedor e no gerenciador |
+| **Negar sem depender do provedor** | Não: quem executa a negação é o sistema do provedor | Sim, para **novos** pedidos à chave externa |
+| **Acesso ao que já foi decifrado** | Não controla | **Também não controla** |
+
+A última linha é a que mais se esquece. Para processar um dado, o serviço precisa dele em claro, ou de uma chave de dados em claro:
+
+- **No XKS:** o KMS entrega a chave de dados em claro ao serviço da AWS, e alguns serviços a guardam por um tempo. Ela funciona até o recurso ser desativado ou a guarda expirar.
+- **No Key Access Justifications:** o recurso, que depende do Assured Workloads, governa só a passagem do dado em repouso para o dado em uso.
+
+Portanto, um gerenciador externo **não garante, sozinho, controle exclusivo sobre os dados**. Para o dado em uso, as perguntas são outras: quem opera o serviço, que acesso administrativo existe e se a aplicação pode cifrar antes de enviar.
 
 ### Transferência internacional de dados pessoais
 
@@ -119,7 +137,7 @@ O vocabulário dos 7 Rs da AWS (Módulo 8 — Aula 07) ajuda a descrever o camin
 --8<-- "assets/diagrams/m11-l10-placement.mmd"
 ```
 
-<figcaption>Figura 1 — Decisão de colocação de um workload ou conjunto de dados: classificação e requisitos; transferência internacional com mecanismo válido; controle exclusivo de chaves, aceitando o custo de disponibilidade; latência que exige proximidade; custo de saída; registro em ADR com plano de saída e data de revisão.</figcaption>
+<figcaption>Figura 1 — Decisão de colocação de um workload ou conjunto de dados: classificação e requisitos; transferência internacional com mecanismo válido; chave fora do provedor, aceitando o custo de disponibilidade e sem supor controle sobre o dado já decifrado; latência que exige proximidade; custo de saída; registro em ADR com plano de saída e data de revisão.</figcaption>
 </figure>
 
 A ordem da figura é deliberada: requisitos legais e contratuais e controle de chaves funcionam como **filtros** — eliminam opções antes de qualquer comparação ponderada (a lógica das matrizes deste curso). Latência e custo de saída entram depois, como critérios — salvo quando a latência é um limite que a operação não tolera ultrapassar, como no exercício da Aurora ao final da aula: aí ela também funciona como filtro.
@@ -133,7 +151,7 @@ Para cada workload ou conjunto de dados, uma linha:
 | Classificação e titulares | Dados pessoais? Sensíveis? De quem e de onde? |
 | Requisitos de residência | Lei, regulamento setorial, contrato — com a fonte de cada um |
 | Transferência internacional | Há? Qual mecanismo? Quem analisou e quando? |
-| Chaves | Gerenciada pelo provedor, pelo cliente ou externa; quem administra |
+| Chaves | Custódia (provedor, cliente ou externa), quem autoriza o uso, quem consegue negar e o que fica em claro |
 | Acesso do provedor | O que o contrato e os recursos do provedor permitem controlar e registrar |
 | Latência | Usuários e dependências síncronas; meta |
 | Recuperação | Região ou ambiente de recuperação e distância |
@@ -209,7 +227,8 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 ## Trade-offs, limitações e antipadrões
 
 - **Trade-off:** serviços nativos aumentam a profundidade de segurança e o custo de saída; abstrações portáveis reduzem o custo de saída e abrem mão de recursos de cada provedor.
-- **Trade-off:** chaves externas dão controle exclusivo e transferem a disponibilidade para a organização (Aula 05).
+- **Trade-off:** chaves externas dão à organização a custódia e o poder de negar novos usos, e transferem a disponibilidade para ela (Aula 05).
+- **Limitação:** nenhuma opção de chave controla o dado que o serviço já decifrou.
 - **Limitação:** o regulamento da ANPD não trata de nuvem; a caracterização de transferência em cenários de nuvem depende de análise jurídica.
 - **Limitação:** recursos de "nuvem soberana" e de controle de acesso do provedor variam por provedor, região e contrato — descreva a capacidade exigida, não o nome comercial.
 - **Antipadrão — "os dados estão no Brasil, então não há transferência"** sem perguntar quem os acessa.
@@ -268,7 +287,7 @@ Critérios de aceite:
 
 ??? success "Resposta comentada"
 
-    Residência diz onde os dados ficam; controle de chaves diz quem pode decifrá-los. Uma chave externa não muda a localização dos dados, e dados no Brasil podem estar cifrados com chave que o provedor usa sozinho.
+    Residência diz onde os dados ficam; controle de chaves diz quem guarda a chave, quem autoriza o uso e quem consegue negá-lo. Uma chave externa não muda a localização dos dados, e dados no Brasil podem estar cifrados com chave que o provedor usa sozinho.
 
 **4.** O que torna um plano de saída verificável?
 
@@ -320,6 +339,7 @@ Critérios de aceite:
 ## Pontos-chave
 
 - Dados, identidades e configuração nunca mudam de lado; com vários provedores, as responsabilidades se somam.
+- Chave externa separa a custódia e permite negar novos usos; não controla o dado já decifrado.
 - Soberania são quatro perguntas: residência, transferência internacional, controle de chaves e acesso do provedor.
 - A transferência internacional de dados pessoais segue a LGPD e a Resolução CD/ANPD nº 19/2024; em nuvem, a caracterização exige análise jurídica.
 - Latência decide onde dependências síncronas, chaves e recuperação podem ficar.
@@ -335,8 +355,8 @@ Critérios de aceite:
 - Brasil. *Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais*. *(Texto oficial conferido em 2026-10-28.)*
 - ANPD. *Resolução CD/ANPD nº 19, de 23 de agosto de 2024* — Regulamento de Transferência Internacional de Dados e cláusulas-padrão contratuais. <https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024> *(Texto integral lido em 2026-11-04 na página oficial da ANPD, que não substitui a publicação no DOU: Resolução, art. 2º; Anexo I, arts. 1º, 3º, 6º, 9º e 17.)*
 - ANPD. *Resolução CD/ANPD nº 32, de 26 de janeiro de 2026* — reconhecimento da União Europeia como organismo internacional com grau de proteção adequado. *(Arts. 1º a 6º conferidos em 2026-12-16 na versão em inglês publicada pela ANPD; reconhecimento conferido também na página de transferência internacional da ANPD. O texto no DOU não foi lido.)*
-- AWS. *External key stores — AWS KMS*. *(Lido.)*
-- Google Cloud. *Cloud External Key Manager*. *(Reconferido em 2026-11-04.)*
+- AWS. *External key stores — AWS KMS*. *(Relido em 2026-12-17: cifragem dupla, chave de dados em claro entregue ao serviço e guarda temporária.)*
+- Google Cloud. *Cloud External Key Manager* e *Overview of Key Access Justifications*. *(Lidos em 2026-12-17. A verificação foi documental: nenhum serviço foi testado.)*
 - AWS. *What is Amazon Security Lake?* — regiões de consolidação para requisitos de residência. *(Lido.)*
 - AWS. *About the migration strategies (7 Rs)*. *(Lido.)*
 - NIST. *SP 800-53 Rev. 5* (Release 5.2.0) — SA-9, SA-9(3), SA-9(5), SA-4, SR-6, PL-8 e SC-12 conferidos no catálogo OSCAL.
@@ -359,4 +379,5 @@ Critérios de aceite:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Controle de chaves em quatro dimensões; a chave do cliente no KMS não atende a "o provedor não usa sozinho", e a externa não controla o dado já decifrado |
+| Última atualização | 2026-12-17 |

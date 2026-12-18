@@ -1,0 +1,19 @@
+flowchart LR
+  accTitle: Plataforma do programa de vulnerabilidades
+  accDescr: Scanners, a plataforma de nuvem, o pipeline de CI/CD e os testes de intrusão enviam achados à plataforma do programa. A plataforma normaliza e deduplica, enriquece com o inventário, o catálogo KEV e o EPSS, e prioriza. O achado vai como chamado à fila do dono da correção no ITSM. A verificação bem-sucedida fecha o achado; o reaparecimento o reabre; ausência de resultado não fecha. O repositório de achados alimenta três painéis, para a diretoria, para os donos e para a operação.
+
+  SRC["Fontes<br/><small>scanners · nuvem ·<br/>CI/CD · pentest</small>"] --> NORM{{"Normalizar<br/>e deduplicar"}}
+  INV[("Inventário<br/><small>dono · criticidade</small>")] --> ENR
+  SIG["KEV · EPSS<br/><small>com data</small>"] --> ENR
+  NORM --> ENR{{"Enriquecer<br/>e priorizar"}}
+  ENR --> ITSM["Chamado<br/><small>fila do dono</small>"]
+  ITSM --> VAL{{"Validação<br/><small>reescaneamento</small>"}}
+  VAL -. "reaparece: reabre" .-> ENR
+  ENR --> DB[("Repositório<br/>de achados")]
+  VAL --> DB
+  DB --> D1["Painel da diretoria<br/><small>KRIs</small>"]
+  DB --> D2["Painel dos donos<br/><small>KPIs</small>"]
+  DB --> D3["Painel da operação"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class NORM,ENR,VAL control

@@ -13,9 +13,9 @@ objectives:
   - Explicar a cifragem envelope e onde guardar a chave de dados cifrada.
   - Eliminar credenciais embutidas usando Secrets Manager com rotação.
 minutes: 60
-sources: [AWS-KMS, AWS-SECRETS-MANAGER, AWS-DATA-PERIMETER, AWS-WA-SECURITY-DESIGN, AWS-ORG-RCP, AWS-IAM-DISABLE-TEMP-PERMS, NIST-SP800-53, CIS-CONTROLS-V8-1]
+sources: [AWS-KMS, AWS-SECRETS-MANAGER, AWS-DATA-PERIMETER, AWS-WA-SECURITY-DESIGN, AWS-ORG-RCP, AWS-IAM-DISABLE-TEMP-PERMS, NIST-SP800-53, CIS-CONTROLS-V8-1, AWS-S3-SSE-KMS, AWS-S3-BUCKET-KEY, AWS-KMS-CONSISTENCY, AWS-KMS-DISABLE, AWS-RDS-ENCRYPTION]
 further_reading: [AWS-MACIE, NIST-SP800-57-PT1-R5]
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 reviewed_by: []
 approved_by: [Andrews Ferreira]
 module: M09
@@ -132,6 +132,26 @@ Uma política de chave para os dados do ambiente de cartão, separando administr
 
 O exemplo mantém a declaração que habilita IAM (padrão) — por isso a separação vale só se nenhuma política IAM da conta conceder uso amplo da chave. Os administradores não recebem `kms:CreateGrant`, mas `kms:Put*` inclui `kms:PutKeyPolicy`: o alerta sobre mudanças de política é parte do controle, não um acessório. Em chaves de máxima sensibilidade, a equipe pode remover a declaração que habilita IAM e listar todos os principais na própria política — trocando flexibilidade por controle concentrado, com teste cuidadoso antes.
 
+### O que a chave controla, e quando
+
+A política de chave decide quem usa a chave **quando o KMS é chamado**. Quem é conferido nessa chamada, e com que frequência, depende do serviço:
+
+| Ponto | Amazon S3 com SSE-KMS | Amazon RDS |
+|:---|:---|:---|
+| **Autorização de leitura** | Duas permissões de quem baixa: no objeto (IAM e política do bucket) e na chave (`kms:Decrypt`) | Quem entra no banco com um usuário válido lê. O RDS decifra de forma transparente, sem pedir nada ao leitor na chave |
+| **Política da chave** | É uma camada sobre o leitor | Vale para o uso da chave pelo serviço. Retirar a permissão de uma pessoa na chave não afeta um banco em execução |
+| **S3 Bucket Key** | Com ela, o S3 guarda por tempo limitado uma chave do bucket. Os pedidos que a reaproveitam **não chamam o KMS nem conferem a política da chave**, e os eventos do CloudTrail trazem o bucket, e não o objeto | Não se aplica |
+| **Chave desativada** | O objeto deixa de ser lido quando a chave volta a ser necessária | A instância para. Com backups ativos, pode ser recuperada por sete dias; **com réplica de leitura, vai direto a um estado do qual só sai por restauração** |
+
+**Nenhuma revogação pela chave é instantânea:**
+
+- **Propagação:** uma mudança no KMS costuma valer em poucos segundos, mas pode levar alguns minutos.
+- **Chave de dados já entregue:** o que foi aberto com ela continua aberto até a chave do KMS ser necessária de novo.
+- **Bucket Key:** a AWS não informa por quanto tempo ela fica guardada. Meça.
+- **Impacto:** desativar a chave atinge tudo o que ela protege, inclusive os seus próprios sistemas. Restaurar o banco também exige reativar a chave.
+
+Para cortar uma pessoa ou um parceiro, comece pela **permissão no recurso**. Deixe a chave como segunda medida, com o impacto já conhecido.
+
 ### Estratégia de chaves
 
 Decisões que precisam ser registradas em ADR:
@@ -213,7 +233,8 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 ## Trade-offs, limitações e antipadrões
 
 - **Trade-off:** chaves granulares reduzem o raio de impacto e aumentam o número de políticas a manter.
-- **Limitação:** cifragem em repouso não protege contra quem tem permissão legítima de decifrar — o controle real é a política.
+- **Limitação:** cifragem em repouso não protege contra quem tem permissão legítima de decifrar — o controle real é a política: do objeto e da chave, no S3; do acesso ao banco, no RDS.
+- **Limitação:** o corte pela chave não é instantâneo e pode derrubar sistemas próprios. Num RDS com réplica de leitura, desativar a chave leva a uma restauração.
 - **Limitação:** RCPs não se aplicam a chaves KMS gerenciadas pela AWS.
 - **Antipadrão — `kms:*` para todos os papéis da conta.**
 - **Antipadrão — segredo copiado para variável de ambiente no deploy**, anulando a rotação.
@@ -227,6 +248,7 @@ Controles do catálogo da NIST SP 800-53 Rev. 5 (Release 5.2.0) e dos CIS Contro
 - Forçar uma rotação do segredo e conferir que a aplicação continua funcionando.
 - Procurar credenciais no código e nas configurações com ferramenta de varredura de segredos.
 - Conferir no CloudTrail os eventos de uso da chave por principal.
+- Em ambiente de teste, retirar o acesso de um papel, primeiro no recurso e depois na chave, e medir em quanto tempo a leitura para em cada caso, com e sem *Bucket Key*.
 - Alterar a política de chave em ambiente de teste e conferir que o alerta chega a quem não é administrador da chave.
 
 Critérios de aceite:
@@ -236,6 +258,7 @@ Critérios de aceite:
 | Administrador da chave não decifra | Tentativa de `Decrypt` negada, com o evento no CloudTrail |
 | Nenhuma política IAM concede uso amplo das chaves de dados classificados | Consulta das políticas da conta (por exemplo, com o IAM Access Analyzer) sem `kms:Decrypt` em `*` fora dos papéis previstos |
 | Mudança de política de chave e agendamento de exclusão geram alerta fora do grupo de administradores | Registro do teste com o alerta recebido |
+| Tempo de corte conhecido, pelo recurso e pela chave | Medição registrada por serviço, com o impacto da chave desativada |
 | Rotação do segredo não interrompe a aplicação | Rotação forçada com a aplicação monitorada |
 | Nenhuma credencial em código ou configuração | Resultado da varredura de segredos sem achados abertos |
 
@@ -301,9 +324,10 @@ Critérios de aceite:
     | **Total ponderado** | | **21** | **28** | **17** |
 
     - **Pesos:** o corte isolado é o requisito da diretoria, e um erro de política em dados de saúde expõe pacientes de todos os parceiros (peso 3); gestão e controle da política pesam 2.
-    - **Recomendação: B.** Uma chave gerenciada pelo cliente por parceiro, cada uma cifrando por padrão o bucket daquele parceiro (a cifragem padrão do S3 é por bucket; prefixos com chaves diferentes dependeriam de quem grava indicar a chave em cada objeto). Em A e C, o corte também é possível pela política do papel; o que B acrescenta é uma segunda camada independente — a política de chave — e o confinamento de um erro de política a um parceiro. C não permite controlar a política da chave nem separar administração e uso.
-    - **Acesso e corte:** cada parceiro assume um papel na conta da Lumen, com permissão restrita ao seu bucket e à sua chave. Para o corte: anexar uma negação ao papel do parceiro e retirá-lo da política da chave correspondente. Segundo a documentação do IAM, as permissões das credenciais temporárias são avaliadas a cada requisição, e a mudança na política do papel afeta inclusive credenciais emitidas antes dela — com a ressalva de que a atualização pode levar alguns minutos. Mudar só a política de confiança não basta: ela impede novas sessões, mas credenciais temporárias valem até expirar enquanto as permissões continuarem as mesmas. Desabilitar a chave do parceiro é a medida mais forte e interrompe também o uso pela própria Lumen daqueles laudos.
-    - **Banco e segredos:** chave gerenciada pelo cliente para o banco; usuário de aplicação com privilégio mínimo e segredo no Secrets Manager com rotação por Lambda (o usuário mestre, com rotação gerenciada, fica fora do uso da aplicação); nenhum segredo compartilhado com parceiros.
+    - **Recomendação: B.** Uma chave gerenciada pelo cliente por parceiro, cada uma cifrando por padrão o bucket daquele parceiro (a cifragem padrão do S3 é por bucket; prefixos com chaves diferentes dependeriam de quem grava indicar a chave em cada objeto). Em A e C, o corte também é possível pela política do papel; o que B acrescenta é uma segunda camada — a política de chave, que o S3 exige de quem baixa — e o confinamento de um erro de política a um parceiro. C não permite controlar a política da chave nem separar administração e uso.
+    - **Acesso e corte:** cada parceiro assume um papel na conta da Lumen, com permissão restrita ao seu bucket e à sua chave. Para o corte: anexar uma negação ao papel do parceiro e retirá-lo da política da chave correspondente. Segundo a documentação do IAM, as permissões das credenciais temporárias são avaliadas a cada requisição, e a mudança na política do papel afeta inclusive credenciais emitidas antes dela — com a ressalva de que a atualização pode levar alguns minutos. Mudar só a política de confiança não basta: ela impede novas sessões, mas credenciais temporárias valem até expirar enquanto as permissões continuarem as mesmas. A retirada na chave vem em seguida, como reforço: ela também se propaga e, se o bucket usa *Bucket Key*, os pedidos que reaproveitam a chave guardada não conferem a política do KMS. Desabilitar a chave do parceiro é a medida mais ampla, e não a mais rápida: interrompe também o uso pela própria Lumen daqueles laudos.
+    - **O que dizer à diretoria:** "imediatamente" vira um prazo medido. A negação no papel pode levar alguns minutos, e esse é o tempo a testar e a prometer.
+    - **Banco e segredos:** chave gerenciada pelo cliente para o banco, separada das chaves dos laudos. Ela protege o armazenamento, e não decide quem lê: o corte no banco é feito no usuário do banco, e desativar a chave pararia a instância. Além disso, usuário de aplicação com privilégio mínimo e segredo no Secrets Manager com rotação por Lambda (o usuário mestre, com rotação gerenciada, fica fora do uso da aplicação); nenhum segredo compartilhado com parceiros.
     - **Perímetro:** RCP impedindo o acesso aos buckets por principais externos à organização — como os parceiros assumem papéis da Lumen, o acesso aos dados é de principais internos e a exceção se restringe a `sts:AssumeRole` nos três papéis; endpoints de S3 com política restrita à organização.
     - **Detecção:** alertas para mudanças nas políticas de chave, *grants* e acessos fora do padrão; Macie avaliando os buckets de laudos (Aula 06).
     - **Sensibilidade:** acrescentar o custo das chaves como critério (peso 1; nota 2 para B e 3 para A e C) reduz a vantagem de B sobre A de 7 para 6 pontos e não muda a escolha — com três parceiros, o custo é pequeno diante do requisito da diretoria.
@@ -315,11 +339,14 @@ Critérios de aceite:
     - Mudar só a política de confiança do papel e supor que as sessões ativas param na hora.
     - Usar a chave gerenciada pela AWS e esperar controlar a política dela.
     - Resolver o corte desabilitando uma chave usada por todos os parceiros.
+    - Prometer corte instantâneo pela chave, sem contar a propagação e a *Bucket Key*.
+    - Desativar a chave do banco para tirar o acesso de uma pessoa.
 
 ## Pontos-chave
 
 - A decisão de cifragem é sobre **quem controla a chave**.
-- A política de chave é o controle principal; IAM só vale se ela permitir.
+- A política de chave é o controle principal da chave; IAM só vale se ela permitir. Quem lê o dado depende também do serviço.
+- Cortar pela chave leva tempo e tem impacto: comece pela permissão no recurso.
 - Cifragem envelope: chave de dados em claro só na memória; cifrada junto com os dados.
 - Separe quem administra a chave de quem a usa.
 - Segredos em tempo de execução, com rotação; credenciais AWS, por papel.
@@ -335,6 +362,7 @@ Critérios de aceite:
 - AWS. *Well-Architected — Security pillar: design principles*. *(Lido.)*
 - AWS. *Resource control policies (RCPs)* — exceção para chaves gerenciadas pela AWS. *(Lido.)*
 - AWS. *Disabling permissions for temporary security credentials* — IAM User Guide. *(Lido em 2026-10-29.)*
+- AWS. *Using server-side encryption with AWS KMS keys (SSE-KMS)*, *Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys*, *AWS KMS eventual consistency*, *Enable and disable keys* e *Encrypting Amazon RDS resources*. *(Lidos em 2026-12-17. A verificação foi documental: nenhum serviço foi testado.)*
 - NIST. *SP 800-53 Rev. 5* (Release 5.2.0) — SC-12, SC-28, SC-28(1), AC-5, IA-5(7) e AU-6 conferidos no catálogo OSCAL.
 - CIS. *CIS Critical Security Controls v8.1* — Controle 3.
 
@@ -354,4 +382,5 @@ Critérios de aceite:
 | Autor | Security Architecture Academy |
 | Aprovação da release | Andrews Ferreira — v0.4.0, 2026-12-16 |
 | Processo de revisão | Revisão manual do mantenedor pelo percurso essencial da release, complementada por auditorias técnicas e validações automatizadas. [Entenda o processo](../../about/editorial-process.md) |
-| Última atualização | 2026-12-16 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Chaves: leitura, política da chave, *Bucket Key*, propagação e efeito da chave desativada no S3 e no RDS; o corte deixa de ser descrito pela chave |
+| Última atualização | 2026-12-17 |

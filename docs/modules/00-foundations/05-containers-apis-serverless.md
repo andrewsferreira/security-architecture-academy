@@ -15,7 +15,7 @@ objectives:
 minutes: 75
 sources: [NIST-SP800-190, NIST-SP800-204, K8S-SECURITY-OVERVIEW]
 further_reading: [BOOK-ANDERSON-SE3, OWASP-ASVS-5]
-last_updated: 2026-10-23
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M00
 ---
@@ -85,7 +85,7 @@ Conceitos que aparecem em qualquer diagrama de Kubernetes:
 - **RBAC** — define o que cada identidade pode fazer na API do cluster.
 - **Secrets** — objetos para credenciais; por padrão, são apenas codificados, e sua proteção depende de cifragem em repouso e de RBAC.
 
-A documentação do Kubernetes descreve a segurança em camadas — **Cloud, Cluster, Container e Code** — lembrando que cada camada depende da segurança da camada externa.
+A documentação do Kubernetes organiza a segurança pelo ciclo de vida da carga — Develop, Distribute, Deploy e Runtime — do código e das dependências, passando pela integridade da imagem e pelo que pode ser implantado, até o acesso à API do cluster e a proteção em execução. A infraestrutura do cluster precisa fornecer as garantias que as camadas superiores esperam dela: sem isso, nenhuma política de namespace compensa.
 
 ### Service mesh
 
@@ -232,7 +232,7 @@ A figura mostra as fronteiras típicas: o **API gateway** é o ponto de entrada 
 
 - NIST. *SP 800-190 — Application Container Security Guide*. 2017. <https://csrc.nist.gov/pubs/sp/800/190/final> — contramedidas organizadas em seis níveis: imagem, registry, orquestrador, container, SO do host e hardware. *(Página oficial e boletim ITL de outubro de 2017 conferidos.)*
 - NIST. *SP 800-204 — Security Strategies for Microservices-based Application Systems*. 2019. <https://csrc.nist.gov/pubs/sp/800/204/final> — estratégias de segurança para microsserviços. As partes tratam de service mesh (204A, 2020), ABAC com service mesh (204B, 2021), DevSecOps (204C, 2022) e segurança da cadeia de suprimentos em pipelines CI/CD (204D, 2024). *(Páginas oficiais conferidas.)*
-- Kubernetes. *Overview of Cloud Native Security*. <https://kubernetes.io/docs/concepts/security/overview/> — modelo de camadas Cloud, Cluster, Container e Code. *(Parcialmente verificada.)*
+- Kubernetes. *Cloud Native Security and Kubernetes*. <https://kubernetes.io/docs/concepts/security/cloud-native-security/> — segurança pelo ciclo de vida da carga: Develop, Distribute, Deploy e Runtime. *(Página oficial conferida em 2026-12-17.)*
 
 ### Leitura complementar
 
@@ -249,4 +249,5 @@ A figura mostra as fronteiras típicas: o **API gateway** é o ponto de entrada 
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Andrews Ferreira — 2026-10-27 |
-| Última atualização | 2026-10-23 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — Kubernetes: a página oficial trocou o modelo de camadas Cloud, Cluster, Container e Code pelas fases do ciclo de vida (Develop, Distribute, Deploy, Runtime); texto e referência atualizados |
+| Última atualização | 2026-12-17 |

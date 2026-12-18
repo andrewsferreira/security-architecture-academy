@@ -4,7 +4,7 @@
 Os endereços vêm da árvore (zensical.toml e curriculum/manifest.yml), não de uma lista fixa:
 
 * Páginas principais — início, Começar, índices dos módulos publicados, laboratórios,
-  avaliações (inclusive AS-FUND, AS-N1 e AS-N3, quando no escopo), Research Library,
+  avaliações (inclusive AS-FUND, AS-N1, AS-N3 e AS-N4, quando no escopo), Research Library,
   Currículo e Roadmap, Sobre: HTTP 200 sem redirecionamento, gerador Zensical e
   ``<link rel="canonical">`` igual ao endereço pedido (uma página de erro servida com
   200 não passa).
@@ -51,7 +51,7 @@ CORE_PAGES = (
     "index.md", "getting-started/index.md", "labs/index.md", "assessments/index.md",
     "resources/index.md", "curriculum/index.md", "about/roadmap.md", "about/index.md",
 )
-CORE_ASSESSMENTS = ("AS-FUND", "AS-N1", "AS-N3")
+CORE_ASSESSMENTS = ("AS-FUND", "AS-N1", "AS-N3", "AS-N4")
 STATIC_ASSETS = ("assets/stylesheets/extra.css", "assets/javascripts/a11y.js",
                  "assets/branding/favicon.png", "search.json")
 FORBIDDEN_PAGES = ("internal/", "getting-started/local-development/")

@@ -1,0 +1,38 @@
+flowchart TB
+  accTitle: Programa federado de vulnerabilidades num grupo
+  accDescr: A plataforma do grupo recebe os achados de cada empresa numa partição própria, aplica o piso comum e os parâmetros locais e publica a visão consolidada ao conselho. A descoberta da superfície externa e os sinais de exploração, KEV e EPSS, são do grupo. Cada empresa opera seus coletores com credenciais guardadas no próprio cofre, corrige pelos seus donos e decide exceções na sua alçada, escalando ao grupo as de categoria Agir.
+
+  subgraph G["Grupo"]
+    EXT["Superfície externa<br/><small>todas as empresas</small>"]
+    SIG["KEV · EPSS"]
+    PLAT{{"Plataforma do grupo<br/><small>partição por empresa ·<br/>piso comum</small>"}}
+    BOARD["Conselho<br/><small>KRIs · cobertura ·<br/>exceções escalonadas</small>"]
+  end
+  subgraph E1["Empresa A"]
+    C1["Coletores e agentes"]
+    V1[("Cofre local")]
+    O1["Donos e exceções<br/>locais"]
+  end
+  subgraph E2["Empresa B"]
+    C2["Coletores e agentes"]
+    V2[("Cofre local")]
+    O2["Donos e exceções<br/>locais"]
+  end
+  EXT --> PLAT
+  SIG --> PLAT
+  V1 -. "credenciais" .-> C1
+  V2 -. "credenciais" .-> C2
+  C1 -- "achados" --> PLAT
+  C2 -- "achados" --> PLAT
+  PLAT --> O1
+  PLAT --> O2
+  O1 -. "Agir: escala" .-> PLAT
+  O2 -. "Agir: escala" .-> PLAT
+  PLAT --> BOARD
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class G,E1,E2 zone
+  class PLAT control
+  class V1,V2 identity

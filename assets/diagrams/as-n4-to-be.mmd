@@ -1,0 +1,39 @@
+flowchart TB
+  accTitle: Sabiá Logística — arquitetura-alvo de referência (gabarito da avaliação integradora do Nível 4)
+  accDescr: Todo o tráfego de embarcadores e aplicativos passa pelo gateway, que valida o token. Cada serviço, em namespace próprio e com identidade própria, pergunta ao ponto de decisão e impõe a autorização do objeto. O pipeline publica por federação, com proveniência verificada na admissão. Os dados usam chaves separadas por finalidade. No datacenter, o roteirizador fica em segmento isolado, e o fornecedor entra por acesso privilegiado sob demanda, com sessão gravada. Os registros da nuvem, do gateway e do datacenter vão para uma conta de segurança, que alimenta o SIEM. Os backups ficam em outra conta, imutáveis, com administração fora do Active Directory.
+
+  EXT(["Embarcadores e<br/>aplicativos"])
+  PIPE["Pipeline<br/><small>federação · proveniência</small>"]
+  FOR(["Fornecedor"])
+
+  subgraph NUV["Conta de produção"]
+    GW["Gateway<br/><small>token · cotas · contrato</small>"]
+    SVC["Serviços<br/><small>identidade própria ·<br/>autorização do objeto</small>"]
+    PDP{{"Ponto de decisão"}}
+    DB[("Dados<br/><small>chaves por finalidade</small>")]
+  end
+  subgraph DC["Datacenter"]
+    PAM["Acesso privilegiado<br/><small>sob demanda · gravado</small>"]
+    ROT["Roteirizador<br/><small>segmento isolado</small>"]
+  end
+  subgraph SEG["Conta de segurança"]
+    LOG[("Registros<br/><small>imutáveis</small>")]
+    SIEM["SIEM"]
+  end
+  BK[("Conta de backup<br/><small>imutável · fora do AD</small>")]
+
+  EXT --> GW --> SVC --> DB
+  SVC <--> PDP
+  PIPE -- "admissão" --> SVC
+  FOR --> PAM --> ROT
+  SVC -- "rotas" --- ROT
+  NUV --> LOG
+  DC --> LOG
+  LOG --> SIEM
+  DB --> BK
+  ROT --> BK
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  class NUV,DC,SEG zone
+  class GW,PDP,PAM,LOG,BK control

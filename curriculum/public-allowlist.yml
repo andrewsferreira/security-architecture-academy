@@ -75,6 +75,8 @@ exclude:
   - PROJECT-STANDARDS.md                 # padrões internos de produção e publicação
   - private-research/README.md           # pasta local de cópias de pesquisa (ignorada pelo git)
   - .github/dependabot.yml               # atualizações de dependências acontecem no desenvolvimento
+  - curriculum/on-publication/           # trocas de texto aplicadas só na exportação final
+  - scripts/build_audit_evidence.py      # gera as planilhas de auditoria em docs/internal/
   - scripts/export_landing.py            # gera a página institucional anterior à Release 1
 
 # Ficam só no desenvolvimento (documentado para revisão; a allowlist já os exclui):

@@ -1,13 +1,13 @@
 flowchart TB
   accTitle: Defense in depth no acesso a um sistema de pagamentos
-  accDescr: Uma requisição de um atacante precisa atravessar várias camadas independentes até chegar aos dados de pagamento: o WAF na borda, a autenticação multifator no provedor de identidade, a autorização por objeto na aplicação, a segmentação entre a aplicação e o banco, a criptografia dos dados no banco e a detecção pelo SIEM. Cada camada usa um mecanismo diferente, de modo que a falha de uma não compromete as demais.
+  accDescr: Uma requisição de um atacante atravessa quatro camadas até chegar ao banco de pagamentos: o WAF na borda, a autenticação multifator no provedor de identidade, a autorização por objeto na aplicação e a segmentação entre a aplicação e o banco. A quinta camada, a cifragem dos dados no banco, vale contra outro caminho: barra quem copia o disco ou o backup sem ter a chave, mas não barra quem comprometeu a aplicação, porque ela já pode decifrar. As quatro camadas do caminho enviam eventos ao SIEM, que os correlaciona.
 
   ATK(["Requisição externa"])
   WAF["Camada 1 · WAF<br/><small>filtra ataques conhecidos</small>"]
   IDP["Camada 2 · Identidade<br/><small>MFA resistente a phishing</small>"]
   APP["Camada 3 · Aplicação<br/><small>autorização por objeto</small>"]
   NET["Camada 4 · Segmentação<br/><small>só a aplicação alcança o banco</small>"]
-  DB[("Camada 5 · Dados<br/><small>cifrados com chave no KMS</small>")]
+  DB[("Camada 5 · Dados cifrados<br/><small>barra a cópia do disco,<br/>e não a aplicação</small>")]
   SIEM["Camada transversal · Detecção<br/><small>SIEM correlaciona eventos</small>"]
 
   ATK --> WAF --> IDP --> APP --> NET --> DB

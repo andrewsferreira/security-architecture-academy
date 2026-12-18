@@ -1,0 +1,17 @@
+flowchart LR
+  accTitle: Arquitetura To-Be do programa de vulnerabilidades da Jatobá Varejo
+  accDescr: A descoberta externa, o inventário reconciliado e as fontes de cada ambiente, como agentes, varredura autenticada, postura das nuvens, agente leve nas lojas e monitoração passiva nos centros, alimentam a plataforma do programa. A plataforma normaliza, enriquece com KEV e EPSS e aplica o modelo de decisão. Os achados vão às filas dos donos da correção por domínio. A validação na fonte fecha ou reabre o achado. As exceções sobem ao dono do risco. Os KRIs vão ao conselho.
+
+  EXT["Descoberta externa<br/><small>Jatobá e Prumo</small>"] --> PLAT
+  INV[("Inventário<br/>reconciliado")] --> PLAT
+  SRC["Fontes por ambiente<br/><small>agentes · autenticada ·<br/>postura das nuvens ·<br/>agente nas lojas ·<br/>passiva nos centros</small>"] --> PLAT{{"Plataforma do programa<br/><small>normalizar · KEV · EPSS ·<br/>modelo de decisão</small>"}}
+  PLAT --> Q["Filas por domínio<br/><small>infraestrutura · lojas ·<br/>nuvens · produtos ·<br/>fornecedor dos centros</small>"]
+  Q --> VAL{{"Validação<br/>na fonte"}}
+  VAL -. "reabre" .-> PLAT
+  Q -. "exceção" .-> RISK["Dono do risco<br/><small>alçada · validade</small>"]
+  PLAT --> BOARD["Conselho<br/><small>cinco KRIs</small>"]
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class PLAT,VAL control
+  class RISK identity

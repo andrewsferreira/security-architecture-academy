@@ -30,7 +30,7 @@ Só conteúdo *Published* aparece no portal; a publicação acontece por release
 
 <!-- curriculum:start -->
 
-**18 módulos · 135 aulas · cerca de 162 horas de aulas** (sem laboratórios, estudos de caso e avaliações). Status das aulas: Planned **43** · Published **92**.
+**18 módulos · 135 aulas · cerca de 162 horas de aulas** (sem laboratórios, estudos de caso e avaliações). Status das aulas: Planned **13** · Published **122**.
 
 ### Nível 0 — Fundamentos de Tecnologia e Segurança
 
@@ -254,68 +254,68 @@ Aplicações, dados, gestão de vulnerabilidades e exposição, operações e re
 
 | Módulo | Título | Aulas | Carga | Fase | Status |
 |:---|:---|:---|:---|:---|:---|
-| Módulo 12<br><small>`M12`</small> | Application Security Architecture | 8 | 9 h | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| Módulo 13<br><small>`M13`</small> | Data Security Architecture | 7 | 8 h | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| Módulo 14<br><small>`M14`</small> | Vulnerability & Exposure Management Architecture | 8 | 9 h | 3 | <span class="saa-status saa-status--planned">Planned</span> |
-| Módulo 15<br><small>`M15`</small> | Security Operations & Resilience Architecture | 7 | 8 h | 3 | <span class="saa-status saa-status--planned">Planned</span> |
+| Módulo 12<br><small>`M12`</small> | [Application Security Architecture](../modules/12-application-security/index.md) | 8 | 9 h | 3 | <span class="saa-status saa-status--published">Published</span> |
+| Módulo 13<br><small>`M13`</small> | [Data Security Architecture](../modules/13-data-security/index.md) | 7 | 8 h | 3 | <span class="saa-status saa-status--published">Published</span> |
+| Módulo 14<br><small>`M14`</small> | [Vulnerability & Exposure Management Architecture](../modules/14-vulnerability-management/index.md) | 8 | 9 h | 3 | <span class="saa-status saa-status--published">Published</span> |
+| Módulo 15<br><small>`M15`</small> | [Security Operations & Resilience Architecture](../modules/15-security-operations/index.md) | 7 | 8 h | 3 | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 12 — Application Security Architecture"
 
-    **ID técnico:** `M12` · **Domínios:** Application Security · **Pré-requisitos:** Módulo 4, Módulo 6
+    **ID técnico:** `M12` · **Domínios:** Application Security · **Pré-requisitos:** Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M12-L01`</small> | Secure SDLC e DevSecOps | Fundamental | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M12-L02`</small> | OWASP ASVS como especificação de requisitos | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M12-L03`</small> | Arquitetura de API Security | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M12-L04`</small> | Autenticação e autorização distribuídas | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M12-L05`</small> | API Gateway, service mesh e mTLS | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M12-L06`</small> | Segurança de microsserviços e containers | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M12-L07`</small> | CI/CD, IaC e software supply chain | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 08<br><small>`M12-L08`</small> | SAST, DAST, SCA, secrets scanning e SBOM na arquitetura | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M12-L01`</small> | [Secure SDLC e DevSecOps](../modules/12-application-security/01-secure-sdlc-devsecops.md) | Fundamental | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M12-L02`</small> | [OWASP ASVS como especificação de requisitos](../modules/12-application-security/02-owasp-asvs-requirements.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M12-L03`</small> | [Arquitetura de API Security](../modules/12-application-security/03-api-security-architecture.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M12-L04`</small> | [Autenticação e autorização distribuídas](../modules/12-application-security/04-distributed-authn-authz.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M12-L05`</small> | [API Gateway, service mesh e mTLS](../modules/12-application-security/05-gateway-mesh-mtls.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M12-L06`</small> | [Segurança de microsserviços e containers](../modules/12-application-security/06-microservices-containers.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M12-L07`</small> | [CI/CD, IaC e software supply chain](../modules/12-application-security/07-cicd-iac-supply-chain.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 08<br><small>`M12-L08`</small> | [SAST, DAST, SCA, secrets scanning e SBOM na arquitetura](../modules/12-application-security/08-sast-dast-sca-sbom.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 13 — Data Security Architecture"
 
-    **ID técnico:** `M13` · **Domínios:** Data Security · **Pré-requisitos:** Módulo 1, Módulo 3
+    **ID técnico:** `M13` · **Domínios:** Data Security · **Pré-requisitos:** Módulo 1, Módulo 3, Módulo 6, Módulo 7, Módulo 9
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M13-L01`</small> | Classificação e ciclo de vida de dados | Fundamental | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M13-L02`</small> | Criptografia at rest, in transit e in use | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M13-L03`</small> | Tokenização, hashing e mascaramento | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M13-L04`</small> | KMS, HSM e rotação de chaves | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M13-L05`</small> | Data Loss Prevention e segurança de bancos de dados | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M13-L06`</small> | Governança de dados distribuídos, privacidade, retenção e LGPD | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M13-L07`</small> | Zero Trust aplicado a dados | Architect | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M13-L01`</small> | [Classificação e ciclo de vida de dados](../modules/13-data-security/01-data-classification-lifecycle.md) | Fundamental | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M13-L02`</small> | [Criptografia at rest, in transit e in use](../modules/13-data-security/02-encryption-rest-transit-use.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M13-L03`</small> | [Tokenização, hashing e mascaramento](../modules/13-data-security/03-tokenization-hashing-masking.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M13-L04`</small> | [KMS, HSM e rotação de chaves](../modules/13-data-security/04-kms-hsm-key-rotation.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M13-L05`</small> | [Data Loss Prevention e segurança de bancos de dados](../modules/13-data-security/05-dlp-database-security.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M13-L06`</small> | [Governança de dados distribuídos, privacidade, retenção e LGPD](../modules/13-data-security/06-distributed-data-governance-lgpd.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M13-L07`</small> | [Zero Trust aplicado a dados](../modules/13-data-security/07-zero-trust-data.md) | Architect | 60 min | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 14 — Vulnerability & Exposure Management Architecture"
 
-    **ID técnico:** `M14` · **Domínios:** Vulnerability Management · **Pré-requisitos:** Módulo 3
+    **ID técnico:** `M14` · **Domínios:** Vulnerability Management · **Pré-requisitos:** Módulo 3, Módulo 11, Módulo 12
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M14-L01`</small> | Arquitetura de um programa corporativo de gestão de vulnerabilidades | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M14-L02`</small> | Descoberta e cobertura de ativos | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M14-L03`</small> | Cobertura por superfície: infraestrutura, web, APIs, cloud, AD e containers | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M14-L04`</small> | Vulnerability Management versus Exposure Management | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M14-L05`</small> | Priorização: CVSS, EPSS, CISA KEV e contexto de negócio | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M14-L06`</small> | Ownership, SLA, remediação e exceções | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M14-L07`</small> | Automação, integrações, KPIs, KRIs e dashboards | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 08<br><small>`M14-L08`</small> | Programa centralizado para múltiplas organizações | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M14-L01`</small> | [Arquitetura de um programa corporativo de gestão de vulnerabilidades](../modules/14-vulnerability-management/01-vm-program-architecture.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M14-L02`</small> | [Descoberta e cobertura de ativos](../modules/14-vulnerability-management/02-asset-discovery-coverage.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M14-L03`</small> | [Cobertura por superfície: infraestrutura, web, APIs, cloud, AD e containers](../modules/14-vulnerability-management/03-coverage-by-surface.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M14-L04`</small> | [Vulnerability Management versus Exposure Management](../modules/14-vulnerability-management/04-vm-vs-exposure-management.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M14-L05`</small> | [Priorização: CVSS, EPSS, CISA KEV e contexto de negócio](../modules/14-vulnerability-management/05-prioritization-cvss-epss-kev.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M14-L06`</small> | [Ownership, SLA, remediação e exceções](../modules/14-vulnerability-management/06-ownership-sla-exceptions.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M14-L07`</small> | [Automação, integrações, KPIs, KRIs e dashboards](../modules/14-vulnerability-management/07-automation-kpis-dashboards.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 08<br><small>`M14-L08`</small> | [Programa centralizado para múltiplas organizações](../modules/14-vulnerability-management/08-multi-organization-program.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
 
 ??? abstract "Módulo 15 — Security Operations & Resilience Architecture"
 
-    **ID técnico:** `M15` · **Domínios:** Security Operations & Resilience · **Pré-requisitos:** Módulo 5, Módulo 6
+    **ID técnico:** `M15` · **Domínios:** Security Operations & Resilience · **Pré-requisitos:** Módulo 5, Módulo 6, Módulo 8, Módulo 11, Módulo 12
 
     | Aula | Título | Profundidade | Tempo | Status |
     |:---|:---|:---|:---|:---|
-    | Aula 01<br><small>`M15-L01`</small> | Arquitetura de logging e telemetria | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 02<br><small>`M15-L02`</small> | SIEM, SOAR, XDR e EDR | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 03<br><small>`M15-L03`</small> | Detecção em ambientes híbridos | Architect | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 04<br><small>`M15-L04`</small> | Incident response e gestão de crises | Professional | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 05<br><small>`M15-L05`</small> | Resiliência contra ransomware, backup imutável e disaster recovery | Architect | 75 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 06<br><small>`M15-L06`</small> | Validação de controles e exercícios tabletop | Professional | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
-    | Aula 07<br><small>`M15-L07`</small> | Segurança da cadeia de suprimentos | Architect | 60 min | <span class="saa-status saa-status--planned">Planned</span> |
+    | Aula 01<br><small>`M15-L01`</small> | [Arquitetura de logging e telemetria](../modules/15-security-operations/01-logging-telemetry-architecture.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 02<br><small>`M15-L02`</small> | [SIEM, SOAR, XDR e EDR](../modules/15-security-operations/02-siem-soar-xdr-edr.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 03<br><small>`M15-L03`</small> | [Detecção em ambientes híbridos](../modules/15-security-operations/03-hybrid-detection.md) | Architect | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 04<br><small>`M15-L04`</small> | [Incident response e gestão de crises](../modules/15-security-operations/04-incident-response-crisis.md) | Professional | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 05<br><small>`M15-L05`</small> | [Resiliência contra ransomware, backup imutável e disaster recovery](../modules/15-security-operations/05-ransomware-resilience.md) | Architect | 75 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 06<br><small>`M15-L06`</small> | [Validação de controles e exercícios tabletop](../modules/15-security-operations/06-control-validation-tabletop.md) | Professional | 60 min | <span class="saa-status saa-status--published">Published</span> |
+    | Aula 07<br><small>`M15-L07`</small> | [Segurança da cadeia de suprimentos](../modules/15-security-operations/07-supply-chain-security.md) | Architect | 60 min | <span class="saa-status saa-status--published">Published</span> |
 
 ### Nível 5 — Arquitetura Corporativa Avançada
 
@@ -375,7 +375,7 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | `CS-B` | [Caso B — Migração para AWS (Ipê Educação)](../case-studies/case-b-ipe/index.md) | Módulo 9, Módulo 11 | 3 | <span class="saa-status saa-status--published">Published</span> |
 | `CS-C` | [Caso C — Arquitetura híbrida com Azure e AWS (Vértice Seguros)](../case-studies/case-c-vertice/index.md) | Módulo 10, Módulo 11 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `CS-D` | Caso D — Grupo empresarial com subsidiárias | Módulo 16 | 2 | <span class="saa-status saa-status--planned">Planned</span> |
-| `CS-E` | Caso E — Programa corporativo de Vulnerability Management | Módulo 14 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
+| `CS-E` | [Caso E — Programa corporativo de Vulnerability Management (Jatobá Varejo)](../case-studies/case-e-jatoba/index.md) | Módulo 14 | 3 | <span class="saa-status saa-status--published">Published</span> |
 
 ### Laboratórios
 
@@ -397,6 +397,7 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | `AS-N1` | [Avaliação integradora do Nível 1](../assessments/level-1-integrative.md) | Módulo 2, Módulo 3, Módulo 4 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-MID` | [Avaliação intermediária (Níveis 1 e 2)](../assessments/level-2-intermediate.md) | Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-N3` | [Avaliação Integradora — Arquitetura Cloud, Híbrida e Multicloud](../assessments/level-3-integrative.md) | Módulo 9, Módulo 10, Módulo 11 | 2 | <span class="saa-status saa-status--published">Published</span> |
+| `AS-N4` | [Avaliação Integradora — Arquitetura de Segurança Aplicada](../assessments/level-4-integrative.md) | Módulo 12, Módulo 13, Módulo 14, Módulo 15 | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `AS-FINAL` | Avaliação final | Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14, Módulo 15, Módulo 16 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 | `AS-ADV-EN` | Advanced assessment (English, CISSP/ISSAP reasoning style) | Módulo 2, Módulo 3, Módulo 6, Módulo 7, Módulo 11, Módulo 16 | 3 | <span class="saa-status saa-status--planned">Planned</span> |
 
@@ -412,8 +413,8 @@ Arquitetura corporativa, governança entre empresas e projeto final.
 | `ART-SCM` | [Security Control Matrix](../artifacts/security-control-matrix.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-RR` | [Risk Register](../artifacts/risk-register.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-HSAB` | [Hybrid Security Architecture Blueprint](../artifacts/hybrid-security-architecture-blueprint.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
-| `ART-SMA` | Security Maturity Assessment | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |
-| `ART-VMP` | Vulnerability Management Program | — | 3 | <span class="saa-status saa-status--planned">Planned</span> |
+| `ART-SMA` | [Security Maturity Assessment](../artifacts/security-maturity-assessment.md) | — | 2 | <span class="saa-status saa-status--published">Published</span> |
+| `ART-VMP` | [Vulnerability Management Program](../artifacts/vulnerability-management-program.md) | — | 3 | <span class="saa-status saa-status--published">Published</span> |
 | `ART-ROAD` | Security Architecture Roadmap | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |
 | `ART-EXEC` | Executive Architecture Summary | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |
 | `ART-RACI` | Matriz RACI | — | 2 | <span class="saa-status saa-status--planned">Planned</span> |

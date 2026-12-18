@@ -15,7 +15,7 @@ objectives:
 minutes: 75
 sources: [MITRE-ATTACK, BOOK-GOOGLE-BSRS, NIST-SP800-30-R1]
 further_reading: [MITRE-CAPEC, NIST-CSF-2]
-last_updated: 2026-10-28
+last_updated: 2026-12-17
 reviewed_by: [Andrews Ferreira]
 module: M04
 ---
@@ -78,7 +78,7 @@ A versão atual é a **v20**, em vigor desde 13/10/2026, segundo a página de ve
 
 !!! warning "Atenção a materiais desatualizados"
 
-    Muitos cursos e ferramentas ainda mostram 14 táticas e a tática *Defense Evasion*. Na matriz atual, o ID TA0005 aparece como **Stealth**, e **Defense Impairment (TA0112)** é uma tática própria, com 18 técnicas — entre elas Disable or Modify Tools (T1685). A página da TA0112 registra sua criação em 14/04/2026, antes da v20; a v20 mantém essa organização. Ao usar o ATT&CK em documentos de arquitetura, registre a versão.
+    Muitos cursos e ferramentas ainda mostram 14 táticas e a tática *Defense Evasion*. Na matriz atual, o ID TA0005 aparece como **Stealth**, e **Defense Impairment (TA0112)** é uma tática própria, com 18 técnicas — entre elas Disable or Modify Tools (T1685), que reúne também a limpeza de logs do sistema (T1685.005 e T1685.006). Indicator Removal (T1070) continua em Stealth, para outros rastros, como histórico de comandos, arquivos e datas. A página da TA0112 registra sua criação em 14/04/2026, antes da v20; a v20 mantém essa organização. Ao usar o ATT&CK em documentos de arquitetura, registre a versão.
 
 ## Fundamentos técnicos
 
@@ -223,7 +223,7 @@ A matriz Enterprise cobre plataformas on-premises e de cloud: técnicas como Val
     | Login no portal interno com a credencial roubada | Initial Access (Valid Accounts, T1078) | Detecção de login de dispositivo não gerenciado |
     | Consulta em massa a prontuários | Collection | Limite de consultas por usuário e alerta de volume anômalo (detecção) |
     | Envio a um serviço externo | Exfiltration (Exfiltration Over Web Service, T1567) | Bloqueio de upload para destinos não aprovados; DLP (prevenção e detecção) |
-    | Apagar rastros | Stealth (Indicator Removal, T1070) | Logs enviados a repositório imutável fora do alcance do usuário (detecção) |
+    | Apagar os logs do sistema | Defense Impairment (Disable or Modify Tools, T1685; limpeza de logs nas subtécnicas .005 e .006) | Logs enviados a repositório imutável fora do alcance do usuário (detecção) |
 
     **Comparação para escolher os dois primeiros** (notas de 1 a 3; 3 = melhor desempenho):
 
@@ -253,7 +253,7 @@ A matriz Enterprise cobre plataformas on-premises e de cloud: técnicas como Val
 
 ### Fundamentação principal
 
-- MITRE. *ATT&CK — Enterprise Tactics*, conteúdo v20.0. <https://attack.mitre.org/tactics/enterprise/> — táticas e técnicas T1133, T1078, T1003, T1087, T1021, T1685, T1490 e T1486 conferidas em 2026-10-23; lista de táticas, T1078, T1133, T1490 e a página da TA0112 (criação em 14/04/2026, 18 técnicas) conferidas de novo em 2026-10-28, assim como T1003 (Credential Access), T1685 (Defense Impairment), T1070 *Indicator Removal* (Stealth), T1213 e T1530 (Collection), T1566 (Initial Access), T1567 (Exfiltration) e T1598 *Phishing for Information* (Reconnaissance).
+- MITRE. *ATT&CK — Enterprise Tactics*, conteúdo v20.0. <https://attack.mitre.org/tactics/enterprise/> — táticas e técnicas T1133, T1078, T1003, T1087, T1021, T1685, T1490 e T1486 conferidas em 2026-10-23; lista de táticas, T1078, T1133, T1490 e a página da TA0112 (criação em 14/04/2026, 18 técnicas) conferidas de novo em 2026-10-28, assim como T1003 (Credential Access), T1685 (Defense Impairment), T1070 *Indicator Removal* (Stealth), T1213 e T1530 (Collection), T1566 (Initial Access), T1567 (Exfiltration) e T1598 *Phishing for Information* (Reconnaissance). T1070 e T1685, com as subtécnicas, conferidas de novo em 2026-12-16.
 - MITRE. *ATT&CK Versions*. <https://attack.mitre.org/resources/versions/> — v20.0 em vigor desde 13/10/2026; v19.2 de 28/04/2026 a 12/10/2026.
 - H. Adkins et al. *Building Secure and Reliable Systems*. O'Reilly, 2020 — Cap. 2, *Attacker Methods*.
 - NIST. *SP 800-30 Rev. 1* — eventos de ameaça e abordagem orientada a ameaça (Sec. 2.3.3).
@@ -273,4 +273,5 @@ A matriz Enterprise cobre plataformas on-premises e de cloud: técnicas como Val
 |:---|:---|
 | Autor | Security Architecture Academy |
 | Revisão técnica | Andrews Ferreira — 2026-10-28 |
-| Última atualização | 2026-10-28 |
+| Correção posterior | v0.5.0, 2026-12-17 (horário de Brasília) — limpeza de logs: da técnica T1070 para a T1685, como no ATT&CK v20 |
+| Última atualização | 2026-12-17 |

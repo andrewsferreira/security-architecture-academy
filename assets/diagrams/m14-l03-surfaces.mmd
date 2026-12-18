@@ -1,0 +1,18 @@
+flowchart LR
+  accTitle: Cobertura por superfície
+  accDescr: Sistemas e software são verificados por agente e varredura autenticada; aplicações web por DAST e testes; APIs por inventário e testes de autorização; nuvem por postura, permissões e dados; Active Directory por análise de caminhos de ataque; containers por verificação no pipeline, no registry e na admissão; SaaS por postura por API. Os achados entram na consolidação classificados por tipo — software, configuração, exposição ou identidade — e seguem ao dono correspondente. Testes de invasão e exercícios de equipe vermelha validam o conjunto e alimentam a priorização.
+
+  SYS["Sistemas<br/><small>agente · autenticada</small>"] --> CON
+  WEB["Web<br/><small>DAST · testes</small>"] --> CON
+  API["APIs<br/><small>inventário · autorização</small>"] --> CON
+  CLD["Nuvem<br/><small>postura · permissões · dados</small>"] --> CON
+  AD["Active Directory<br/><small>caminhos de ataque</small>"] --> CON
+  CTR["Containers<br/><small>pipeline · registry · admissão</small>"] --> CON
+  SAAS["SaaS<br/><small>postura por API</small>"] --> CON
+  CON{{"Consolidação<br/><small>software · configuração ·<br/>exposição · identidade</small>"}} --> OWN["Dono por tipo<br/>e superfície"]
+  PT["Testes de invasão e<br/>equipe vermelha"] -. "valida" .-> CON
+
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CON control
+  class AD identity

@@ -43,7 +43,7 @@ hide:
 
 !!! success "Disponível agora"
 
-    A Academy é disponibilizada progressivamente, por nível. Publicado: **v0.1.1 — Fundamentals Base, v0.2.1 — Fundamentals: conclusão do Nível 1, v0.3.0 — Nível 2: Arquiteturas de Infraestrutura, v0.4.0 — Nível 3: Arquitetura Cloud e Híbrida**. Os níveis seguintes entram no portal somente depois de concluídos e revisados.
+    A Academy é disponibilizada progressivamente, por nível. Publicado: **v0.1.1 — Fundamentals Base, v0.2.1 — Fundamentals: conclusão do Nível 1, v0.3.0 — Nível 2: Arquiteturas de Infraestrutura, v0.4.0 — Nível 3: Arquitetura Cloud e Híbrida, v0.5.0 — Nível 4: Arquitetura de Segurança Aplicada**. Os níveis seguintes entram no portal somente depois de concluídos e revisados.
 
 [Começar pelos Fundamentals](modules/00-foundations/01-computing-os-virtualization.md){ .md-button .md-button--primary }
 [Continuar no Professional](modules/05-network-security/index.md){ .md-button }
@@ -97,7 +97,7 @@ hide:
 
 **Módulos 12 a 15.** Aplicações, dados, gestão de vulnerabilidades e exposição, operações e resiliência.
 
-<span class="saa-status saa-status--planned">Planejado</span> <span class="saa-meta">v0.5.0</span>
+<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.5.0</span>
 
 </div>
 

@@ -523,6 +523,18 @@ MODULE_CARDS = {
     "M11": ("git-fork", "Hybrid & Multicloud Security Architecture",
             "Onze aulas: conectividade, DNS, identidade, logs e SOC, chaves e certificados, postura, inventário, "
             "recuperação, comunicação entre workloads, soberania e três modelos de referência."),
+    "M12": ("code", "Application Security Architecture",
+            "Oito aulas: SDLC seguro, requisitos com o OWASP ASVS, APIs, autenticação e autorização distribuídas, "
+            "gateway e service mesh, containers, cadeia de suprimentos de software e verificação no pipeline."),
+    "M13": ("database", "Data Security Architecture",
+            "Sete aulas: classificação e ciclo de vida, criptografia, tokenização e mascaramento, KMS e HSM, DLP e "
+            "bancos de dados, governança e LGPD e Zero Trust aplicado a dados."),
+    "M14": ("bug", "Vulnerability & Exposure Management Architecture",
+            "Oito aulas: arquitetura do programa, descoberta de ativos, cobertura por superfície, gestão de exposição, "
+            "priorização, donos e prazos, indicadores e programas para várias organizações."),
+    "M15": ("radar", "Security Operations & Resilience Architecture",
+            "Sete aulas: telemetria, SIEM, SOAR, XDR e EDR, detecção híbrida, resposta a incidentes e crises, "
+            "resiliência contra ransomware, validação de controles e cadeia de suprimentos."),
 }
 CASE_CARDS = {
     "CS-A": ("Caso A — Meridiana",
@@ -533,6 +545,9 @@ CASE_CARDS = {
     "CS-C": ("Caso C — Vértice Seguros",
              "Uma seguradora com legado no datacenter, dados no Azure e uma empresa adquirida na AWS. "
              "As-Is, To-Be e ADRs."),
+    "CS-E": ("Caso E — Jatobá Varejo",
+             "Uma rede varejista invadida por um equipamento fora do inventário desenha o seu programa de gestão de "
+             "vulnerabilidades. As-Is, To-Be e ADRs."),
 }
 
 
@@ -611,6 +626,8 @@ def render_available(m: dict[str, Any]) -> str:
             parts.append("a avaliação intermediária dos Níveis 1 e 2")
         if "AS-N3" in ids:
             parts.append("a avaliação integradora do Nível 3")
+        if "AS-N4" in ids:
+            parts.append("a avaliação integradora do Nível 4")
         if not parts:
             listed = ""
         elif len(parts) == 1:

@@ -1,0 +1,21 @@
+flowchart LR
+  accTitle: Cadeia de portões do pipeline ao cluster
+  accDescr: A imagem é construída a partir de uma base aprovada; o pipeline verifica vulnerabilidades, configuração e segredos e assina a imagem. A imagem vai para o registry, que aceita envio só do pipeline e usa tags imutáveis. No cluster, o controlador de admissão verifica a assinatura, o registry de origem e o perfil de segurança do pod antes de permitir a execução. Em execução, o runtime é monitorado e os segredos chegam por injeção do gerenciador de segredos. Workloads de sensibilidade alta rodam em nós dedicados.
+
+  BASE["Base aprovada<br/><small>mínima · atualizada</small>"] --> CI{{"Pipeline<br/><small>vulnerabilidades · configuração<br/>segredos · assinatura</small>"}}
+  CI --> REG[("Registry<br/><small>envio só do pipeline<br/>tags imutáveis</small>")]
+  REG --> ADM{{"Admissão no cluster<br/><small>assinatura · origem<br/>perfil Restricted</small>"}}
+  subgraph CLUSTER["Cluster"]
+    GEN["Nós gerais<br/><small>serviços comuns</small>"]
+    SENS["Nós dedicados<br/><small>dados sensíveis</small>"]
+  end
+  ADM --> GEN & SENS
+  SEC["Gerenciador de segredos"] -. "injeção em execução" .-> SENS
+  RT["Detecção de runtime"] -.-> CLUSTER
+
+  classDef zone fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 3
+  classDef control stroke:#0e9fb8,stroke-width:2px
+  classDef identity stroke:#2f74e8,stroke-width:2px
+  class CLUSTER zone
+  class CI,ADM,RT control
+  class SEC identity

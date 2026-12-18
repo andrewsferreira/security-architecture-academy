@@ -1,0 +1,55 @@
+{#-
+  Página independente "Business-Driven Security Architecture" (/executive-portfolio/).
+  Não estende o tema do portal: layout, tipografia e cores próprios, em docs/executive-portfolio/portfolio.css.
+  O conteúdo vem do Markdown da página, escrito em HTML.
+-#}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.meta.title }}</title>
+  <meta name="description" content="{{ page.meta.description }}">
+  <meta name="author" content="Andrews Ferreira">
+  <link rel="canonical" href="{{ config.site_url }}executive-portfolio/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ page.meta.title }}">
+  <meta property="og:description" content="{{ page.meta.description }}">
+  <meta property="og:url" content="{{ config.site_url }}executive-portfolio/">
+  <meta property="og:image" content="{{ config.site_url }}assets/branding/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ base_url }}/assets/branding/favicon.png">
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/executive-portfolio.css' | url }}">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">AF</span><span>Andrews Ferreira · Security Architecture</span></a>
+      <nav class="topnav" aria-label="Seções da página">
+        <a href="#cadeia">Do negócio à evidência</a>
+        <a href="#caso">Caso executivo</a>
+        <a href="#contextos">Contextos</a>
+        <a href="#gestao">Gestão executiva</a>
+        <a href="#evidencias">Evidências</a>
+        <a href="{{ config.site_url }}">Academy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+{{ page.content }}
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <p><strong>Andrews Ferreira</strong> — autor e mantenedor da <a href="{{ config.site_url }}">Security Architecture Academy</a>, formação aberta em Arquitetura de Segurança da Informação.</p>
+        <p>As empresas citadas — Jatobá Varejo, Aurora Pagamentos, Vértice Seguros, Ipê Educação e Meridiana Distribuidora — são <strong>cenários fictícios de estudo</strong> da Academy. Não descrevem clientes, empregadores nem resultados reais. Valores em reais são ilustrativos.</p>
+      </div>
+      <div>
+        <p><a href="https://www.linkedin.com/in/andrewslferreira/">LinkedIn</a><br><a href="{{ config.site_url }}">Security Architecture Academy</a></p>
+        <p class="small">Conteúdo em CC BY 4.0, como o restante da Academy.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -294,3 +294,38 @@ def test_approval_record_may_only_confirm_the_planned_corrections(tmp_path):
     git("commit", "-q", "-am", "volta ao texto aprovado")
     with pytest.raises(ex.ExportError, match="mudaram depois do commit aprovado"):
         ex.check_approved_commit(tmp_path, other, ["docs/aula.md"])
+
+
+def test_approval_record_may_only_change_generated_blocks_of_other_files(tmp_path):
+    """ROADMAP.md tem um bloco gerado do manifesto e texto escrito à mão (v0.5.1).
+
+    O registro da aprovação muda o bloco (a tabela ganha a versão aprovada); isso é aceito. Qualquer mudança no
+    texto fora dos blocos, ou em arquivo sem bloco gerado, continua a invalidar a aprovação.
+    """
+    def git(*args):
+        return subprocess.run(["git", "-c", "user.name=P", "-c", "user.email=p@example.com", *args], cwd=tmp_path,
+                              check=True, capture_output=True, text=True).stdout.strip()
+    git("init", "-q")
+    (tmp_path / "curriculum").mkdir()
+    (tmp_path / "curriculum" / "manifest.yml").write_text("a", encoding="utf-8")
+    roadmap = "# Roadmap\n\nTexto revisado.\n\n<!-- roadmap-releases:start -->\n\n| v0.5.0 |\n\n<!-- roadmap-releases:end -->\n"
+    (tmp_path / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
+    (tmp_path / "README.md").write_text("sem bloco", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "candidata")
+    approved = git("rev-parse", "HEAD")
+    exported = ["curriculum/manifest.yml", "ROADMAP.md", "README.md"]
+    rel = {"approved_source_commit": approved}
+    (tmp_path / "curriculum" / "manifest.yml").write_text("aprovação registrada", encoding="utf-8")
+    (tmp_path / "ROADMAP.md").write_text(roadmap.replace("| v0.5.0 |", "| v0.5.0, v0.5.1 |"), encoding="utf-8")
+    git("commit", "-q", "-am", "registro da aprovação")
+    assert ex.check_approved_commit(tmp_path, rel, exported) == approved
+    (tmp_path / "ROADMAP.md").write_text(roadmap.replace("Texto revisado.", "Texto alterado."), encoding="utf-8")
+    git("commit", "-q", "-am", "texto fora do bloco")
+    with pytest.raises(ex.ExportError, match="mudaram depois do commit aprovado: ROADMAP.md"):
+        ex.check_approved_commit(tmp_path, rel, exported)
+    (tmp_path / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
+    (tmp_path / "README.md").write_text("alterado", encoding="utf-8")
+    git("commit", "-q", "-am", "arquivo sem bloco")
+    with pytest.raises(ex.ExportError, match="mudaram depois do commit aprovado: README.md"):
+        ex.check_approved_commit(tmp_path, rel, exported)

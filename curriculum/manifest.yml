@@ -1136,6 +1136,9 @@ modules:
   - M07
   - M08
   status: published
+  published_on: 2026-12-17
+  approved_by:
+  - Andrews Ferreira
   path: modules/12-application-security/index.md
   lessons:
   - id: M12-L01
@@ -1143,68 +1146,73 @@ modules:
     tier: fundamental
     minutes: 60
     status: published
-    file: 01-secure-sdlc-devsecops.md
-    published_on: &id001 2026-12-17
-    approved_by: &id002
+    published_on: 2026-12-17
+    approved_by:
     - Andrews Ferreira
+    file: 01-secure-sdlc-devsecops.md
   - id: M12-L02
     title: OWASP ASVS como especificação de requisitos
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 02-owasp-asvs-requirements.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L03
     title: Arquitetura de API Security
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 03-api-security-architecture.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L04
     title: Autenticação e autorização distribuídas
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 04-distributed-authn-authz.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L05
     title: API Gateway, service mesh e mTLS
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 05-gateway-mesh-mtls.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L06
     title: Segurança de microsserviços e containers
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 06-microservices-containers.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L07
     title: CI/CD, IaC e software supply chain
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 07-cicd-iac-supply-chain.md
-    published_on: *id001
-    approved_by: *id002
   - id: M12-L08
     title: SAST, DAST, SCA, secrets scanning e SBOM na arquitetura
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 08-sast-dast-sca-sbom.md
-    published_on: *id001
-    approved_by: *id002
-  published_on: *id001
-  approved_by: *id002
 - id: M13
   slug: data-security
   title: Data Security Architecture
@@ -1219,6 +1227,9 @@ modules:
   - M07
   - M09
   status: published
+  published_on: 2026-12-17
+  approved_by:
+  - Andrews Ferreira
   path: modules/13-data-security/index.md
   lessons:
   - id: M13-L01
@@ -1226,59 +1237,64 @@ modules:
     tier: fundamental
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 01-data-classification-lifecycle.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L02
     title: Criptografia at rest, in transit e in use
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 02-encryption-rest-transit-use.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L03
     title: Tokenização, hashing e mascaramento
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 03-tokenization-hashing-masking.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L04
     title: KMS, HSM e rotação de chaves
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 04-kms-hsm-key-rotation.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L05
     title: Data Loss Prevention e segurança de bancos de dados
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 05-dlp-database-security.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L06
     title: Governança de dados distribuídos, privacidade, retenção e LGPD
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 06-distributed-data-governance-lgpd.md
-    published_on: *id001
-    approved_by: *id002
   - id: M13-L07
     title: Zero Trust aplicado a dados
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 07-zero-trust-data.md
-    published_on: *id001
-    approved_by: *id002
-  published_on: *id001
-  approved_by: *id002
 - id: M14
   slug: vulnerability-management
   title: Vulnerability & Exposure Management Architecture
@@ -1291,6 +1307,9 @@ modules:
   - M11
   - M12
   status: published
+  published_on: 2026-12-17
+  approved_by:
+  - Andrews Ferreira
   path: modules/14-vulnerability-management/index.md
   lessons:
   - id: M14-L01
@@ -1298,67 +1317,73 @@ modules:
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 01-vm-program-architecture.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L02
     title: Descoberta e cobertura de ativos
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 02-asset-discovery-coverage.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L03
     title: 'Cobertura por superfície: infraestrutura, web, APIs, cloud, AD e containers'
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 03-coverage-by-surface.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L04
     title: Vulnerability Management versus Exposure Management
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 04-vm-vs-exposure-management.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L05
     title: 'Priorização: CVSS, EPSS, CISA KEV e contexto de negócio'
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 05-prioritization-cvss-epss-kev.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L06
     title: Ownership, SLA, remediação e exceções
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 06-ownership-sla-exceptions.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L07
     title: Automação, integrações, KPIs, KRIs e dashboards
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 07-automation-kpis-dashboards.md
-    published_on: *id001
-    approved_by: *id002
   - id: M14-L08
     title: Programa centralizado para múltiplas organizações
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 08-multi-organization-program.md
-    published_on: *id001
-    approved_by: *id002
-  published_on: *id001
-  approved_by: *id002
 - id: M15
   slug: security-operations
   title: Security Operations & Resilience Architecture
@@ -1373,6 +1398,9 @@ modules:
   - M11
   - M12
   status: published
+  published_on: 2026-12-17
+  approved_by:
+  - Andrews Ferreira
   path: modules/15-security-operations/index.md
   lessons:
   - id: M15-L01
@@ -1380,59 +1408,64 @@ modules:
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 01-logging-telemetry-architecture.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L02
     title: SIEM, SOAR, XDR e EDR
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 02-siem-soar-xdr-edr.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L03
     title: Detecção em ambientes híbridos
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 03-hybrid-detection.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L04
     title: Incident response e gestão de crises
     tier: professional
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 04-incident-response-crisis.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L05
     title: Resiliência contra ransomware, backup imutável e disaster recovery
     tier: architect
     minutes: 75
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 05-ransomware-resilience.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L06
     title: Validação de controles e exercícios tabletop
     tier: professional
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 06-control-validation-tabletop.md
-    published_on: *id001
-    approved_by: *id002
   - id: M15-L07
     title: Segurança da cadeia de suprimentos
     tier: architect
     minutes: 60
     status: published
+    published_on: 2026-12-17
+    approved_by:
+    - Andrews Ferreira
     file: 07-supply-chain-security.md
-    published_on: *id001
-    approved_by: *id002
-  published_on: *id001
-  approved_by: *id002
 - id: M16
   slug: enterprise-architecture
   title: Enterprise Security Architecture
@@ -1686,7 +1719,7 @@ releases:
 - id: R5
   version: 0.5.0
   title: 'Release 5 — Nível 4: Arquitetura de Segurança Aplicada'
-  status: approved
+  status: published
   candidate: v0.5.0-rc14
   human_review: essential-path
   modules:
@@ -1706,9 +1739,20 @@ releases:
   - Andrews Ferreira
   approved_on: 2026-12-17
   approved_source_commit: 1f30213e5eb0a5814780264c701f4397a4961b76
-  public_commit: null
-  published_on: null
-  url: null
+  public_commit: 5caf80f23228996edf940570eee5fef892a40b81
+  published_on: 2026-12-17
+  url: https://andrewsferreira.github.io/security-architecture-academy/
+  patches:
+  - version: 0.5.1
+    title: Release 5 — redesign do portal e Visão executiva
+    candidate: v0.5.1-rc2
+    status: approved
+    approved_by:
+    - Andrews Ferreira
+    approved_on: 2026-12-18
+    approved_source_commit: b3b8b58c3b4340fc594a234e405e218f82f54db3
+    public_commit: null
+    published_on: null
 - id: R6
   version: 0.6.0
   title: 'Release 6 — Nível 5: Arquitetura Corporativa Avançada'
@@ -1789,10 +1833,11 @@ case_studies:
   - M14
   phase: 3
   status: published
+  published_on: 2026-12-17
   reviewed_by: []
+  approved_by:
+  - Andrews Ferreira
   path: case-studies/case-e-jatoba/index.md
-  published_on: *id001
-  approved_by: *id002
 labs:
 - id: LAB-00
   title: Laboratório 00 — Plano de endereçamento e segmentação
@@ -1963,12 +2008,14 @@ assessments:
   - M15
   phase: 2
   status: published
+  published_on: 2026-12-17
+  reviewed_by: []
+  approved_by:
+  - Andrews Ferreira
   when: Fim do Módulo 15
   summary: 'Avaliação integradora do Nível 4: aplicações, dados, vulnerabilidades e operações (Módulos 12 a 15) em um cenário empresarial, inclusive o que é caso de correção e o que é incidente'
   path: assessments/level-4-integrative.md
   answers: assessments/answers/level-4-integrative.md
-  published_on: *id001
-  approved_by: *id002
 - id: AS-FINAL
   title: Avaliação final
   kind: final
@@ -2101,10 +2148,11 @@ artifacts:
     path: artifacts/security-maturity-assessment.md#exemplo-preenchido
   phase: 2
   status: published
+  published_on: 2026-12-17
   reviewed_by: []
+  approved_by:
+  - Andrews Ferreira
   path: artifacts/security-maturity-assessment.md
-  published_on: *id001
-  approved_by: *id002
 - id: ART-VMP
   title: Vulnerability Management Program
   summary: Estruturar um programa corporativo de VM
@@ -2113,10 +2161,11 @@ artifacts:
     path: artifacts/vulnerability-management-program.md#exemplo-preenchido
   phase: 3
   status: published
+  published_on: 2026-12-17
   reviewed_by: []
+  approved_by:
+  - Andrews Ferreira
   path: artifacts/vulnerability-management-program.md
-  published_on: *id001
-  approved_by: *id002
 - id: ART-ROAD
   title: Security Architecture Roadmap
   summary: Planejar a evolução em 90 dias, 6 e 12 meses

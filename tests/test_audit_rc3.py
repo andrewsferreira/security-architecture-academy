@@ -158,19 +158,30 @@ def test_api_discovery_and_past_exposure_are_part_of_the_answer():
 # ---------------------------------------------------------------- DQ-1
 @only_dev
 def test_publication_edits_wait_for_the_release(tmp_path):
+    """DQ-1: a coluna do Nível 4 só mudou com a R5 publicada; depois, a troca vive na página de origem."""
     page = "docs/curriculum/competencies.md"
-    before = (ROOT / page).read_text(encoding="utf-8")
-    assert "Caso E" not in before, "a coluna do Nível 4 só muda na publicação"
-    target = tmp_path / page
+    source = (ROOT / page).read_text(encoding="utf-8")
+    assert source.count("Caso E e avaliação integradora") == 3 and "Módulos 12 a 15 | Módulos 16 e 17 |" in source
+    assert not (ROOT / ex.ON_PUBLICATION / "R5.yml").exists(), "publicada a R5, o arquivo de trocas sai"
+    # O mecanismo continua valendo para as próximas releases: mesma troca, com a página de antes da publicação.
+    after_row = "| C9 | — | — | Módulos 5, 7 e 8 | Módulo 11 | Módulo 14, Caso E e avaliação integradora | Módulos 16 e 17 |"
+    before_row = "| C9 | — | — | Módulos 5, 7 e 8 | Módulo 11 | Módulo 14 | Módulos 16 e 17 |"
+    assert source.count(after_row) == 1
+    before = source.replace(after_row, before_row)
+    edits = tmp_path / "root" / ex.ON_PUBLICATION
+    edits.mkdir(parents=True)
+    (edits / "R5.yml").write_text(
+        "edits:\n  - path: " + page + "\n    replace:\n      - from: \"" + before_row + "\"\n"
+        "        to: \"" + after_row + "\"\n", encoding="utf-8")
+    target = tmp_path / "out" / page
     target.parent.mkdir(parents=True)
     target.write_text(before, encoding="utf-8")
-    assert ex.apply_publication_edits(tmp_path, "R5") == [page]
-    after = target.read_text(encoding="utf-8")
-    assert after.count("Caso E e avaliação integradora") == 3 and "Módulos 12 a 15 | Módulos 16 e 17 |" in after
-    assert ex.apply_publication_edits(tmp_path, "R5") == [page], "trocas já feitas são aceitas"
+    assert ex.apply_publication_edits(tmp_path / "out", "R5", tmp_path / "root") == [page]
+    assert target.read_text(encoding="utf-8") == source
+    assert ex.apply_publication_edits(tmp_path / "out", "R5", tmp_path / "root") == [page], "trocas já feitas são aceitas"
     target.write_text(before.replace("| C9 |", "| C9* |"), encoding="utf-8")
     with pytest.raises(ex.ExportError, match="trecho não encontrado"):
-        ex.apply_publication_edits(tmp_path, "R5")
+        ex.apply_publication_edits(tmp_path / "out", "R5", tmp_path / "root")
     assert not ex.is_public(f"{ex.ON_PUBLICATION}/R5.yml", ex.load_allowlist())
 
 

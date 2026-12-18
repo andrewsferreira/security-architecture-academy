@@ -6,6 +6,22 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-18
+
+Versão de correção da Release 5: nova apresentação do portal e página Visão executiva. Nenhuma aula, exercício, estudo de caso, ADR, avaliação, gabarito, referência ou modelo muda; endereços e identificadores continuam os mesmos.
+
+### Added
+
+- **Visão executiva** (`/executive-portfolio/`), em Sobre: arquitetura de segurança orientada ao negócio para CISOs, executivos e recrutadores, com o Caso E (Jatobá) como demonstração e os Casos A, B e C e a aula de APIs do Módulo 12 como contextos. Cenários fictícios identificados; indicadores marcados como não medidos; sem ROI ou resultado inventado.
+- Página inicial: indicadores calculados só do conteúdo publicado, metodologia com a cadeia de decisão em seis etapas — negócio; riscos; requisitos e políticas; controles; arquitetura e implementação; monitoramento, evidências e revisão — e retroalimentação explícita.
+
+### Changed
+
+- Identidade visual: moldura azul-marinho e ciano funcional nos temas claro e escuro; tipografia, tabelas, código e destaques de documentação técnica.
+- **Trilha de formação** substitui o Roadmap no mesmo endereço (`/about/roadmap/`), com os Níveis 0 a 5 e os módulos numerados; "Curriculum Roadmap" passa a se chamar "Currículo detalhado". Âncoras publicadas mantidas.
+- Páginas de entrada sem números de versão e sem links para o repositório; contato pelo LinkedIn do mantenedor. Laboratórios mantêm os links de instalação.
+- Diagramas Mermaid servidos pelo próprio portal (Mermaid 11.17.2, MIT): nenhuma requisição a terceiros.
+
 ## [0.5.0] — 2026-12-17
 
 Release 5 — Nível 4: Arquitetura de Segurança Aplicada. Acrescenta os Módulos 12 a 15 aos níveis anteriores: o portal reúne os Níveis 0 a 4 (122 aulas).

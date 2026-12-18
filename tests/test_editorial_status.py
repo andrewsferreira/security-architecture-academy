@@ -72,11 +72,17 @@ def test_getting_started_starts_at_initial_module():
 
 
 def test_homepage_availability_follows_manifest():
+    """Trilha da página inicial: um nível só aparece disponível quando todos os seus módulos estão publicados."""
     block = rc.render_release_status(MANIFEST)
-    if R1_PUBLISHED:
-        assert '!!! success "Disponível agora"' in block and "Nenhum nível está publicado" not in block
-    else:
-        assert "Nenhum nível está publicado" in block
+    for stage in MANIFEST["stages"]:
+        units = [u for u in MANIFEST["modules"] if u["stage"] == stage["id"]]
+        published = bool(units) and all(u["status"] == "published" for u in units)
+        card = block.split(f'<p class="saa-path__number">{stage["title"].split(" — ")[0]}</p>', 1)[1].split("</div>", 1)[0]
+        assert ("saa-avail--available" in card) == published, stage["id"]
+        for u in units:
+            assert (f"]({rc.unit_base(u)}/index.md)" in card) == (u["status"] == "published"), u["id"]
+    visible = re.sub(r'data-saa-edition="[^"]*"', "", block)
+    assert not re.search(r"\bv\d+\.\d+\.\d+", visible) and "Release" not in visible
 
 
 def test_status_legend_keeps_definitions():

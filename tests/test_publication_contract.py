@@ -324,15 +324,22 @@ def test_homepage_follows_the_exported_manifest(manifest):
     candidate = homepage_for(manifest, "R3", "candidate")
     final = homepage_for(manifest, "R3", "final")
     r3 = next(r for r in manifest["releases"] if r["id"] == "R3")
-    assert f"v{r3['version']} —" not in candidate.split("Publicado:", 1)[1].split("**.", 1)[0]
-    assert "Continuar no Professional" not in candidate
-    assert f"v{r3['version']} — Nível 2" in final.split("Publicado:", 1)[1].split("**.", 1)[0]
-    assert "[Continuar no Professional](modules/05-network-security/index.md)" in final
-    step = final.split("### Nível 2: Arquiteturas de Infraestrutura", 1)[1].split("</div>", 1)[0]
-    assert "saa-status--published" in step
-    for later in ("### Nível 3", "### Nível 4", "### Nível 5"):
-        block = final.split(later, 1)[1].split("</div>", 1)[0]
-        assert "saa-status--published" not in block and "Disponível" not in block
+
+    def level(text: str, number: str) -> str:
+        return text.split(f'<p class="saa-path__number">Nível {number}</p>', 1)[1].split("</div>", 1)[0]
+
+    def edition(text: str) -> list[str]:
+        return text.split('data-saa-edition="', 1)[1].split('"', 1)[0].split()
+
+    # A versão vai só no atributo de dados (conferido pelo smoke test do deploy), nunca no texto da página.
+    assert f"v{r3['version']}" not in edition(candidate) and f"v{r3['version']}" in edition(final)
+    assert "modules/05-network-security/index.md" not in candidate
+    assert "saa-avail--available" not in level(candidate, "2")
+    assert "[Módulo 5 — Network Security Architecture](modules/05-network-security/index.md)" in level(final, "2")
+    assert "saa-avail--available" in level(final, "2")
+    for later in ("3", "4", "5"):
+        block = level(final, later)
+        assert "saa-avail--available" not in block and "Disponível" not in block and "](modules/" not in block
 
 
 # ------------------------------------------------------------ selos escritos à mão (B, G)

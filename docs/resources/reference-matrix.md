@@ -5,7 +5,7 @@ description: Mapa de conhecimento da Academy — cada conceito ligado a uma font
 
 # Matriz de referências
 
-Gerada de [`research/knowledge-map.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/knowledge-map.yml). **Lido**: o trecho foi consultado; **Localizado**: identificado pelo sumário, ainda a ler.
+Gerada de `research/knowledge-map.yml`. **Lido**: o trecho foi consultado; **Localizado**: identificado pelo sumário, ainda a ler.
 
 <!-- reference-matrix:start -->
 

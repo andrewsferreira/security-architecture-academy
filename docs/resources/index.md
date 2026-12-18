@@ -66,7 +66,7 @@ Como a biblioteca é construída e mantida: [Metodologia de pesquisa](research-m
 
 ## Registro completo
 
-Gerado de [`research/bibliography.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/bibliography.yml). Em cada linha: acesso, redistribuição, módulos, tipo de leitura com prioridade (P1 a P3) e data da verificação.
+Gerado de `research/bibliography.yml`. Em cada linha: acesso, redistribuição, módulos, tipo de leitura com prioridade (P1 a P3) e data da verificação.
 
 <!-- sources:start -->
 

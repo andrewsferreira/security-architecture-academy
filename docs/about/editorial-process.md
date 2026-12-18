@@ -35,4 +35,4 @@ As releases anteriores conservam o registro com que foram publicadas.
 
 ## Encontrou um erro?
 
-Nenhum processo elimina erros. Se você encontrar um, [abra uma issue](https://github.com/andrewsferreira/security-architecture-academy/issues), com a página e, se possível, a fonte.
+Nenhum processo elimina erros. Se você encontrar um, informe o mantenedor pelo [LinkedIn](https://www.linkedin.com/in/andrewslferreira), com a página e, se possível, a fonte.

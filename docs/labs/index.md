@@ -20,4 +20,4 @@ Os laboratórios demonstram **aplicação arquitetural**, e não apenas a admini
 | [Laboratório 01 — Mecanismos de segurança na prática](lab-01-security-mechanisms.md) | Módulo 1 | Local (Python, biblioteca padrão) | Sem custo | <span class="saa-status saa-status--published">Published</span> · executado e testado |
 | [Laboratório 02 — Modelagem arquitetural como código](lab-02-architecture-modeling.md) | Módulo 2 | Local (Python) | Sem custo | <span class="saa-status saa-status--published">Published</span> · executado e testado |
 
-Novos laboratórios são produzidos com seus módulos — ver o [Curriculum Roadmap](../curriculum/index.md#atividades-e-artefatos).
+Novos laboratórios são produzidos com seus módulos — ver o [currículo detalhado](../curriculum/index.md#atividades-e-artefatos).

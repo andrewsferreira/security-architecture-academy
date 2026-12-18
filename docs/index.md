@@ -1,6 +1,6 @@
 ---
 title: Início
-description: Plataforma educacional aberta e progressiva de Arquitetura de Segurança da Informação — dos fundamentos às arquiteturas corporativas, cloud e híbridas.
+description: Formação profissional aberta em Arquitetura de Segurança da Informação — dos fundamentos às arquiteturas corporativas, cloud e híbridas, com estudos de caso, ADRs e avaliações.
 hide:
   - navigation
   - toc
@@ -11,7 +11,7 @@ hide:
 
 <div class="saa-hero__text" markdown>
 
-<p class="saa-eyebrow">Open-source learning platform</p>
+<p class="saa-eyebrow">Formação profissional em Arquitetura de Segurança da Informação</p>
 
 <h1>Security Architecture Academy</h1>
 
@@ -19,8 +19,8 @@ hide:
 
 <div class="saa-actions" markdown>
 
-[Conhecer o currículo](curriculum/index.md){ .md-button .md-button--primary }
-[Ver o roadmap](about/roadmap.md){ .md-button }
+[Começar a formação](getting-started/index.md){ .md-button .md-button--primary }
+[Ver a trilha de formação](about/roadmap.md){ .md-button }
 
 </div>
 
@@ -35,79 +35,208 @@ hide:
 
 </div>
 
-## Learning Paths
+<!-- indicators:start -->
 
-<p class="saa-section-intro">Seis níveis de formação, do Nível 0 ao Nível 5, publicados progressivamente em releases cumulativas. Cada nível pressupõe o anterior e termina com a capacidade de tomar decisões de arquitetura mais amplas.</p>
+<ul class="saa-stats" aria-label="Conteúdo publicado">
+<li><span class="saa-stats__value">122</span> <span class="saa-stats__label">aulas publicadas</span><span class="saa-stats__note">Níveis 0 a 4</span></li>
+<li><span class="saa-stats__value">16</span> <span class="saa-stats__label">módulos</span><span class="saa-stats__note">Módulo Inicial ao Módulo 15</span></li>
+<li><span class="saa-stats__value">4</span> <span class="saa-stats__label">estudos de caso</span><span class="saa-stats__note">com 12 ADRs</span></li>
+<li><span class="saa-stats__value">9</span> <span class="saa-stats__label">avaliações</span><span class="saa-stats__note">com gabaritos comentados</span></li>
+<li><span class="saa-stats__value">10</span> <span class="saa-stats__label">modelos de artefatos</span><span class="saa-stats__note">com exemplo preenchido</span></li>
+</ul>
+
+<!-- indicators:end -->
+
+## Metodologia { #metodologia }
+
+<p class="saa-concept">Arquitetura de segurança é uma disciplina de decisões.</p>
+
+<p class="saa-section-intro">Cada aula, estudo de caso e avaliação percorre a mesma cadeia: do que o negócio precisa proteger até a evidência de que a proteção funciona. Nenhuma etapa é final — o que se observa em operação volta para o começo e muda riscos, requisitos e decisões.</p>
+
+<div class="saa-chain" data-saa-chain markdown>
+
+<div class="saa-chain__step" id="cadeia-negocio" markdown>
+
+<p class="saa-chain__num">Etapa 1</p>
+
+### Negócio
+
+Objetivos, processos críticos, obrigações e restrições de orçamento, prazo e operação. É daqui que vem a prioridade de tudo o que segue.
+
+[Requisitos orientados ao negócio](modules/02-security-architecture/07-business-driven-requirements.md) · [BIA, RTO e RPO](modules/03-governance-risk/05-bia-rto-rpo.md)
+
+</div>
+
+<div class="saa-chain__step" id="cadeia-riscos" markdown>
+
+<p class="saa-chain__num">Etapa 2</p>
+
+### Riscos
+
+Ameaças, vulnerabilidades e impactos descritos na linguagem de quem decide, com dono e tratamento registrados.
+
+[Ameaça, vulnerabilidade e risco](modules/01-security-fundamentals/06-threat-vulnerability-risk.md) · [Avaliação e registro de riscos](modules/03-governance-risk/06-risk-assessment-register.md) · [Threat modeling](modules/04-threat-modeling/index.md)
+
+</div>
+
+<div class="saa-chain__step" id="cadeia-requisitos" markdown>
+
+<p class="saa-chain__num">Etapa 3</p>
+
+### Requisitos e políticas
+
+O que precisa ser verdade para o risco ficar aceitável: princípios, padrões, baselines e exceções, cada requisito com dono e forma de verificação.
+
+[Princípios, padrões, baselines e exceções](modules/02-security-architecture/04-principles-standards-baselines-exceptions.md) · [Especificação de requisitos](artifacts/security-requirements-specification.md)
+
+</div>
+
+<div class="saa-chain__step" id="cadeia-controles" markdown>
+
+<p class="saa-chain__num">Etapa 4</p>
+
+### Controles
+
+Seleção e adaptação de controles aos requisitos, rastreados até frameworks e normas, sem catálogo genérico.
+
+[Seleção e tailoring de controles](modules/03-governance-risk/03-control-selection-tailoring.md) · [Matriz de controles](artifacts/security-control-matrix.md)
+
+</div>
+
+<div class="saa-chain__step" id="cadeia-arquitetura" markdown>
+
+<p class="saa-chain__num">Etapa 5</p>
+
+### Arquitetura e implementação
+
+Alternativas comparadas, decisão registrada em ADR com consequências negativas declaradas, e implantação em etapas com critério de saída.
+
+[Architecture Decision Records](modules/02-security-architecture/08-architecture-decision-records.md) · [Arquiteturas de referência](modules/02-security-architecture/05-reference-architectures-blueprints.md) · [Estudos de caso](case-studies/index.md)
+
+</div>
+
+<div class="saa-chain__step" id="cadeia-evidencias" markdown>
+
+<p class="saa-chain__num">Etapa 6</p>
+
+### Monitoramento, evidências e revisão
+
+Indicadores com fórmula e dono, evidências de que o controle funciona e revisão periódica. Ambiente sem cobertura aparece como não medido, nunca como risco zero.
+
+[Métricas, maturidade e reporte](modules/03-governance-risk/08-metrics-maturity-reporting.md) · [Validação de controles](modules/15-security-operations/06-control-validation-tabletop.md)
+
+</div>
+
+<div class="saa-chain__loop" markdown>
+
+**Retroalimentação.** Evidências, incidentes e mudanças no negócio voltam à Etapa 1 e à Etapa 2: reabrem riscos, revisam requisitos e podem substituir uma decisão registrada.
+
+</div>
+
+</div>
+
+## Trilha de formação { #learning-paths }
+
+<p class="saa-section-intro">Seis níveis, do Nível 0 ao Nível 5. Cada nível pressupõe o anterior e termina com a capacidade de tomar decisões de arquitetura mais amplas.</p>
 
 <!-- release-status:start -->
 
-!!! success "Disponível agora"
+<div class="saa-path" data-saa-edition="v0.1.1 v0.2.1 v0.3.0 v0.4.0 v0.5.1" markdown>
 
-    A Academy é disponibilizada progressivamente, por nível. Publicado: **v0.1.1 — Fundamentals Base, v0.2.1 — Fundamentals: conclusão do Nível 1, v0.3.0 — Nível 2: Arquiteturas de Infraestrutura, v0.4.0 — Nível 3: Arquitetura Cloud e Híbrida, v0.5.0 — Nível 4: Arquitetura de Segurança Aplicada**. Os níveis seguintes entram no portal somente depois de concluídos e revisados.
+<div class="saa-path__level saa-path__level--available" markdown>
 
-[Começar pelos Fundamentals](modules/00-foundations/01-computing-os-virtualization.md){ .md-button .md-button--primary }
-[Continuar no Professional](modules/05-network-security/index.md){ .md-button }
-[Ver o currículo](curriculum/index.md){ .md-button }
+<p class="saa-path__number">Nível 0</p>
 
-<div class="saa-journey" markdown>
+### Fundamentos de Tecnologia e Segurança { #fundamentals }
 
-<div class="saa-journey__step" markdown>
+Infraestrutura, redes, cloud e fundamentos de segurança como linguagem comum.
 
-### Fundamentals Base { #fundamentals }
+<span class="saa-avail saa-avail--available">Disponível</span>
 
-**Módulo Inicial, Módulo 1 e Módulo 2.** Infraestrutura, fundamentos de segurança e introdução à arquitetura de segurança, com laboratórios, estudo de caso e avaliação integradora.
-
-<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.1.1</span>
+- [Módulo Inicial — Fundamentos de Infraestrutura e Computação](modules/00-foundations/index.md)
+- [Módulo 1 — Fundamentos de Segurança](modules/01-security-fundamentals/index.md)
 
 </div>
 
-<div class="saa-journey__step" markdown>
+<div class="saa-path__level saa-path__level--available" markdown>
 
-### Fundamentals: conclusão do Nível 1
+<p class="saa-path__number">Nível 1</p>
 
-**Módulos 3 e 4.** Governança, riscos e controles; métodos de design e threat modeling; avaliação integradora do Nível 1.
+### Fundamentos de Arquitetura
 
-<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.2.1</span>
+O ofício do arquiteto, governança e riscos, e métodos de design e threat modeling.
 
-</div>
+<span class="saa-avail saa-avail--available">Disponível</span>
 
-<div class="saa-journey__step" markdown>
-
-### Nível 2: Arquiteturas de Infraestrutura { #professional }
-
-**Módulos 5 a 8.** Rede, identidade, Zero Trust e ambientes on-premises e legados.
-
-<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.3.0</span>
+- [Módulo 2 — Introdução à Arquitetura de Segurança](modules/02-security-architecture/index.md)
+- [Módulo 3 — Governança, Riscos e Controles](modules/03-governance-risk/index.md)
+- [Módulo 4 — Métodos de Design e Threat Modeling](modules/04-threat-modeling/index.md)
 
 </div>
 
-<div class="saa-journey__step" markdown>
+<div class="saa-path__level saa-path__level--available" markdown>
 
-### Nível 3: Arquitetura Cloud e Híbrida
+<p class="saa-path__number">Nível 2</p>
 
-**Módulos 9 a 11.** AWS, Azure, Google Cloud e a integração segura entre ambientes.
+### Arquiteturas de Infraestrutura { #professional }
 
-<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.4.0</span>
+Rede, identidade, Zero Trust e ambientes on-premises e legados.
 
-</div>
+<span class="saa-avail saa-avail--available">Disponível</span>
 
-<div class="saa-journey__step" markdown>
-
-### Nível 4: Arquitetura de Segurança Aplicada
-
-**Módulos 12 a 15.** Aplicações, dados, gestão de vulnerabilidades e exposição, operações e resiliência.
-
-<span class="saa-status saa-status--published">Disponível</span> <span class="saa-meta">v0.5.0</span>
+- [Módulo 5 — Network Security Architecture](modules/05-network-security/index.md)
+- [Módulo 6 — Identity & Access Management](modules/06-iam/index.md)
+- [Módulo 7 — Zero Trust Architecture](modules/07-zero-trust/index.md)
+- [Módulo 8 — On-Premises e Sistemas Legados](modules/08-onprem-legacy/index.md)
 
 </div>
 
-<div class="saa-journey__step" markdown>
+<div class="saa-path__level saa-path__level--available" markdown>
 
-### Nível 5: Arquitetura Corporativa Avançada { #architect }
+<p class="saa-path__number">Nível 3</p>
 
-**Módulos 16 e 17 e complemento de IA.** Arquitetura corporativa, governança entre unidades, estudos de caso integradores e projeto final.
+### Arquitetura Cloud e Híbrida
 
-<span class="saa-status saa-status--planned">Planejado</span> <span class="saa-meta">v0.6.0</span>
+AWS, Azure, Google Cloud e a integração segura entre ambientes.
+
+<span class="saa-avail saa-avail--available">Disponível</span>
+
+- [Módulo 9 — AWS Security Architecture](modules/09-aws/index.md)
+- [Módulo 10 — Azure e Google Cloud](modules/10-azure-gcp/index.md)
+- [Módulo 11 — Hybrid & Multicloud Security Architecture](modules/11-hybrid-multicloud/index.md)
+
+</div>
+
+<div class="saa-path__level saa-path__level--available" markdown>
+
+<p class="saa-path__number">Nível 4</p>
+
+### Arquitetura de Segurança Aplicada
+
+Aplicações, dados, gestão de vulnerabilidades e exposição, operações e resiliência.
+
+<span class="saa-avail saa-avail--available">Disponível</span>
+
+- [Módulo 12 — Application Security Architecture](modules/12-application-security/index.md)
+- [Módulo 13 — Data Security Architecture](modules/13-data-security/index.md)
+- [Módulo 14 — Vulnerability & Exposure Management Architecture](modules/14-vulnerability-management/index.md)
+- [Módulo 15 — Security Operations & Resilience Architecture](modules/15-security-operations/index.md)
+
+</div>
+
+<div class="saa-path__level saa-path__level--upcoming" markdown>
+
+<p class="saa-path__number">Nível 5</p>
+
+### Arquitetura Corporativa Avançada { #architect }
+
+Arquitetura corporativa, governança entre empresas e projeto final.
+
+<span class="saa-avail saa-avail--upcoming">Ainda não publicado</span>
+
+- Módulo 16 — Enterprise Security Architecture
+- Módulo 17 — Estudos de Caso e Projeto Final
+- Seção complementar — Segurança de IA/LLM e identidades não humanas
 
 </div>
 
@@ -115,9 +244,75 @@ hide:
 
 <!-- release-status:end -->
 
-[Detalhes das trilhas](learning-paths/index.md)
+<div class="saa-actions" markdown>
 
-## Explore Security Architecture
+[Trilha de formação completa](about/roadmap.md){ .md-button .md-button--primary }
+[Trilhas de estudo](learning-paths/index.md){ .md-button }
+[Currículo detalhado](curriculum/index.md){ .md-button }
+
+</div>
+
+## Conteúdo da formação { #start-exploring }
+
+<div class="grid cards" markdown>
+
+-   :lucide-layers:{ .lg .saa-card-icon } **[Módulos e aulas](curriculum/index.md)**
+
+    ---
+
+    Cada aula com conceito, arquitetura recomendada, trade-offs, checklist e exercício de decisão.
+
+-   :lucide-flask-conical:{ .lg .saa-card-icon } **[Exercícios e laboratórios](labs/index.md)**
+
+    ---
+
+    Laboratórios locais, sem custo e com dados fictícios, e exercícios de decisão com resolução de referência.
+
+-   :lucide-building-2:{ .lg .saa-card-icon } **[Estudos de caso](case-studies/index.md)**
+
+    ---
+
+    Organizações fictícias, cenário As-Is, solução de referência To-Be e rubrica de avaliação.
+
+-   :lucide-file-check-2:{ .lg .saa-card-icon } **[Decisões de arquitetura (ADRs)](artifacts/architecture-decision-record.md)**
+
+    ---
+
+    Alternativas com matriz ponderada e consequências negativas declaradas, em cada estudo de caso.
+
+-   :lucide-clipboard-check:{ .lg .saa-card-icon } **[Avaliações](assessments/index.md)**
+
+    ---
+
+    Diagnóstica, por módulo e integradoras, com rubricas e gabaritos comentados.
+
+-   :lucide-blocks:{ .lg .saa-card-icon } **[Blueprints e modelos](artifacts/index.md)**
+
+    ---
+
+    Modelos de artefatos com orientação de preenchimento e exemplo preenchido.
+
+-   :lucide-library:{ .lg .saa-card-icon } **[Research Library](resources/index.md)**
+
+    ---
+
+    Bibliografia verificada, frameworks oficiais, matriz de referências e notas de leitura.
+
+-   :lucide-scale:{ .lg .saa-card-icon } **[Processo editorial](about/editorial-process.md)**
+
+    ---
+
+    Como cada conteúdo é escrito, verificado, revisado e aprovado antes de chegar ao portal.
+
+-   :lucide-briefcase:{ .lg .saa-card-icon } **[Visão executiva](executive-portfolio/index.md)**
+
+    ---
+
+    O mesmo raciocínio apresentado para CISOs e executivos, com cenários fictícios identificados.
+
+</div>
+
+## Domínios da formação { #explore-security-architecture }
 
 <p class="saa-section-intro">Os domínios de conhecimento que estruturam a formação. Cada módulo do currículo está mapeado para um ou mais domínios.</p>
 
@@ -203,7 +398,7 @@ hide:
 
 </div>
 
-## Learning Experience
+## Como a formação ensina { #learning-experience }
 
 <div class="grid" markdown>
 
@@ -241,38 +436,10 @@ Estudos de caso, ADRs e uma reference architecture como projeto final.
 
 </div>
 
-## Featured Architecture
+## Arquitetura de referência { #featured-architecture }
 
 <p class="saa-section-intro">Exemplo conceitual da relação que a formação explora: o negócio orienta o risco, o risco define requisitos, os requisitos viram controles e os controles protegem workloads em ambientes híbridos.</p>
 
 ```mermaid
 --8<-- "assets/diagrams/architecture-overview.mmd"
 ```
-
-## Project Roadmap
-
-<p class="saa-section-intro">A plataforma, o currículo completo e a Research Library já existem; o conteúdo chega ao portal por níveis, cada um com revisão própria antes da publicação. O estado de cada nível aparece acima e no roadmap.</p>
-
-[Roadmap completo](about/roadmap.md)
-
-## Start Exploring
-
-<div class="grid cards" markdown>
-
--   :lucide-map:{ .lg .saa-card-icon } **[Curriculum Roadmap](curriculum/index.md)**
-
-    Os 18 módulos e 135 aulas, por nível e domínio, com status editorial real.
-
--   :lucide-compass:{ .lg .saa-card-icon } **[Como usar a Academy](getting-started/index.md)**
-
-    Como a plataforma está organizada e como acompanhar a evolução.
-
--   :lucide-info:{ .lg .saa-card-icon } **[Sobre o projeto](about/index.md)**
-
-    Propósito, princípios e o que esperar da formação.
-
--   :lucide-git-pull-request:{ .lg .saa-card-icon } **[Contribuir](https://github.com/andrewsferreira/security-architecture-academy/blob/main/CONTRIBUTING.md)**
-
-    Como propor correções e conteúdo, e como as propostas chegam ao portal.
-
-</div>

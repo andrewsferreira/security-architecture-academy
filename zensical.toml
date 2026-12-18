@@ -14,11 +14,9 @@ site_url = "https://andrewsferreira.github.io/security-architecture-academy/"
 site_description = "Plataforma educacional aberta de Arquitetura de Segurança da Informação — Enterprise, Cloud e Hybrid."
 site_author = "Andrews Ferreira"
 copyright = "Security Architecture Academy — conteúdo sob CC BY 4.0 e código sob MIT. Projeto educacional independente, sem afiliação com as organizações citadas."
-repo_url = "https://github.com/andrewsferreira/security-architecture-academy"
-repo_name = "andrewsferreira/security-architecture-academy"
-edit_uri = "edit/main/docs/"
+# Sem repo_url, edit_uri e ícones sociais: a experiência do portal não leva ao repositório.
 extra_css = ["assets/stylesheets/extra.css"]
-extra_javascript = ["assets/javascripts/a11y.js"]
+extra_javascript = ["assets/javascripts/a11y.js", "assets/javascripts/decision-chain.js"]
 
 nav = [
   { "Início" = "index.md" },
@@ -305,20 +303,20 @@ nav = [
       "resources/notes/cloud-foundations.md",
     ] },
   ] },
-  { "Currículo e Roadmap" = [
-    "curriculum/index.md",
+  { "Trilha de formação" = [
+    "about/roadmap.md",
+    { "Currículo detalhado" = "curriculum/index.md" },
     { "Competências" = "curriculum/competencies.md" },
     { "Dependências" = "curriculum/dependencies.md" },
     { "Matriz de cobertura" = "curriculum/coverage-matrix.md" },
     { "Mapeamento de certificações" = "certification-mapping/index.md" },
-    { "Roadmap" = "about/roadmap.md" },
   ] },
   { "Sobre" = [
     "about/index.md",
     { "Referências" = "about/references.md" },
     { "Licenciamento" = "about/licensing.md" },
     { "Processo editorial" = "about/editorial-process.md" },
-    { "Como contribuir" = "https://github.com/andrewsferreira/security-architecture-academy/blob/main/CONTRIBUTING.md" },
+    { "Visão executiva" = "executive-portfolio/index.md" },
   ] },
 ]
 
@@ -331,9 +329,7 @@ favicon = "assets/branding/favicon.png"
 font = false
 features = [
   "announce.dismiss",
-  # Sem "content.action.edit": o repositório público recebe só árvores exportadas, e uma edição
-  # direta nele não chega ao portal. "Exibir fonte" continua; propostas seguem o CONTRIBUTING.md.
-  "content.action.view",
+  # Sem "content.action.edit" e "content.action.view": as páginas não levam ao repositório.
   "content.code.annotate",
   "content.code.copy",
   "content.footnote.tooltips",
@@ -351,10 +347,6 @@ features = [
   "toc.follow",
 ]
 
-[project.theme.icon]
-repo = "fontawesome/brands/github"
-edit = "lucide/pencil"
-view = "lucide/file-code"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
@@ -376,11 +368,6 @@ primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Seguir a preferência do sistema"
-
-[[project.extra.social]]
-icon = "fontawesome/brands/github"
-link = "https://github.com/andrewsferreira/security-architecture-academy"
-name = "Repositório no GitHub"
 
 [project.extra]
 generator = false

@@ -13,10 +13,10 @@ A biblioteca existe para que cada aula aponte **exatamente** quais fontes susten
 --8<-- "assets/diagrams/research-traceability.mmd"
 ```
 
-1. **Registro.** A fonte entra em [`research/bibliography.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/bibliography.yml) com um ID estável — por exemplo `BOOK-ANDERSON-SE3`, `NIST-SP800-207`, `SABSA-W101`.
+1. **Registro.** A fonte entra em `research/bibliography.yml` com um ID estável — por exemplo `BOOK-ANDERSON-SE3`, `NIST-SP800-207`, `SABSA-W101`.
 2. **Verificação.** A página **oficial** é aberta e o registro recebe título, autores, edição ou versão, data, DOI ou ISBN e condições de acesso, como exibidos na fonte.
 3. **Localização.** Capítulos e seções são registrados quando aparecem no sumário oficial (*localizado*) e marcados como *lido* somente depois que o texto foi consultado. Páginas indicam se seguem a numeração **impressa** ou o **índice do PDF**.
-4. **Mapeamento.** Conceitos são ligados à localização e aos módulos em [`research/knowledge-map.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/knowledge-map.yml), com aplicação arquitetural e limitações.
+4. **Mapeamento.** Conceitos são ligados à localização e aos módulos em `research/knowledge-map.yml`, com aplicação arquitetural e limitações.
 5. **Citação.** Cada aula lista no front matter as fontes que a sustentam (`sources`) e as leituras complementares (`further_reading`), e as cita com localização na seção *Referências*.
 
 ## Estados independentes
@@ -38,7 +38,7 @@ A biblioteca existe para que cada aula aponte **exatamente** quais fontes susten
 
 ## Validação automática
 
-[`scripts/validate_references.py`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/scripts/validate_references.py) roda no CI e verifica:
+`scripts/validate_references.py` roda no CI e verifica:
 
 - esquema do registro, valores permitidos, datas e IDs únicos;
 - fontes sem metadados mínimos;
@@ -55,4 +55,4 @@ O Módulo 02 foi escrito antes da biblioteca. A [revisão bibliográfica retroat
 
 ## Histórico de verificação
 
-O registro detalhado — o que foi conferido em cada data, fontes indisponíveis e ações manuais pendentes — está em [`research/source-verification.md`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/source-verification.md).
+O registro detalhado — o que foi conferido em cada data, fontes indisponíveis e ações manuais pendentes — está em `research/source-verification.md`.

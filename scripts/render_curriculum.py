@@ -10,7 +10,8 @@ Saídas (blocos entre marcadores <!-- nome:start --> / <!-- nome:end -->):
     docs/resources/cloud-security.md        → bloco "cloud"
     docs/resources/reference-matrix.md      → bloco "reference-matrix"
     docs/resources/coverage.md              → bloco "coverage"
-    docs/index.md                           → bloco "release-status" (disponibilidade por nível)
+    docs/index.md                           → blocos "indicators" e "release-status" (indicadores e trilha por nível)
+    docs/about/roadmap.md                   → bloco "training-path" (trilha de formação, Níveis 0–5)
     docs/case-studies/index.md              → bloco "case-studies" (tabela de estudos de caso)
     docs/assessments/index.md               → bloco "assessments" (tabela de avaliações disponíveis)
     docs/artifacts/index.md                 → bloco "artifact-models" (tabela de modelos de artefatos)
@@ -109,10 +110,13 @@ def render_curriculum(m: dict[str, Any]) -> str:
     counts = OrderedDict((s, 0) for s in LABELS)
     for lesson in lessons:
         counts[lesson["status"]] += 1
-    total = sum(lesson["minutes"] for lesson in lessons)
+    pub_mods = [u for u in modules if u["status"] == "published"]
+    pub_lessons = [x for u in pub_mods for x in u["lessons"] if x["status"] == "published"]
+    pub_total = sum(x["minutes"] for x in pub_lessons)
     out = [
-        f"**{len(modules)} módulos · {len(lessons)} aulas · cerca de {total // 60} horas de aulas** "
+        f"**Publicado: {len(pub_mods)} módulos · {len(pub_lessons)} aulas · cerca de {pub_total // 60} horas de aulas** "
         "(sem laboratórios, estudos de caso e avaliações). "
+        f"O currículo completo tem {len(modules)} módulos e {len(lessons)} aulas, com a seção complementar. "
         "Status das aulas: " + " · ".join(f"{LABELS[s]} **{n}**" for s, n in counts.items() if n) + ".",
         "",
     ]
@@ -448,41 +452,129 @@ def release_availability(m: dict[str, Any], rel: dict[str, Any]) -> tuple[str, s
 JOURNEY_ANCHORS = {"R1": "fundamentals", "R3": "professional", "R6": "architect"}
 
 
-def render_release_status(m: dict[str, Any]) -> str:
-    releases = m.get("releases") or []
+def published_counts(m: dict[str, Any]) -> dict[str, int]:
+    """Indicadores do conteúdo publicado: só itens com status ``published`` entram na contagem."""
+    mods = [u for u in m["modules"] if u["status"] == "published"]
+    cases = [x for x in m.get("case_studies") or [] if x["status"] == "published"]
+    adrs = sum(len(list((DOCS / x["path"]).parent.glob("adr-*.md"))) for x in cases if x.get("path"))
+    return {
+        "lessons": sum(1 for u in mods for x in u["lessons"] if x.get("status") == "published"),
+        "modules": len(mods),
+        "cases": len(cases),
+        "adrs": adrs,
+        "assessments": sum(1 for x in m.get("assessments") or [] if x["status"] == "published"),
+        "artifacts": sum(1 for x in m.get("artifacts") or [] if x["status"] == "published"),
+        "labs": sum(1 for x in m.get("labs") or [] if x["status"] == "published"),
+    }
+
+
+def published_editions(m: dict[str, Any]) -> str:
+    """Versões publicadas, só para conferência automática (atributo de dados, fora do texto da página)."""
+    return " ".join(f"v{current_version(r)}" for r in m.get("releases") or []
+                    if release_availability(m, r)[0] == "published")
+
+
+def render_indicators(m: dict[str, Any]) -> str:
+    """Faixa de indicadores da página inicial, calculada do conteúdo publicado."""
+    c = published_counts(m)
+    mods = [u["id"] for u in m["modules"] if u["status"] == "published"]
+    span = f"{module_name(mods[0])} ao {module_name(mods[-1])}" if len(mods) > 1 else (module_name(mods[0]) if mods else "")
+    done = [s["title"].split(" — ")[0].split()[-1] for s in m["stages"] if level_state(m, s["id"])[0] == "available"]
+    levels = (f"Níveis {done[0]} a {done[-1]}" if len(done) > 2 else " e ".join(f"Nível {n}" for n in done)) if done else ""
+    items = [
+        (c["lessons"], "aulas publicadas", levels),
+        (c["modules"], "módulos", span),
+        (c["cases"], "estudos de caso", f"com {c['adrs']} ADRs" if c["adrs"] else ""),
+        (c["assessments"], "avaliações", "com gabaritos comentados"),
+        (c["artifacts"], "modelos de artefatos", "com exemplo preenchido"),
+    ]
+    out = ['<ul class="saa-stats" aria-label="Conteúdo publicado">']
+    for value, label, note in items:
+        if not value:
+            continue
+        note_html = f'<span class="saa-stats__note">{note}</span>' if note else ""
+        out.append(f'<li><span class="saa-stats__value">{value}</span> '
+                   f'<span class="saa-stats__label">{label}</span>{note_html}</li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+
+def level_anchors(m: dict[str, Any]) -> dict[str, str]:
+    """Âncoras publicadas na página inicial (#fundamentals, #professional, #architect), no nível correspondente."""
     mods = {u["id"]: u for u in m["modules"]}
-    available = [r for r in releases if release_availability(m, r)[0] == "published"]
-    out: list[str] = []
-    if available:
-        first = mods[available[0]["modules"][0]]
-        lesson = next(x for x in first["lessons"] if x.get("file"))
-        versions = ", ".join(f"v{current_version(r)} — {r['title'].split(' — ')[-1]}" for r in available)
-        # Primeiro módulo publicado fora dos Níveis 0 e 1 (grupo Professional da navegação), se houver.
-        professional = next((mods[r["modules"][0]] for r in available
-                             if r.get("modules") and mods[r["modules"][0]].get("stage") not in {"n0", "n1"}), None)
-        out += ['!!! success "Disponível agora"', "",
-                f"    A Academy é disponibilizada progressivamente, por nível. Publicado: **{versions}**. "
-                "Os níveis seguintes entram no portal somente depois de concluídos e revisados.", "",
-                f"[Começar pelos Fundamentals]({unit_base(first)}/{lesson['file']}){{ .md-button .md-button--primary }}"]
-        if professional:
-            out.append(f"[Continuar no Professional]({unit_base(professional)}/index.md){{ .md-button }}")
-        out += ["[Ver o currículo](curriculum/index.md){ .md-button }", ""]
-    else:
-        out += ['!!! info "Publicação progressiva por nível"', "",
-                "    A Academy será disponibilizada por níveis, do Nível 0 ao Nível 5. "
-                "Nenhum nível está publicado ainda: a Release 1 (Fundamentals) está em revisão. "
-                "O [currículo](curriculum/index.md) mostra o estado real de cada módulo.", ""]
-    out += ['<div class="saa-journey" markdown>', ""]
-    for rel in releases:
-        cls, label = release_availability(m, rel)
-        name = rel["title"].split(" — ")[-1]
-        anchor = f" {{ #{JOURNEY_ANCHORS[rel['id']]} }}" if rel["id"] in JOURNEY_ANCHORS else ""
-        out += ['<div class="saa-journey__step" markdown>', "", f"### {name}{anchor}", "",
-                level_text(rel), "",
-                f'<span class="saa-status saa-status--{cls}">{label}</span> <span class="saa-meta">v{current_version(rel)}</span>', "",
-                "</div>", ""]
+    rels = {r["id"]: r for r in m.get("releases") or []}
+    return {mods[rels[rid]["modules"][0]]["stage"]: anchor for rid, anchor in JOURNEY_ANCHORS.items()
+            if rid in rels and rels[rid].get("modules")}
+
+
+def level_state(m: dict[str, Any], stage_id: str) -> tuple[str, str]:
+    """(classe, rótulo) de um nível: disponível só quando todos os seus módulos estão publicados."""
+    units = [u for u in m["modules"] if u["stage"] == stage_id]
+    if units and all(u["status"] == "published" for u in units):
+        return "available", "Disponível"
+    return "upcoming", "Ainda não publicado"
+
+
+def render_release_status(m: dict[str, Any], prefix: str = "", heading: str = "###") -> str:
+    """Trilha de formação (Níveis 0–5) com módulos numerados; só módulos publicados recebem link."""
+    anchors = level_anchors(m)
+    out = [f'<div class="saa-path" data-saa-edition="{published_editions(m)}" markdown>', ""]
+    for stage in m["stages"]:
+        cls, label = level_state(m, stage["id"])
+        number, name = stage["title"].split(" — ", 1)
+        anchor = f" {{ #{anchors[stage['id']]} }}" if stage["id"] in anchors else ""
+        units = [u for u in m["modules"] if u["stage"] == stage["id"]]
+        out += [f'<div class="saa-path__level saa-path__level--{cls}" markdown>', "",
+                f'<p class="saa-path__number">{number}</p>', "",
+                f"{heading} {name}{anchor}", "",
+                stage.get("summary", ""), "",
+                f'<span class="saa-avail saa-avail--{cls}">{label}</span>', ""]
+        for u in units:
+            title = f"{module_name(u['id'])} — {u['title']}"
+            if u["status"] == "published":
+                out.append(f"- [{title}]({prefix}{unit_base(u)}/index.md)")
+            else:
+                out.append(f"- {title}")
+        if stage is m["stages"][-1]:
+            for c in m.get("complements") or []:
+                title = "Seção complementar — " + c["title"].split(": ", 1)[-1]
+                out.append(f"- [{title}]({prefix}{unit_base(c)}/index.md)" if c["status"] == "published" else f"- {title}")
+        out += ["", "</div>", ""]
     out += ["</div>"]
     return "\n".join(out)
+
+
+# Âncoras do antigo roadmap (v0.1.x: Fundamentals, Professional e Architect), mantidas no nível correspondente.
+ROADMAP_ANCHORS = {"n0": "release-1-fundamentals", "n2": "release-2-professional", "n5": "release-3-architect"}
+
+
+def render_training_path(m: dict[str, Any]) -> str:
+    """Página Trilha de formação: níveis, módulos numerados, aulas e disponibilidade, sem linguagem de versão."""
+    c = published_counts(m)
+    out = [f"**{c['modules']} módulos publicados · {c['lessons']} aulas · {c['cases']} estudos de caso · "
+           f"{c['assessments']} avaliações · {c['artifacts']} modelos de artefatos.** Os módulos publicados têm link; "
+           "os demais aparecem com o nome e o número que terão na formação.", ""]
+    for stage in m["stages"]:
+        cls, label = level_state(m, stage["id"])
+        units = [u for u in m["modules"] if u["stage"] == stage["id"]]
+        if stage["id"] in ROADMAP_ANCHORS:
+            out += [f'<a id="{ROADMAP_ANCHORS[stage["id"]]}"></a>', ""]
+        out += [f"## {stage['title']}", "", stage.get("summary", ""), "",
+                f'<span class="saa-avail saa-avail--{cls}">{label}</span>', "",
+                "| Módulo | Título | Aulas |", "|:---|:---|:---|"]
+        for u in units:
+            name = module_name(u["id"])
+            cell = f"[{name}](../{unit_base(u)}/index.md)" if u["status"] == "published" else name
+            out.append(f"| {cell} | {u['title']} | {len(u['lessons'])} |")
+        if stage is m["stages"][-1]:
+            for comp in m.get("complements") or []:
+                title = comp["title"].split(": ", 1)[-1]
+                cell = (f"[Seção complementar](../{unit_base(comp)}/index.md)" if comp["status"] == "published"
+                        else "Seção complementar")
+                out.append(f"| {cell} | {title} | {len(comp.get('lessons') or [])} |")
+        out.append("")
+    return "\n".join(out)
+
 
 # -------------------------------------------------------- disponibilidade (Como usar, plano de estudo, trilhas)
 MODULE_CARDS = {
@@ -580,10 +672,7 @@ def levels_phrase(m: dict[str, Any]) -> str:
 def availability_summary(m: dict[str, Any]) -> str:
     mods = published_modules(m)
     lessons = sum(len(u["lessons"]) for u in mods)
-    releases = [r for r in m.get("releases") or [] if release_availability(m, r)[0] == "published"]
-    versions = ", ".join(f"v{current_version(r)}" for r in releases)
-    return (f"**{levels_phrase(m)}** — {modules_phrase([u['id'] for u in mods])}, {lessons} aulas"
-            + (f" ({versions})" if versions else ""))
+    return f"**{levels_phrase(m)}** — {modules_phrase([u['id'] for u in mods])}, {lessons} aulas"
 
 
 def render_available(m: dict[str, Any]) -> str:
@@ -642,8 +731,8 @@ def render_available(m: dict[str, Any]) -> str:
         out += ["-   :lucide-clipboard-check:{ .lg .saa-card-icon } **[Avaliações](../assessments/index.md)**",
                 "", "    ---", "", f"    {text}", ""]
     out += ["</div>", "",
-            "Os níveis seguintes estão no [currículo](../curriculum/index.md) e no [roadmap](../about/roadmap.md) "
-            "e entram no portal depois de concluídos e revisados."]
+            "A [trilha de formação](../about/roadmap.md) e o [currículo](../curriculum/index.md) mostram a formação "
+            "completa, do Nível 0 ao Nível 5."]
     return "\n".join(out)
 
 
@@ -654,23 +743,20 @@ def render_study_availability(m: dict[str, Any]) -> str:
                 "nenhum nível está publicado ainda.")
     return ('!!! info "Disponibilidade do conteúdo"\n\n'
             f"    O plano descreve o percurso completo. Hoje o portal traz {availability_summary(m)}, "
-            "com as atividades associadas. As demais semanas passam a valer à medida que os níveis seguintes "
-            "forem publicados.")
+            "com as atividades associadas. As semanas que dependem de módulos ainda não publicados aparecem "
+            "na [trilha de formação](../about/roadmap.md) com o nome e o número de cada módulo.")
 
 
 def render_release_table(m: dict[str, Any]) -> str:
-    """Tabela de releases das trilhas: escopo por nível e estado real."""
-    stages = {s["id"]: s["title"] for s in m["stages"]}
-    mods = {u["id"]: u for u in m["modules"]}
-    out = ["| Release | Níveis | Módulos | Estado |", "|:---|:---|:---|:---|"]
-    for rel in m.get("releases") or []:
-        levels = sorted({mods[i]["stage"] for i in rel.get("modules") or []})
-        scope = modules_phrase(list(rel.get("modules") or []))
-        if rel.get("complements"):
-            scope += " e complemento de IA"
-        _, label = release_availability(m, rel)
-        out.append(f"| **{rel['id'][1:]} — {rel['title'].split(' — ', 1)[-1]}** | "
-                   f"{'; '.join(stages[s].split(' — ')[0] for s in levels)} | {scope} | {label} (v{current_version(rel)}) |")
+    """Tabela de disponibilidade das trilhas: um nível por linha, com módulos e estado real."""
+    out = ["| Nível | Módulos | Aulas | Estado |", "|:---|:---|:---|:---|"]
+    for stage in m["stages"]:
+        units = [u for u in m["modules"] if u["stage"] == stage["id"]]
+        scope = modules_phrase([u["id"] for u in units])
+        if stage is m["stages"][-1] and m.get("complements"):
+            scope += " e seção complementar"
+        _, label = level_state(m, stage["id"])
+        out.append(f"| **{stage['title']}** | {scope} | {sum(len(u['lessons']) for u in units)} | {label} |")
     return "\n".join(out)
 
 
@@ -939,7 +1025,10 @@ def targets() -> list[tuple[Path, str]]:
         results.append((page, splice(page.read_text(encoding="utf-8"), block, content)))
 
     page = DOCS / "index.md"
-    results.append((page, splice(page.read_text(encoding="utf-8"), "release-status", render_release_status(m))))
+    text = splice(page.read_text(encoding="utf-8"), "indicators", render_indicators(m))
+    results.append((page, splice(text, "release-status", render_release_status(m))))
+    page = DOCS / "about" / "roadmap.md"
+    results.append((page, splice(page.read_text(encoding="utf-8"), "training-path", render_training_path(m))))
     page = DOCS / "case-studies" / "index.md"
     results.append((page, splice(page.read_text(encoding="utf-8"), "case-studies", render_case_studies(m))))
     page = DOCS / "assessments" / "index.md"

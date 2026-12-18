@@ -1,11 +1,11 @@
 # Gerado por scripts/export_release.py — não editar. Verificado por scripts/verify_release_manifest.py.
 schema_version: 1
 release: R5
-version: 0.5.0
-tag: v0.5.0
-kind: initial
-candidate: v0.5.0-rc14
-title: 'Release 5 — Nível 4: Arquitetura de Segurança Aplicada'
+version: 0.5.1
+tag: v0.5.1
+kind: patch
+candidate: v0.5.1-rc2
+title: Release 5 — redesign do portal e Visão executiva
 mode: final
 status: approved
 levels:
@@ -1039,24 +1039,28 @@ technical_state: validado pela exportação (ver validações na árvore)
 approval:
   approved_by:
   - Andrews Ferreira
-  approved_on: '2026-12-17'
-  approved_source_commit: 1f30213e5eb0a5814780264c701f4397a4961b76
+  approved_on: '2026-12-18'
+  approved_source_commit: b3b8b58c3b4340fc594a234e405e218f82f54db3
 source:
   repository: andrewsferreira/security-architecture-academy-dev
-  commit: a03c62752f7edc83f2a2a253eb5c630275bbe492
+  commit: aeb69fb2e311b9d4ffbfb3a94ffc255ef42d90ab
   dirty: false
-  approved_source_commit: 1f30213e5eb0a5814780264c701f4397a4961b76
+  approved_source_commit: b3b8b58c3b4340fc594a234e405e218f82f54db3
 public_commit: null
 publication:
   published_on: null
-  url: null
+  url: https://andrewsferreira.github.io/security-architecture-academy/
 post_export:
   fields:
   - public_commit
   - publication.published_on
-  - publication.url
   note: 'Conhecidos só depois do commit público e do deploy desta árvore. Ficam registrados no manifesto do repositório de desenvolvimento e chegam às árvores exportadas depois desta: em curriculum/manifest.yml e, nas correções seguintes da mesma release, em ''history''.'
-history: []
+history:
+- version: 0.5.0
+  kind: initial
+  published_on: '2026-12-17'
+  approved_source_commit: 1f30213e5eb0a5814780264c701f4397a4961b76
+  public_commit: 5caf80f23228996edf940570eee5fef892a40b81
 files:
   .editorconfig: f77bc966bd7bb06b5d27d21715047d53ae7c04002d5df234dc1535bd2dce6d89
   .gitattributes: 274a808c4e2d4af14eed463abaceea18bc69bcdac0e545505a57113e50a14a73
@@ -1072,17 +1076,17 @@ files:
   .github/workflows/pages.yml: 9a5853e0415e9c97f27835f6bf6f423a973930274db7f41c16e04493d867fffd
   .gitignore: 46b75b71c6b7b438c51e8c988163efb21fa001b38d71038e25487946432c8e83
   .markdownlint-cli2.jsonc: fa0f864dc2897833ca5adedc56753984fba82496e6fe74a364ee45864c1585a4
-  CHANGELOG.md: 8d24be6081273b0cda4fc5159f03f9dd6a2c2fc5eeb6149883eac95425440a5c
+  CHANGELOG.md: b69054d2ea7499b9265d6ce94787cccb8122adf40f04b905c8640619262cb999
   CODE_OF_CONDUCT.md: 73707aaeb5f07ce4cdf6797d268a3c15ac4087ad3b34a12cd2d58730028fb1e1
   CONTRIBUTING.md: d2927de0870985a16eb5e06779cabc925140dbdd9d9642679af2f7837586c05c
   CURRICULUM.md: 65a5829c23cd3aad334fe44e2cdda415a7edbdaacae5a066dc0f9f557b2dce18
   GETTING-STARTED.md: 5f94c1bef5dd9fa84d306b529e1121fcab8f3067c0d8656f94fed9c7b1573a32
   LICENSE: d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744
   LICENSE-CODE: 083db2c29bbde280a12b804a7b46501754a8df1805710133c3bf7af4751079af
-  LICENSING.md: 23b08e2a7e615ef7ce3612fe1858b2e370d635ca6d0d90f6f4782375a799786e
+  LICENSING.md: 36d410247e1d6938dd99ceae40ad1faab35b5505cfc53f67ff41f85cdb4d559d
   Makefile: 735f10464d2ee61d51d1c823ec53a4144d1d3bc6cc72ca26fc78f0490cc1279b
   README.md: 4d9f9aa13a54a2be3f67e29c19968907b6afe148af9757dc16c7a2c37fe7b7d3
-  ROADMAP.md: 02f0d39de8c6a4b2e765a4fceb036de48e9ecc33a8e5cfc0b6ca3077019d16ae
+  ROADMAP.md: f2e88c88cc334b84e85293b2e22f6a4b42f3249e2e5824dc416ddeafb68be3ac
   SECURITY.md: d48e88b7de384893a811654c2ea86ff6fb57c19ecd0f047b105158fd2c728a00
   assets/branding/apple-touch-icon.png: 8b996784fc493914660968831178fd70ce76ca4f59aa4e114493c57ff644dbac
   assets/branding/banner-dark.svg: 9caf1795287f8306efe8abfe9811852dafaffd3ed94558d3e29383382aa953a8
@@ -1283,13 +1287,13 @@ files:
   assets/diagrams/research-traceability.mmd: b066b89243de304f24ff5784dc2bafcd53838909f7cc7153d82cae86c4f84711
   assets/diagrams/risk-management-process.mmd: bdb77e32a16c3b9518457ccf5510bec77c1ee81611a73c98a7bdfc45a94ce3c3
   assets/diagrams/zero-trust-flow.mmd: 216ce2743dc0abaf71bf2801e87fa55dc51d8dfc25a833926fd77c0c7c81cf07
-  curriculum/manifest.yml: c5a57db69f5854cfc9f1d78ef69531e766faead49f2eed664ea8b22cfd9bd26b
+  curriculum/manifest.yml: 4dfbcb0a123d2632ae9142e13da36cfd1e261e65660351f6954b917c03c160f7
   curriculum/public-allowlist.yml: 8ac80a80fe2d189519619a5d097a6191066579c77c168203dd46362511ad73d2
-  docs/about/editorial-process.md: 0b442b284b761f095654eaffed35a7c3c2a8fbb538bbd6d68b7f74cadca92420
-  docs/about/index.md: b36b799c7f35ee64eef5f57ccfc72ea971787cfd35627574c030ff0792cfc718
+  docs/about/editorial-process.md: 23e4074fcfa9dd056f80c4de28340a936c11f532eef0c125ff0715ea2777f320
+  docs/about/index.md: ded578d2b95529d5fa58cbc7e78c92e002ad5b006ad937aa20674ba4ea146a7b
   docs/about/licensing.md: 89db619223cde32b4e5f7e959fc1d7ba1c45a5dc938e7ead26512b7370fe27bb
   docs/about/references.md: f3d26f8bcc69cb67b24cabe2d8c5bc7f52f5c16361102309234599625596472d
-  docs/about/roadmap.md: 51774c658da63682892da273c845bb33828af31336d9975bc47fe423504b1061
+  docs/about/roadmap.md: d37e2d21a8804a54ad501604b6851aed55a15aa4c9b8e4b5d27fd6cbc0849e75
   docs/artifacts/architecture-decision-record.md: 1d725ade788b3536053a48bf81ccf26e8d65b4067ae9680e9110a19139d5c78a
   docs/artifacts/architecture-review-checklist.md: 359cd6c175568d065588de0795dbb9a0d6f3b74a27c1188d333c86f874905829
   docs/artifacts/hybrid-security-architecture-blueprint.md: 61f75313690516890f958be0494f36f33c07c63ce1a94c612d7cfe3bc08b8f8f
@@ -1346,7 +1350,12 @@ files:
   docs/assets/images/hero-architecture-dark.svg: a766c4c6f690937131ebe343c5b0e09e5394e5ae7040ad03a01c0f54262aeee0
   docs/assets/images/hero-architecture-light.svg: 691f85ed4609e60255d3f5475711f3de3dc588f3765342d80a01e8024e525d33
   docs/assets/javascripts/a11y.js: be17cb830a60258e2129b836e2f86089c6cbf69dcd5a5ff1fda794b2a9ab3fdb
-  docs/assets/stylesheets/extra.css: 60e3cbc60ca75c70b44d55e73163a0c68f71452207f56105202c7fc6358ae946
+  docs/assets/javascripts/decision-chain.js: d6deba61f432e5bf6248b7d86fe89e058c856022f5fcf68018c1b0449bd73f03
+  docs/assets/javascripts/mermaid-local.js: 979f0373c853407b62be5aa4b87e1a8daad17dd2a19b887c3a1583949caa9819
+  docs/assets/javascripts/vendor/mermaid-11.17.2.min.js: 581ed7d74bd9048d0e3a91363927d72ef22942d7722546b27f7cc29e35390eb8
+  docs/assets/javascripts/vendor/mermaid-LICENSE.txt: ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80
+  docs/assets/stylesheets/executive-portfolio.css: ee996134f2460722a8134b862f4b5d6e3fb120026446309694388b6150614d96
+  docs/assets/stylesheets/extra.css: a8bfd16ec4b769e2bccb9bde2fe67851c748121751032a8a05a3a56eaf33bb82
   docs/case-studies/case-a-meridiana/adr-001-remote-access.md: 803f384010cd015c3c7e7f4de686f13f91148982b25beb54f16c0736c1556123
   docs/case-studies/case-a-meridiana/adr-002-segmentation.md: e405b1e286843fadf51dcd45e1d8f076ed84906fa6267eac64d32298fea26f9b
   docs/case-studies/case-a-meridiana/adr-003-logging.md: 0b36d86d14656389faceeedb92d25e17790eafc63faaf3dbe87fb38cca21cfb2
@@ -1370,17 +1379,18 @@ files:
   docs/case-studies/index.md: de980880a3ef9df81b08511aeb39088b36f6c026ef7edef6bea631d38f34b848
   docs/certification-mapping/index.md: 0e5591541449d1691256b4e27a360e7328d6669ab397ac8a2019df26722edaed
   docs/curriculum/competencies.md: d9b02e83e2d4191886cafcd3aefa96c033fad42949a02cb22bdebf98976badd3
-  docs/curriculum/coverage-matrix.md: ef742849006a75ffd646ea4a42f972633bd92cf71e3268f262155b0d4faca30b
+  docs/curriculum/coverage-matrix.md: 849af5eb4c6dee800929fd876d6c0090b2a97d4b6eb1c907d9495d424da245e9
   docs/curriculum/dependencies.md: e83cd837fdef6df9364eb7f4f8bfae8bc55beea42a8ade7881d2b056b1082ce8
-  docs/curriculum/index.md: e473600541898c29db75b4b11c79347d8c04dbb65f3df39fa3f7eccea39498aa
-  docs/getting-started/index.md: f0bd857a1409dea128ea39a3a7ce9d5494d09f1949d47aaa9c6ddb0e75c31247
-  docs/index.md: 83a083bc99cdec700c50523161ac079fcfd525f41baec18cb83f468406aecc3c
-  docs/labs/index.md: 435883461758e0c358d482139b8803ac3a6241c457d45ac9819cfa153bd3d7c8
+  docs/curriculum/index.md: 9e63400c86708a1eab2848f6b134f34c70e3c51b83e92aacf2c23ddd88016b99
+  docs/executive-portfolio/index.md: 77576c9232fa7d832a87e7a20c00d5e11afe61630fe37f3a9275b9162a054c35
+  docs/getting-started/index.md: 34d16fb5d25f6c7a64d921b116a32b6143fea738752891f280fdce68a1244ae6
+  docs/index.md: 578bd2c072c618cc3e056994aecc1faea53be775bbf995bd137d661fe970970a
+  docs/labs/index.md: 518ef6cbedda12f7422b5b98165b7e6cb7cd2361b6af58f55c2711ccfe6fcf23
   docs/labs/lab-00-network-plan.md: b7acf17de8702cdd5904e6ed9e9ac4302bb8ee5ed0392fed2386ede19691b5ca
   docs/labs/lab-01-security-mechanisms.md: adcd22b8c35db8e3664216c1ea5611b1433f53f5d6cfd6ace65ad36dd7169a4d
   docs/labs/lab-02-architecture-modeling.md: e0b4d6767c52f16b2d4598c1ef8223aa4d886f7fc3232abfd0380fdb0b67a8b4
-  docs/learning-paths/index.md: 80a0e329ffd9842e7bd6a01684dc2520764d1e2c775a9ce8dbdad7f8a257c84d
-  docs/learning-paths/study-plan.md: 773dae8494b37e72fc345144aacc368c7d8345ca5f59f994c946f5499e288f43
+  docs/learning-paths/index.md: 83b66b3d838f79b33b6900a76c16f12454ccd149edbba7d82b6d5767d3d0c634
+  docs/learning-paths/study-plan.md: 27947901a92abdb4878deecdd44844117a3079815d0c232e66f4afb63448e2fd
   docs/modules/00-foundations/01-computing-os-virtualization.md: a2c6056631844d18b468fe654593561a87f1607696e4a8651ae309b98c124904
   docs/modules/00-foundations/02-tcp-ip-networking.md: c093af87e09d4a713c49aaf76b691e040d417af5613bd5a05d06e4d0502fdcf1
   docs/modules/00-foundations/03-segmentation-connectivity.md: bc3bb59bd1e839d6f69be29502f0d59b491427ae9630c9c24ab8aa9f491466e7
@@ -1522,7 +1532,7 @@ files:
   docs/resources/books.md: bd5f6a4ba052eb4643ebfd88dbbee8c3734d210b5440b07083bf3d2e2ea2e9a5
   docs/resources/cloud-security.md: de6c49da9bf2a5c9c361df5cd433084e175aa2a542a336e5ceccb4643f87d551
   docs/resources/coverage.md: 96fd06a108439171f4b1d254420861fced2a6fd1496669c660bb820d8d6d46a8
-  docs/resources/index.md: 64d37574cc599446a1e120ffc2084660c79f7d71f2a3e1d73b8b2eb7d6cbadd8
+  docs/resources/index.md: a6e82d5dd70d2c6b612eccc12e55c0252e5b3dd46c7bf61c3aaff3db81b6cc57
   docs/resources/m02-bibliographic-review.md: bc5dedc60b983c3b1470c527544ce16b8ac82ec7f0a8401e090765c08e0389c2
   docs/resources/notes/anderson-security-engineering.md: 8bff949b050319aabcb0194fc51c7a8252a46b08e3fe6d5dc68a0687cc75cbfd
   docs/resources/notes/cloud-foundations.md: d8c762251dc6af5fbdb21eb45a8e7a644de8895c76d3b2701b0e7dabd9af4464
@@ -1531,8 +1541,8 @@ files:
   docs/resources/notes/sabsa-white-papers.md: 86c6c4fd5236d987578521a9b0931cc5d21ad7602263fa14f31280b7c5f6db98
   docs/resources/official-frameworks.md: 35d7f5f02ba71abbf889be08ab5a5f431ea9f0b0f91bc5368e273400025208a5
   docs/resources/reading-plan.md: 49e738fd0902f3ea97c48d3e7f3e392bc19dfba072044bb1b28b72c8063375d8
-  docs/resources/reference-matrix.md: d49c3af7fa1f0a38d2697596e488797629f5d097c2a296ed67d01a64c29bf3a2
-  docs/resources/research-methodology.md: 4b89245892a6a0efc2bc797359caf2cc4773d29ace3285906b676dc7380ec8c3
+  docs/resources/reference-matrix.md: 4a511b0a296acc25e0cc228457b565ddfccd737f1ec136e5f5eeaffd2ce5fc56
+  docs/resources/research-methodology.md: 403744d8ceb05589ad0fca749879c9c9928df91067c1d5fc2faa0cc726691a92
   examples/lab-00-network-plan/README.md: f85144efe2c945dfaeb76fef9e8ba9b706928caa87a34b199ca4c039a94f075e
   examples/lab-00-network-plan/models/meridiana-as-is.json: dc5f3ec34ea026af06e20721e11648d505212548122c8f7a7b89c7e59e6f61ea
   examples/lab-00-network-plan/netplan.py: 4e2a9006fa54b77b8973ab70591a9b0b7b71d0153f440c01bd00de8d971cfa42
@@ -1551,7 +1561,8 @@ files:
   examples/lab-02-architecture-modeling/solutions/meridiana-to-be.yaml: 87d6151dd6692a6a9c50b5705fad24a2dab74eb66458cc348a009c6facd6410d
   examples/lab-02-architecture-modeling/tests/test_archcheck.py: 24dce5f422595f4136e02c372d46f764b10b2befff9928ec46f6822be860ac89
   includes/abbreviations.md: 7535554a6b2422e88f2b7e78d60b919b4f60bb4ea7b17cb4018eb45ef918fa7d
-  overrides/main.html: 9802d57516326f8438a46852f76eb62d6460ce294a55197c117bad0291bfff5a
+  overrides/executive.html: 872481d4507041c55b0e969813088b6ed4d3b0849409f31d81b57bcfb99d6535
+  overrides/main.html: 80592b4ac45fb4a60b2625d2fc431380c1416af5cc69906471421c2aff49f227
   requirements-brand.txt: e203d5777740d0a7463c1ff5022f810152697f14a98d58007c9cbf9e25286806
   requirements-dev.txt: 25facd13c826b2efffe822136963bb2773a8da137344c3119667d298c1bb5ca1
   requirements.txt: fca2cbb6b147e84f9e6f8554f39875efae9943163f8c20605be26d12458e1cdc
@@ -1572,38 +1583,38 @@ files:
   scripts/check_assets.py: 44f57c0879ef10404236909d0614b5b54623fa3c7af3f381e65896cc430cb029
   scripts/check_attribution.py: 4697a2a9ae2820a2f67ecfee4fc5e13ebd7a586e6a48b67dcfca3bc560430f46
   scripts/check_changelog.py: b1cf915db475c9caeed07dfd1a5f2d28b80d9e3b0fc46d9b914ff0de9ea09278
-  scripts/check_contrast.py: fbf06e9879caeaeea4fbb033dc018d588e49485c6d7fda3aa1a338f4c9243568
+  scripts/check_contrast.py: 49a8144ca06282d93ad24ba705d05386bf8fd0e53fd0c65998a3342e6e608e60
   scripts/check_decision_matrices.py: 3d8776596d23574d71d9fd34dfbc02af1431949154e75836f98477a48c4dfc67
   scripts/check_links.py: 411e2dbab5556abfdcb95f9fa832beda45a0bf5e303a01b129fdc3d1159168f4
   scripts/check_site_scope.py: 590d9cbc3c2600080df80a3e0ed754a08812b286660394dc108117533af785ae
   scripts/check_status_badges.py: 65fbdf2e54b8bb0d2444fc23e7d5cfab225a6d9b9c2e319ae329a58896c84169
   scripts/check_structure.py: f78e94eba6afe5d910b72f44e0e769cfe4b9e491d6bf06b4ea6f639f56ce9adf
   scripts/create_labels.sh: 8202ff2e4d401387cd9bb99f446564ed2bc9902a873fcff32dd23e9d7db3ecac
-  scripts/export_release.py: 1d664feaa3fb08e88da4ba1e865e0c0eabd3d333c1bf4e87cb2ec2caae08307a
+  scripts/export_release.py: 9d28e49ac6a8e64f56b3d9095ad7b250f66a6a0a801baad1588ac85e2b2d71bd
   scripts/naming.py: 66f4b36a606e16476b3591202de420d11c6f3b373a8a830bf49c515e3b70b2ac
-  scripts/render_curriculum.py: 6d8815de0dcf830b5b2cabb3c587370333afd0db883061754c0f9dcbb91003b0
+  scripts/render_curriculum.py: 2cc5ab65962b816dc51a4d410fb946b06e1c5943ed6aef43d30b787314ef59f4
   scripts/smoke_test_site.py: e3dd64487f78c50d4f65023d75339a80d0de8a25c15db1f4d569b81cfe15caf3
   scripts/validate_manifest.py: 6324189eee342801611a23b007730d8e764d939aa5906b38ad5656d7406921df
   scripts/validate_references.py: 58cf07624c62361fa98d5ad332f86b9f455a05aad57d3014c556b5faa7aae12c
   scripts/verify_release_manifest.py: 4f17b80b0251ad31edca4d2fe10480fea865ae498db2aedba1bc4fc2cc967f29
   tests/conftest.py: a4d66d2583ecc36d93aea8ad62526230ffb4faaa5f5b7393b411697dfa246be6
-  tests/test_approval_scope.py: ca82169667925ace00b16d1dd4327eb6a27d32d78822d15136f6e04e6a351b7f
+  tests/test_approval_scope.py: ba22b6145e8e1d646eec26ea5812623cc101a7a27bb7fa0526b635c5f3d1b9ba
   tests/test_assessment_rubrics.py: 8546033920a139d61ce49573ca5515888215b94346f2a9aa7db2d005ee47a303
   tests/test_assessments.py: f158e73362b83ecec76ae5844bf50c8e21ee24ff5b749a9626e8dd96b0c6c762
   tests/test_attribution.py: 046f794c41ef200dce3eb5a86455858a7f9eeebfc4bdd106794e421bfbbb0187
   tests/test_audit_rc10.py: f5c2374400f627e5f9422462e12c1556e2b2c4bd8f9db955d053856cb9663e88
   tests/test_audit_rc11.py: 9aa794ce822dc0251d6a063ea1ae34061863d2e3976c0d0ab3bb75a9c7fef0a1
   tests/test_audit_rc12.py: 398eb8c7cfe0f99bf5362d22b8699b30214a5d3121e2c28f5a31a0f54862004f
-  tests/test_audit_rc3.py: 68709d2cf79e2fa94585ea579e52fa31f5a40d1c71e06112c85b9bef77f065a3
+  tests/test_audit_rc3.py: eb7e9cd0f2bc4cb6027bbf7dc1218e716f4276aa7c5213df0bceabcf6bfcf384
   tests/test_audit_rc5.py: b6377fd83f1597a7ca2351431cc3ab86e16546b0fb8a7c0fa372a18c04a94ffc
   tests/test_audit_rc6.py: daa05aa2f3fc72b1058cc322dcd8d5542d24cd2a47464a799c1a52dcc2e218aa
   tests/test_audit_rc7.py: c6013edcdb55eecc3ed537aebc4fe87727a55ea5ebab070d483fa1574cddea3d
   tests/test_audit_rc8.py: f5ee5f3c866251386fc82111f5b2901b4052f09bcd6ebe18947313a878aa9bb1
   tests/test_audit_rc9.py: bc33dbb250ac85b604679454dd4697cfc85e98336961ace152f7c365fb9f70bf
   tests/test_audit_regressions.py: 95db39f6f8e935f9eb83c3d5384441ad7c7b0385486315d56c02103baf26ac44
-  tests/test_changelog.py: 5a1314d9bc5b6d1ac4bd73391295cb48377e600fdb064491a433c29788103b48
+  tests/test_changelog.py: 187b4b59cd4745399a6c2e6d7fcd84ac2493586e006ec8f0a7563d4dbcdec235
   tests/test_complementary_activities.py: d73e9cd0d83d5bd537a92177437681ec36c3dfdcd0d7fd4c5476bd3cb79b8074
-  tests/test_editorial_status.py: 52059aa740f7478236f00923a66f9726acdb3e48bc10e8c68ff95ec45369afc8
+  tests/test_editorial_status.py: d4a4812285dfbcb2cac1259f47df351d301c552750c7ca49841e2729bd9b21ae
   tests/test_key_authorization.py: c08a1d0aa29037c54885eb2acbb2ee5835fbd79445e67c939659badcf1da7372
   tests/test_later_corrections.py: c58fa61da222b6741b3ab744b0dcd4fdf4641f628f29bcc460dc27d294f6c0e2
   tests/test_legacy_anchors.py: 528a40b31c7a6d2f7f3332d97cab945684db3e3ac99d855c857d99334618f8a5
@@ -1613,17 +1624,18 @@ files:
   tests/test_manifest.py: 90c09a1ca70b39dced5ea115379c34132574568afb5a076d31b0e0b6cdeb4188
   tests/test_module_prerequisites.py: 8afb46b5abaefe46f8832c2ef58df15a7571116de22e0a3dec1c03f4b2f20c9b
   tests/test_naming.py: 7d09ceef68b5652c2430884cf97aa7364ab66e1e0f989f625d2f7aed4df3c0c7
-  tests/test_navigation.py: 57e2936fb62bb9fe91a455ed676361f01a69ccf845c82bb37af7a433ab2f81e8
+  tests/test_navigation.py: e4d0fb52b7c82df183d4fc3117db2a99dd9b15f5c79faf6a3aae1fafb50357ee
   tests/test_option_order.py: 736b500d6755950a8d2c2882d6064d3b38a50e1a4d6bcf4e577bcf5def39901b
+  tests/test_portal_identity.py: 16de90ea602d97a3efce5e3bebcb68a0ca9989a9470c42348e2d428884d71c6e
   tests/test_professional_lessons.py: a60ef9c9d38db7d3e20af3c614d08124727a0ab5b1a38c672927e14d7928705a
-  tests/test_public_links.py: 7431a35817f4b18d715bbe2d78168e79d84412400b16ec5d229e661692d1028e
-  tests/test_publication_contract.py: 0d17f9dded091c0c17bf4d214f0028def1abb29bac6acbb2f07daced423001ad
+  tests/test_public_links.py: 9189ef14f23683386d3fcc66f2f9ae1a3e9fed1642040673ff6309d8216823d0
+  tests/test_publication_contract.py: 03cfababd220c15fdecaa9db5fc5f81b46ca68f65a658a970d55eb1e6493d83b
   tests/test_published_errata_keys.py: 518bdd1e8f02153574c6d41fea7eb1f3d145f2465c22912715e58f28815cca7d
   tests/test_references.py: b079fe1dabefeb00d37765d3fedf57f01945e5c2d8c2728348520dff1e8e8024
-  tests/test_release.py: 034ba8a6a8110537023f775fdbd0dcaf8b48cecb47376bc67e2a07f579831460
+  tests/test_release.py: d5bbb7f9ff54943e20b2406580fde8a20937b71b8727c1055b5895b0ba9ecf6c
   tests/test_release_isolation.py: 66bed97565930a856dae8df65b2112c2e143a61dcacf2ad391689eb6d6fff506
-  tests/test_release_levels.py: ce03e12fa77f5c70c620887a559991034e99e3b5738f6ad4219f96173d505e50
+  tests/test_release_levels.py: 7dc6c8436c0d12a4e68f0cf57c57916ca32534e27ee6b696b6fd7bd3ab983064
   tests/test_release_manifest_guard.py: ba765749000122c4880afb0b5596bab99ea62132e697f1a57b33ae0ebc0c010c
   tests/test_smoke_site.py: 95cc1f5632364b8c21e1bfec278db4a0e36a079c6a86171efda6a3accaae2998
   tests/test_tooling.py: 1c9e22f3926475294b0176d6126f01fffafc9e578adcde9938adc667c247d0d9
-  zensical.toml: 0a8b39dbfbe3bfcdfa2e076172fee8da09b3bfc66c5f6d615d202e7625cde60e
+  zensical.toml: 90fe92f4b7204ad92249279abfc6201fb6526c9e8f40e77778c130899efd643e

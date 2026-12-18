@@ -94,7 +94,7 @@ BADGE_PUBLISHED = '<span class="saa-status saa-status--published">Published</spa
 ALLOWLIST = Path("curriculum") / "public-allowlist.yml"
 RELEASE_MANIFEST = "RELEASE-MANIFEST.yml"
 GENERATED = {
-    "CURRICULUM.md", "docs/index.md", "docs/curriculum/index.md", "docs/curriculum/dependencies.md",
+    "CURRICULUM.md", "docs/index.md", "docs/about/roadmap.md", "docs/curriculum/index.md", "docs/curriculum/dependencies.md",
     "docs/resources/index.md", "docs/resources/books.md", "docs/resources/official-frameworks.md",
     "docs/resources/cloud-security.md", "docs/resources/reference-matrix.md", "docs/resources/coverage.md",
 }
@@ -137,6 +137,14 @@ def git_raw(root: Path, *args: str) -> str:
     return result.stdout
 
 
+GENERATED_BLOCK_RE = re.compile(r"<!-- ([\w-]+):start -->.*?<!-- \1:end -->", re.S)
+
+
+def without_generated_blocks(text: str) -> str:
+    """Texto escrito à mão: tudo fora dos blocos gerados do manifesto (os marcadores ficam)."""
+    return GENERATED_BLOCK_RE.sub(lambda m: f"<!-- {m.group(1)}:start --><!-- {m.group(1)}:end -->", text)
+
+
 def check_approved_commit(root: Path, release: dict[str, Any], exported: list[str]) -> str:
     """Garante que a árvore final corresponde ao commit revisado pelo mantenedor."""
     approved = str(release.get("approved_source_commit") or "")
@@ -152,6 +160,14 @@ def check_approved_commit(root: Path, release: dict[str, Any], exported: list[st
         unexpected = [rel for rel in unexpected
                       if confirm_corrections(git_raw(root, "show", f"{approved}:{rel}"), version)
                       != (root / rel).read_text(encoding="utf-8")]
+    # Arquivos com blocos gerados do manifesto fora de GENERATED (ROADMAP.md): a aprovação registrada no manifesto
+    # muda o bloco gerado. Só é aceito se o texto fora dos blocos <!-- nome:start --> … <!-- nome:end --> for
+    # idêntico ao do commit aprovado; o conteúdo dos blocos é conferido por render_curriculum.py --check.
+    unexpected = [rel for rel in unexpected
+                  if not rel.endswith(".md")
+                  or without_generated_blocks(git_raw(root, "show", f"{approved}:{rel}"))
+                  != without_generated_blocks((root / rel).read_text(encoding="utf-8"))
+                  or GENERATED_BLOCK_RE.search((root / rel).read_text(encoding="utf-8")) is None]
     if unexpected:
         raise ExportError("arquivos exportados mudaram depois do commit aprovado: " + ", ".join(unexpected[:10]))
     dirty_paths = set(filter(None, git(root, "diff", "--name-only", "HEAD").splitlines()))

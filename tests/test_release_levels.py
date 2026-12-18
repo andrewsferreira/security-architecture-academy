@@ -136,7 +136,8 @@ def test_availability_follows_published_scope(manifest):
     study = rc.render_study_availability(data)
     assert "Nível 0 e Nível 1 completos" in study and "37 aulas" in study and "22 aulas" not in study
     table = rc.render_release_table(data)
-    assert "| **2 — Fundamentals: conclusão do Nível 1** | Nível 1 | Módulos 3 e 4 | Disponível" in table
+    assert "| **Nível 1 — Fundamentos de Arquitetura** | Módulos 2 a 4 | 23 | Disponível |" in table
+    assert "| **Nível 2 — Arquiteturas de Infraestrutura** | Módulos 5 a 8 | 30 | Ainda não publicado |" in table
 
 
 def test_availability_with_three_complete_levels_reads_naturally(manifest):

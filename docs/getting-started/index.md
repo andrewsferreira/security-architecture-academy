@@ -9,7 +9,7 @@ description: Como a Security Architecture Academy está organizada, por onde com
 
 <!-- available:start -->
 
-O portal traz **Níveis 0, 1, 2, 3 e 4 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14 e Módulo 15, 122 aulas (v0.1.1, v0.2.1, v0.3.0, v0.4.0, v0.5.0), com laboratórios, estudos de caso, avaliações e modelos.
+O portal traz **Níveis 0, 1, 2, 3 e 4 completos** — Módulo Inicial, Módulo 1, Módulo 2, Módulo 3, Módulo 4, Módulo 5, Módulo 6, Módulo 7, Módulo 8, Módulo 9, Módulo 10, Módulo 11, Módulo 12, Módulo 13, Módulo 14 e Módulo 15, 122 aulas, com laboratórios, estudos de caso, avaliações e modelos.
 
 <div class="grid cards" markdown>
 
@@ -147,7 +147,7 @@ O portal traz **Níveis 0, 1, 2, 3 e 4 completos** — Módulo Inicial, Módulo 
 
 </div>
 
-Os níveis seguintes estão no [currículo](../curriculum/index.md) e no [roadmap](../about/roadmap.md) e entram no portal depois de concluídos e revisados.
+A [trilha de formação](../about/roadmap.md) e o [currículo](../curriculum/index.md) mostram a formação completa, do Nível 0 ao Nível 5.
 
 <!-- available:end -->
 
@@ -186,11 +186,7 @@ Todas as aulas seguem a mesma estrutura, para que você saiba onde procurar:
 - **Neutralidade de produto.** Conceitos e padrões vêm antes; provedores aparecem como exemplos.
 - **Sem custo obrigatório.** Laboratórios rodam localmente ou em camadas gratuitas, com aviso explícito quando houver qualquer risco de cobrança.
 
-## Acompanhar a evolução
+## Acompanhar a formação { #acompanhar-a-evolucao }
 
-- A [página inicial](../index.md) mostra as versões publicadas, e o [CHANGELOG](https://github.com/andrewsferreira/security-architecture-academy/blob/main/CHANGELOG.md) registra o que mudou em cada uma.
-- Cada publicação entra na `main` do [repositório](https://github.com/andrewsferreira/security-architecture-academy) como um commit `release: vX.Y.Z`. Para ser avisado, assine o feed de commits da `main` (<https://github.com/andrewsferreira/security-architecture-academy/commits/main.atom>) em um leitor de RSS.
-
-## Executar o portal localmente
-
-Para ler o conteúdo offline, clone o [repositório](https://github.com/andrewsferreira/security-architecture-academy) e, com Python 3.11 ou superior, execute `make install` e `make serve`; o portal abre em <http://localhost:8000/security-architecture-academy/>.
+- A [trilha de formação](../about/roadmap.md) mostra os seis níveis e os módulos de cada um, com nome e número.
+- O [currículo detalhado](../curriculum/index.md) mostra cada aula, com profundidade, carga e status editorial.

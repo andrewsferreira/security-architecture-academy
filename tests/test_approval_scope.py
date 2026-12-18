@@ -192,7 +192,12 @@ def test_real_export_keeps_the_approval_of_published_pages(tmp_path, monkeypatch
     """Reprodução do defeito: exportação final completa, com outro aprovador, sobre páginas já publicadas."""
     last = [r["id"] for r in MANIFEST["releases"] if r["status"] == "published"][-1]
     manifest = copy.deepcopy(MANIFEST)
-    next(r for r in manifest["releases"] if r["id"] == last).update(approved_by=[NEW], approved_on=ON)
+    release = next(r for r in manifest["releases"] if r["id"] == last)
+    release.update(approved_by=[NEW], approved_on=ON)
+    # Com uma versão de correção em preparo, a exportação final gera a correção: ela também recebe o aprovador.
+    pending = (release.get("patches") or [None])[-1]
+    if pending and pending.get("status") in {"in-review", "approved"}:
+        pending.update(status="approved", approved_by=[NEW], approved_on=ON)
     monkeypatch.setattr(ex, "load_manifest", lambda *_: copy.deepcopy(manifest))
     # O CHANGELOG já datado e o commit aprovado têm testes próprios; aqui interessam as páginas.
     monkeypatch.setattr(ex, "publish_changelog", lambda text, version, date: text)

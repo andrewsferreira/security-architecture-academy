@@ -8,7 +8,7 @@ from typing import Any
 import export_release as ex
 from _common import ROOT, load_config, load_manifest
 
-PUBLIC_GROUPS = ["Início", "Começar", "Fundamentals", "Prática", "Research Library", "Currículo e Roadmap", "Sobre"]
+PUBLIC_GROUPS = ["Início", "Começar", "Fundamentals", "Prática", "Research Library", "Trilha de formação", "Sobre"]
 DEV_ONLY_GROUPS = {"Professional", "Handbook"}  # removidos da árvore pública enquanto não têm página publicada
 FUNDAMENTALS_STAGES = {"n0", "n1"}  # o grupo Professional reúne os níveis 2 em diante
 

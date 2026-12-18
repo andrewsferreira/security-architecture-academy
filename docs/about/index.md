@@ -48,6 +48,6 @@ A formação **não emite certificados** e não substitui programas oficiais de 
 
 ## Mantenedor
 
-Mantido por **Andrews Ferreira** — [GitHub](https://github.com/andrewsferreira) · [LinkedIn](https://www.linkedin.com/in/andrewslferreira).
+Mantido por **Andrews Ferreira** — [LinkedIn](https://www.linkedin.com/in/andrewslferreira).
 
-Para contribuir, veja o [guia de contribuição](https://github.com/andrewsferreira/security-architecture-academy/blob/main/CONTRIBUTING.md). Para reportar uma vulnerabilidade no repositório ou no site, siga a [política de segurança](https://github.com/andrewsferreira/security-architecture-academy/blob/main/SECURITY.md).
+Para propor correções ou reportar um problema de segurança no site, fale com o mantenedor pelo [LinkedIn](https://www.linkedin.com/in/andrewslferreira).

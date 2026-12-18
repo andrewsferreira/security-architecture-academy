@@ -30,6 +30,11 @@ PAIRS = [
     ("Light", "Error", "default:--saa-error", "default:--saa-bg"),
     ("Light", "Texto secundário sobre surface", "default:--saa-text-muted", "default:--saa-surface"),
     ("Light", "Texto sobre Navy 900 (botão primário)", "#ffffff", "root:--saa-navy-900"),
+    # Moldura azul-marinho (cabeçalho, abas, faixa inicial e rodapé), igual nos dois temas
+    ("Moldura", "Abas e busca sobre Navy 950", "#c6d2e1", "root:--saa-navy-950"),
+    ("Moldura", "Eyebrow ciano sobre Navy 950", "root:--saa-cyan-400", "root:--saa-navy-950"),
+    ("Moldura", "Botão primário: Navy 950 sobre Cyan 400", "root:--saa-navy-950", "root:--saa-cyan-400"),
+    ("Moldura", "Texto de apoio da faixa inicial", "#b9c6d8", "root:--saa-navy-950"),
     # Item ativo da navegação: accent sobre --md-accent-fg-color--transparent (accent a 10% sobre branco)
     ("Light", "Accent sobre item ativo da navegação", "default:--saa-accent", "#e6f1f3"),
     ("Dark", "Texto", "slate:--saa-text", "slate:--saa-bg"),

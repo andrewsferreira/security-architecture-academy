@@ -43,7 +43,7 @@ As trilhas atravessam os módulos agrupando aulas pela profundidade. Elas permit
 
     **Objetivo:** aplicar arquitetura em organizações reais.
 
-    - Aulas de profundidade *Professional* (cerca de 82 horas), laboratórios e os estudos de caso A, B e E (o Caso E entra com a Release 5; veja a [disponibilidade](#disponibilidade)).
+    - Aulas de profundidade *Professional* (cerca de 82 horas), laboratórios e os estudos de caso A, B e E (veja a [disponibilidade](#disponibilidade)).
     - Exige domínio dos fundamentos: diagnóstico aprovado ou trilha Fundamentals concluída.
     - Conclui com a avaliação intermediária e ao menos dois estudos de caso avaliados como *Adequado* ou melhor na rubrica.
 
@@ -70,19 +70,19 @@ As trilhas atravessam os módulos agrupando aulas pela profundidade. Elas permit
 
 ## Disponibilidade
 
-O conteúdo chega ao portal em releases cumulativas, uma por nível — a Release 1 publicou o Nível 0 e o Módulo 2; a Release 2 completa o Nível 1:
+Disponibilidade por nível da formação:
 
 <!-- release-table:start -->
 
-| Release | Níveis | Módulos | Estado |
+| Nível | Módulos | Aulas | Estado |
 |:---|:---|:---|:---|
-| **1 — Fundamentals Base** | Nível 0; Nível 1 | Módulo Inicial, Módulo 1 e Módulo 2 | Disponível (v0.1.1) |
-| **2 — Fundamentals: conclusão do Nível 1** | Nível 1 | Módulos 3 e 4 | Disponível (v0.2.1) |
-| **3 — Nível 2: Arquiteturas de Infraestrutura** | Nível 2 | Módulos 5 a 8 | Disponível (v0.3.0) |
-| **4 — Nível 3: Arquitetura Cloud e Híbrida** | Nível 3 | Módulos 9 a 11 | Disponível (v0.4.0) |
-| **5 — Nível 4: Arquitetura de Segurança Aplicada** | Nível 4 | Módulos 12 a 15 | Disponível (v0.5.0) |
-| **6 — Nível 5: Arquitetura Corporativa Avançada** | Nível 5 | Módulos 16 e 17 e complemento de IA | Planejado (v0.6.0) |
+| **Nível 0 — Fundamentos de Tecnologia e Segurança** | Módulo Inicial e Módulo 1 | 14 | Disponível |
+| **Nível 1 — Fundamentos de Arquitetura** | Módulos 2 a 4 | 23 | Disponível |
+| **Nível 2 — Arquiteturas de Infraestrutura** | Módulos 5 a 8 | 30 | Disponível |
+| **Nível 3 — Arquitetura Cloud e Híbrida** | Módulos 9 a 11 | 25 | Disponível |
+| **Nível 4 — Arquitetura de Segurança Aplicada** | Módulos 12 a 15 | 30 | Disponível |
+| **Nível 5 — Arquitetura Corporativa Avançada** | Módulos 16 e 17 e seção complementar | 13 | Ainda não publicado |
 
 <!-- release-table:end -->
 
-A trilha transversal **Fundamentals** (aulas de profundidade *Fundamental* de todos os módulos) e as releases não são a mesma coisa: cada release publica módulos inteiros, para preservar a sequência e os pré-requisitos de cada um; as aulas de profundidade *Fundamental* dos módulos dos Níveis 2 a 5 chegam com a release do respectivo nível. O estado real de cada módulo está no [Curriculum Roadmap](../curriculum/index.md).
+A trilha transversal **Fundamentals** (aulas de profundidade *Fundamental* de todos os módulos) e os níveis não são a mesma coisa: cada nível reúne módulos inteiros, para preservar a sequência e os pré-requisitos de cada um; as aulas de profundidade *Fundamental* dos módulos dos Níveis 2 a 5 ficam no módulo do respectivo nível. O estado real de cada módulo está no [currículo detalhado](../curriculum/index.md).

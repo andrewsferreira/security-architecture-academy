@@ -4,8 +4,8 @@ O projeto combina tipos de obra diferentes, e cada tipo usa a licença mais adeq
 
 | Componente | Onde fica | Licença | Arquivo |
 |:---|:---|:---|:---|
-| **Conteúdo educacional** — aulas, exercícios, estudos de caso, avaliações, gabaritos, modelos para o estudante, diagramas e notas de pesquisa originais | `docs/` (exceto o indicado abaixo), `authoring/`, `assets/diagrams/`, `curriculum/`, `research/`, arquivos `.md` da raiz | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br) | [`LICENSE`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/LICENSE) |
-| **Código** — scripts, testes, código dos laboratórios, workflows, configuração e CSS | `scripts/`, `tests/`, `examples/`, `overrides/`, `.github/`, `Makefile`, `zensical.toml`, `docs/assets/stylesheets/` | [MIT](https://opensource.org/license/mit) | [`LICENSE-CODE`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/LICENSE-CODE) |
+| **Conteúdo educacional** — aulas, exercícios, estudos de caso, avaliações, gabaritos, modelos para o estudante, diagramas e notas de pesquisa originais | `docs/` (exceto o indicado abaixo), `authoring/`, `assets/diagrams/`, `curriculum/`, `research/`, arquivos `.md` da raiz | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br) | `LICENSE` |
+| **Código** — scripts, testes, código dos laboratórios, workflows, configuração e CSS | `scripts/`, `tests/`, `examples/`, `overrides/`, workflows de integração contínua, `Makefile`, `zensical.toml`, `docs/assets/stylesheets/` | [MIT](https://opensource.org/license/mit) | `LICENSE-CODE` |
 | **Identidade visual** — logotipos, símbolo, banners, social preview e favicons | `assets/branding/`, `docs/assets/branding/`, `docs/assets/images/hero-*` | Todos os direitos reservados | — |
 | **Fontes Inter e JetBrains Mono** | `docs/assets/fonts/` | [SIL Open Font License 1.1](https://openfontlicense.org/) | junto aos arquivos |
 
@@ -25,13 +25,13 @@ O projeto combina tipos de obra diferentes, e cada tipo usa a licença mais adeq
 
 Ao reutilizar o conteúdo, indique o título, o autor, a fonte, a licença e se houve alterações. Exemplo:
 
-> "Arquitetura conceitual, lógica e física", de Andrews Ferreira — [Security Architecture Academy](https://github.com/andrewsferreira/security-architecture-academy), licenciado sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptado: tradução para o inglês.
+> "Arquitetura conceitual, lógica e física", de Andrews Ferreira — [Security Architecture Academy](https://andrewsferreira.github.io/security-architecture-academy/), licenciado sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptado: tradução para o inglês.
 
 ## O que a licença **não** cobre
 
 A CC BY 4.0 só se aplica ao que é obra original deste projeto. Ela **não** cobre:
 
-- **Obras de terceiros citadas ou referenciadas** — normas, frameworks, livros, white papers e documentação de provedores. Seguem os termos dos seus titulares, registrados em [`research/bibliography.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/research/bibliography.yml). Acesso gratuito a um documento não significa permissão para redistribuí-lo.
+- **Obras de terceiros citadas ou referenciadas** — normas, frameworks, livros, white papers e documentação de provedores. Seguem os termos dos seus titulares, registrados em `research/bibliography.yml`. Acesso gratuito a um documento não significa permissão para redistribuí-lo.
 - **Citações curtas** de terceiros, feitas com indicação de fonte para fins de estudo e crítica.
 - **Marcas de terceiros** (ver abaixo).
 
@@ -41,11 +41,12 @@ Nenhum livro, norma ou documento integral de terceiros é distribuído neste rep
 
 | Recurso | Uso | Licença | Arquivo de licença |
 |:---|:---|:---|:---|
-| [Inter](https://github.com/rsms/inter) (via Fontsource 5.3.0) | Tipografia do portal e texto convertido em curvas nos assets de marca | SIL OFL 1.1 | `docs/assets/fonts/LICENSE-Inter-OFL.txt` |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (via Fontsource 5.3.0) | Tipografia de código no portal | SIL OFL 1.1 | `docs/assets/fonts/LICENSE-JetBrainsMono-OFL.txt` |
+| [Inter](https://rsms.me/inter/) (via Fontsource 5.3.0) | Tipografia do portal e texto convertido em curvas nos assets de marca | SIL OFL 1.1 | `docs/assets/fonts/LICENSE-Inter-OFL.txt` |
+| [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (via Fontsource 5.3.0) | Tipografia de código no portal | SIL OFL 1.1 | `docs/assets/fonts/LICENSE-JetBrainsMono-OFL.txt` |
 | [Lucide](https://lucide.dev/) | Ícones da interface, fornecidos pelo tema Zensical | ISC | distribuído com o Zensical |
-| [Zensical](https://github.com/zensical/zensical) | Gerador do portal (dependência de build, não redistribuída) | MIT | — |
-| Textos das licenças | `LICENSE`, `LICENSE-CODE` | Textos oficiais obtidos de [spdx/license-list-data](https://github.com/spdx/license-list-data) | — |
+| [Mermaid](https://mermaid.js.org/) 11.17.2 | Desenho dos diagramas no navegador, servido pelo próprio portal (sem requisição a terceiros) | MIT | `docs/assets/javascripts/vendor/mermaid-LICENSE.txt` |
+| [Zensical](https://zensical.org/) | Gerador do portal (dependência de build, não redistribuída) | MIT | — |
+| Textos das licenças | `LICENSE`, `LICENSE-CODE` | Textos oficiais da [lista de licenças SPDX](https://spdx.org/licenses/) (conjunto `license-list-data`) | — |
 
 Todos os demais assets visuais (logotipos, banners, ilustrações e diagramas) são originais deste projeto.
 

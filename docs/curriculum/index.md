@@ -1,16 +1,16 @@
 ---
-title: Curriculum Roadmap
+title: Currículo detalhado
 description: Estrutura curricular completa da Security Architecture Academy — 18 módulos em seis níveis, aulas, atividades e status editorial gerados a partir do manifesto.
 ---
 
-# Curriculum Roadmap
+# Currículo detalhado
 
 A formação está organizada em **seis níveis progressivos** (Nível 0 a Nível 5), com **18 módulos** (Módulo Inicial ao Módulo 17) e uma seção complementar sobre segurança de IA. Esta página mostra cada módulo, suas aulas e o status editorial real de cada entrega.
 
 !!! note "Como ler esta página"
 
-    - Tudo abaixo é gerado de [`curriculum/manifest.yml`](https://github.com/andrewsferreira/security-architecture-academy/blob/main/curriculum/manifest.yml) e verificado no CI.
-    - **Fase** indica a ordem histórica de produção. A publicação segue releases cumulativas por nível — Fundamentals, com os Níveis 0 e 1 (Módulo Inicial ao Módulo 4, nas Releases 1 e 2), e uma release para cada um dos Níveis 2 a 5 (Módulos 5 a 17 e C01) —, descritas no [roadmap](../about/roadmap.md).
+    - Tudo abaixo é gerado do manifesto curricular (`curriculum/manifest.yml`) e verificado automaticamente.
+    - **Fase** indica a ordem histórica de produção. A [trilha de formação](../about/roadmap.md) mostra os seis níveis e os módulos de cada um.
     - **Profundidade** indica o nível de exigência de cada aula: *Fundamental* (compreender), *Professional* (aplicar) e *Architect* (decidir e justificar).
     - Títulos de aulas com status **Planned** são provisórios até a produção do módulo.
 
@@ -24,13 +24,13 @@ A formação está organizada em **seis níveis progressivos** (Nível 0 a Níve
 | <span class="saa-status saa-status--published">Published</span> | Revisado e publicado no site público. |
 | <span class="saa-status saa-status--deprecated">Deprecated</span> | Mantido por referência, com indicação do substituto. |
 
-Só conteúdo *Published* aparece no portal; a publicação acontece por release, depois da revisão do mantenedor.
+Só conteúdo *Published* aparece no portal, depois da revisão do mantenedor.
 
 ## Módulos e aulas
 
 <!-- curriculum:start -->
 
-**18 módulos · 135 aulas · cerca de 162 horas de aulas** (sem laboratórios, estudos de caso e avaliações). Status das aulas: Planned **13** · Published **122**.
+**Publicado: 16 módulos · 122 aulas · cerca de 144 horas de aulas** (sem laboratórios, estudos de caso e avaliações). O currículo completo tem 18 módulos e 135 aulas, com a seção complementar. Status das aulas: Planned **13** · Published **122**.
 
 ### Nível 0 — Fundamentos de Tecnologia e Segurança
 

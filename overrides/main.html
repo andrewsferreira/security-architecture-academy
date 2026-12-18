@@ -1,7 +1,8 @@
 {#-
   Security Architecture Academy — extensão mínima do tema.
-  Apenas acrescenta metadados de compartilhamento (Open Graph / Twitter Card)
-  e o ícone para dispositivos Apple. Nenhum bloco visual do tema é substituído.
+  Acrescenta metadados de compartilhamento (Open Graph / Twitter Card), o ícone para
+  dispositivos Apple e o carregamento local do Mermaid (zero requisições a terceiros).
+  Nenhum bloco visual do tema é substituído.
   Aulas têm `public_title` (gerado por scripts/render_curriculum.py): o título completo,
   com o módulo, vai para a janela do navegador e para o compartilhamento.
 -#}
@@ -19,6 +20,7 @@
 {% endblock %}
 
 {% block extrahead %}
+  <script src="{{ 'assets/javascripts/mermaid-local.js' | url }}"></script>
   {% if page.url == "" %}
     {% set og_title = config.site_name %}
   {% elif page.meta and page.meta.public_title %}

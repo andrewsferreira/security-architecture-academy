@@ -70,14 +70,23 @@ def test_github_files_do_not_reference_internal_material():
             assert term not in text, f"{path.relative_to(ROOT)} cita material interno: {term}"
 
 
-def test_portal_offers_view_source_without_direct_edit():
-    """O repositório público recebe só árvores exportadas: editar nele não chega ao portal."""
-    features = load_config()["project"]["theme"]["features"]
+def test_portal_offers_no_repository_actions():
+    """Identidade do portal (redesign aprovado): a experiência não leva ao repositório.
+
+    Substitui o teste anterior, que exigia "Exibir fonte" (content.action.view). Editar continua proibido.
+    """
+    config = load_config()["project"]
+    features = config["theme"]["features"]
     assert "content.action.edit" not in features
-    assert "content.action.view" in features
+    assert "content.action.view" not in features
+    for key in ("repo_url", "repo_name", "edit_uri"):
+        assert key not in config, key
+    assert not (config.get("extra") or {}).get("social")
 
 
-def test_notification_instructions_match_available_features():
+def test_getting_started_has_no_repository_or_release_channel():
+    """Substitui o teste do feed de commits: "Como usar a Academy" não aponta para o repositório nem para versões."""
     text = (ROOT / "docs" / "getting-started" / "index.md").read_text(encoding="utf-8")
-    assert "Watch → Custom → Releases" not in text  # o repositório público ainda não tem GitHub Releases
-    assert "commits/main.atom" in text
+    assert "Watch → Custom → Releases" not in text
+    assert "github.com" not in text and "CHANGELOG" not in text and "commits/main.atom" not in text
+    assert not re.search(r"\bv\d+\.\d+\.\d+\b", text)
